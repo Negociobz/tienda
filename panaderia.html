@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Concha Rosa · Pedidos de pan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#FFF1F5; --papel:#FFFFFF; --rosa:#D6336C; --rosa-suave:#FFD6E3;
+  --cacao:#5B3A29; --texto:#3D2A22; --tenue:#8A6F66; --vainilla:#FFE9B8;
+  --menta:#1F8A7A; --menta-suave:#D3F2EC; --borde:#F3C3D3; --mp:#0A6FD6; --mp-suave:#E7F1FC;
+  --alerta:#C2410C; --alerta-suave:#FFE4D5; --gris:#E9E1E4; --wa:#1E9E5A;
+  --sombra:0 6px 18px rgba(214,51,108,.14);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --fondo:#22161B; --papel:#2E1F25; --rosa:#FF6F9E; --rosa-suave:#4A2633;
+    --cacao:#F2D2BF; --texto:#F6E7EC; --tenue:#C9AFB7; --vainilla:#5A4320;
+    --menta:#4FD1BC; --menta-suave:#173E38; --borde:#5A3443; --mp:#5AA9FF; --mp-suave:#1C2B3D;
+    --alerta:#FF9A62; --alerta-suave:#4A2A1A; --gris:#3E2E34; --wa:#3DD68C;
+    --sombra:0 6px 18px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fondo);color:var(--texto);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:"Fraunces",Georgia,"Times New Roman",serif;color:var(--cacao);margin:0 0 .4em;line-height:1.15}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.oculto{display:none!important}
+.envoltura{max-width:1120px;margin:0 auto;padding:0 18px}
+.papel-picado{display:block;width:100%;height:46px}
+
+header.cabeza{padding:10px 0 20px}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:1.35rem;color:var(--rosa);background:none;border:0;padding:0}
+.botones-barra{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:800;background:var(--rosa);color:#fff;text-decoration:none;display:inline-block;text-align:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--rosa);border:2px solid var(--rosa)}
+.btn-chico{padding:6px 12px;font-size:.86rem}
+.btn-verde{background:var(--menta)}
+.btn-wa{background:var(--wa)}
+.btn-gris{background:var(--gris);color:var(--texto)}
+.insignia{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--menta);color:#fff;font-size:.78rem;margin-left:4px}
+
+.portada{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;margin-top:10px}
+.portada h1{font-size:clamp(1.9rem,5vw,3.1rem)}
+.portada p{color:var(--tenue);max-width:46ch;font-size:1.06rem}
+.portada-arte{background:var(--rosa-suave);border-radius:40% 60% 55% 45%/50% 45% 55% 50%;aspect-ratio:1.25;display:grid;place-items:center}
+.portada-arte svg{width:74%;height:auto}
+
+.fechas{margin:26px 0 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
+.chip{flex:0 0 auto;border:2px solid var(--borde);background:var(--papel);color:var(--texto);border-radius:14px;padding:8px 14px;font-weight:800;text-align:left}
+.chip small{display:block;font-weight:600;color:var(--tenue)}
+.chip[aria-pressed="true"]{border-color:var(--rosa);background:var(--rosa);color:#fff}
+.chip[aria-pressed="true"] small{color:#ffe3ec}
+.aviso{background:var(--vainilla);border-radius:12px;padding:10px 14px;margin:8px 0 0;font-weight:600}
+.aviso.error{background:var(--alerta-suave);color:var(--alerta)}
+.aviso.bien{background:var(--menta-suave);color:var(--menta)}
+
+.diseño{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start;margin:16px 0 40px}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.pan{background:var(--papel);border-radius:22px;padding:14px;box-shadow:var(--sombra);display:flex;flex-direction:column}
+.pan-arte{background:var(--rosa-suave);border-radius:16px;display:grid;place-items:center;height:120px}
+.pan-arte svg{height:92px;width:auto}
+.pan h3{font-size:1.15rem;margin:10px 0 2px}
+.pan p{margin:0;color:var(--tenue);font-size:.9rem;flex:1}
+.pan-pie{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.precio{font-weight:800;font-size:1.15rem;color:var(--rosa)}
+.quedan{font-size:.85rem;color:var(--menta);font-weight:800}
+.quedan.pocas{color:var(--alerta)}
+.contador{display:flex;align-items:center;gap:6px;margin-top:8px}
+.contador button{width:34px;height:34px;border-radius:50%;border:2px solid var(--rosa);background:transparent;color:var(--rosa);font-weight:800;font-size:1.1rem}
+.contador button:disabled{opacity:.35}
+.contador span{min-width:26px;text-align:center;font-weight:800}
+
+.carrito{background:var(--papel);border-radius:22px;padding:18px;box-shadow:var(--sombra);position:sticky;top:12px}
+.carrito ul{list-style:none;padding:0;margin:8px 0}
+.carrito li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--borde)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;margin:10px 0}
+.campo{display:block;margin:8px 0}
+.campo span{display:block;font-size:.88rem;font-weight:800;color:var(--tenue)}
+.campo input,.campo select{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--borde);background:var(--fondo);color:var(--texto);font:inherit}
+.ayuda{font-size:.82rem;color:var(--tenue);margin:2px 0 0}
+.vacio{color:var(--tenue);font-style:italic}
+.pagos{border:0;padding:0;margin:10px 0}
+.pagos legend{font-weight:800;color:var(--tenue);font-size:.88rem;margin-bottom:4px}
+.opcion{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--borde);border-radius:14px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.opcion input{margin-top:4px;accent-color:var(--rosa)}
+.opcion b{display:block}
+.opcion small{color:var(--tenue)}
+.opcion:has(input:checked){border-color:var(--rosa);background:var(--rosa-suave)}
+.enlace{background:none;border:0;color:var(--rosa);font-weight:800;text-decoration:underline;padding:0}
+
+.caja{max-width:520px;margin:24px auto;background:var(--papel);border-radius:20px;padding:22px;box-shadow:var(--sombra)}
+.pago-cabeza{background:var(--mp);color:#fff;padding:16px 20px;font-weight:800;margin:-22px -22px 16px;border-radius:20px 20px 0 0}
+.metodo{display:flex;align-items:center;gap:10px;border:2px solid var(--borde);border-radius:12px;padding:12px;margin:8px 0}
+.metodo input{accent-color:var(--mp)}
+.nota-sim{background:var(--mp-suave);border-radius:10px;padding:10px;font-size:.9rem}
+.pedido-grande{font-family:"Fraunces",Georgia,serif;font-size:2.2rem;color:var(--rosa);text-align:center;margin:2px 0}
+.datos-banco{background:var(--fondo);border:2px dashed var(--borde);border-radius:14px;padding:12px 14px;margin:10px 0}
+.datos-banco div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;flex-wrap:wrap}
+.datos-banco span{color:var(--tenue)}
+.datos-banco b{font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em}
+.copiar{border:0;background:var(--rosa-suave);color:var(--rosa);border-radius:8px;padding:2px 8px;font-weight:800;font-size:.8rem;margin-left:6px}
+.pasos{padding-left:20px}
+.pasos li{margin:6px 0}
+table.ticket{width:100%;border-collapse:collapse;margin:10px 0}
+table.ticket td{padding:5px 0;border-bottom:1px dashed var(--borde)}
+table.ticket td:last-child{text-align:right}
+
+.panel{margin:10px 0 40px}
+.pestañas{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.pestaña{border:2px solid var(--borde);background:var(--papel);color:var(--texto);border-radius:999px;padding:8px 14px;font-weight:800}
+.pestaña[aria-selected="true"]{background:var(--cacao);border-color:var(--cacao);color:var(--fondo)}
+.tarjeta{background:var(--papel);border-radius:18px;padding:18px;box-shadow:var(--sombra);margin-bottom:16px}
+.tarjeta > p{color:var(--tenue);margin-top:0}
+.tabla-scroll{overflow-x:auto}
+table.datos{width:100%;border-collapse:collapse;min-width:680px}
+table.datos th,table.datos td{padding:8px 10px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top}
+table.datos th{color:var(--tenue);font-size:.85rem}
+table.datos small{color:var(--tenue)}
+table.datos input[type=number],table.datos input[type=time]{width:90px;padding:6px 8px;border-radius:10px;border:2px solid var(--borde);background:var(--fondo);color:var(--texto);font:inherit}
+.acciones{display:flex;gap:6px;flex-wrap:wrap}
+.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.cifra{background:var(--rosa-suave);border-radius:16px;padding:14px;font-size:.9rem}
+.cifra b{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.7rem;color:var(--cacao)}
+.cifra.alerta{background:var(--alerta-suave)}
+.cifra.verde{background:var(--menta-suave)}
+.estado{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.e-espera{background:var(--alerta-suave);color:var(--alerta)}
+.e-revisar{background:var(--vainilla);color:var(--cacao)}
+.e-pagado{background:var(--menta-suave);color:var(--menta)}
+.e-local{background:var(--rosa-suave);color:var(--rosa)}
+.e-entregado{background:var(--menta);color:#fff}
+.e-cancelado,.e-rechazado,.e-nopaso{background:var(--gris);color:var(--tenue)}
+.clave{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;word-break:break-all}
+.login{max-width:360px;margin:30px auto}
+.fila-filtro{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:10px}
+.fila-filtro .campo{margin:0;min-width:200px}
+.mostrador{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mostrador button{border:2px solid var(--borde);background:var(--fondo);color:var(--texto);border-radius:16px;padding:10px;text-align:left;font-weight:800}
+.mostrador button small{display:block;color:var(--tenue);font-weight:600}
+.mostrador button:disabled{opacity:.4}
+.paso-num{display:inline-flex;gap:4px;align-items:center}
+.paso-num button{width:28px;height:28px;border-radius:50%;border:2px solid var(--rosa);background:transparent;color:var(--rosa);font-weight:800}
+.paso-num span{min-width:28px;text-align:center;font-weight:800}
+
+.cartel{max-width:400px;margin:0 auto;background:var(--rosa);color:#fff;border-radius:26px;padding:26px;text-align:center}
+.cartel h2{color:#fff;font-size:2.1rem}
+.cartel .qr{background:#fff;border-radius:16px;padding:12px;display:inline-block;margin:12px 0}
+.cartel .qr svg{display:block;width:240px;height:240px}
+.cartel .url{font-size:.78rem;word-break:break-all;opacity:.9}
+
+.toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:340px;background:var(--cacao);color:var(--fondo);padding:14px 16px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(160%);transition:transform .35s ease;z-index:20}
+.toast.ver{transform:translateY(0)}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+footer{color:var(--tenue);text-align:center;font-size:.85rem;padding:20px 0 40px}
+@media (max-width:840px){
+  .portada{grid-template-columns:1fr}
+  .portada-arte{max-width:300px;margin:0 auto}
+  .diseño{grid-template-columns:1fr}
+  .carrito{position:static}
+}
+@media print{
+  body{background:#fff}
+  .papel-picado,header.cabeza,footer,.pestañas,.no-imprimir,#v-panel > .barra,.toast{display:none!important}
+  .cartel{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none}
+}
+
+.opcion.apagada{opacity:.55;cursor:not-allowed;background:var(--gris)}
+.pronto{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--vainilla);color:var(--cacao);font-size:.75rem;font-weight:800}
+.cargando{padding:30px;text-align:center;color:var(--tenue);font-weight:700}
+.btn-actualizar{margin-left:auto}
+.pan-arte.con-foto{height:160px;padding:0;overflow:hidden}
+.pan-arte img{width:100%;height:100%;object-fit:cover;display:block}
+.productos-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.prod{border:2px solid var(--borde);border-radius:18px;padding:14px;background:var(--fondo)}
+.prod.apagado{opacity:.6}
+.prod .pan-arte{background:var(--rosa-suave);margin-bottom:8px}
+.prod textarea,.nuevo-pan textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--borde);background:var(--papel);color:var(--texto);font:inherit;resize:vertical;min-height:56px}
+.prod .campo input{background:var(--papel)}
+.foto-btn{position:relative;overflow:hidden}
+.foto-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.nuevo-pan{display:grid;grid-template-columns:2fr 1fr;gap:10px;align-items:end}
+.nuevo-pan .ancho{grid-column:1/-1}
+@media (max-width:560px){.nuevo-pan{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg class="papel-picado" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><g id="banderas"></g></svg>
+
+<div class="envoltura">
+  <header class="cabeza">
+    <div class="barra">
+      <button class="logo" data-ir="tienda">
+        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 26c0-10 7-16 16-16s16 6 16 16z" fill="#F7A8C4"/><path d="M8 25c2-6 6-10 12-11M20 14c6 1 10 5 12 11M14 25c1-5 3-8 6-9M26 25c-1-5-3-8-6-9" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="4" y="25" width="32" height="6" rx="3" fill="#E9B67A"/></svg>
+        La Concha Rosa
+      </button>
+      <div class="botones-barra">
+        <button class="btn btn-sec btn-chico" data-ir="tienda">Hacer pedido</button>
+        <button class="btn btn-sec btn-chico" data-ir="registrar">Ya transferí</button>
+        <button class="btn btn-chico" id="btnPanel">Panel del dueño</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TIENDA -->
+  <main id="v-tienda">
+    <section class="portada">
+      <div>
+        <h1>Pan dulce recién horneado, apartado desde tu celular</h1>
+        <p>Elige el día, escoge tus piezas y decide cómo pagar: en efectivo al recoger o por transferencia.</p>
+      </div>
+      <div class="portada-arte" id="arteGrande" aria-hidden="true"></div>
+    </section>
+
+    <div id="tiendaCargando" class="cargando">Cargando el pan disponible…</div>
+    <p id="tiendaError" class="aviso error oculto" role="alert"></p>
+
+    <div id="tiendaContenido" class="oculto">
+      <section class="fechas">
+        <h2>¿Para qué día lo quieres?</h2>
+        <div class="chips" id="chips" role="group" aria-label="Fechas disponibles"></div>
+        <p class="aviso" id="horario"></p>
+      </section>
+
+      <div class="diseño">
+        <section>
+          <h2>Nuestro pan</h2>
+          <div class="catalogo" id="catalogo"></div>
+        </section>
+        <aside class="carrito" aria-label="Tu pedido">
+          <h2>Tu pedido</h2>
+          <p id="paraCuando" class="vacio"></p>
+          <ul id="lista"></ul>
+          <div class="total"><span>Total</span><span id="total">$0</span></div>
+          <label class="campo"><span>Tu nombre</span><input id="nombre" autocomplete="name" placeholder="Ej. María López"></label>
+          <label class="campo"><span>Teléfono (WhatsApp)</span><input id="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos"></label>
+          <fieldset class="pagos">
+            <legend>¿Cómo quieres pagar?</legend>
+            <label class="opcion"><input type="radio" name="pago" value="EFECTIVO" checked><span><b>Efectivo al recoger</b><small>Apartas tu pan y pagas en el local.</small></span></label>
+            <label class="opcion"><input type="radio" name="pago" value="TRANSFERENCIA"><span><b>Transferencia o DiMo</b><small>Sin comisión. Te damos la CLABE y tu número de pedido.</small></span></label>
+            <label class="opcion apagada"><input type="radio" name="pago" value="MERCADOPAGO" disabled><span><b>Mercado Pago<span class="pronto">Próximamente</span></b><small>Tarjeta de débito, crédito o saldo.</small></span></label>
+          </fieldset>
+          <button class="btn" id="btnPedir" style="width:100%">Hacer pedido</button>
+          <p id="err" class="aviso error oculto" role="alert"></p>
+          <p style="font-size:.9rem;margin-bottom:0">¿Ya hiciste tu transferencia y se cerró la página? <button class="enlace" data-ir="registrar">Registra tu pago aquí</button></p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- COMPROBANTE -->
+  <main id="v-ok" class="oculto">
+    <div class="caja" id="ticket"></div>
+  </main>
+
+  <!-- YA TRANSFERÍ -->
+  <main id="v-registrar" class="oculto">
+    <div class="caja">
+      <h2>Ya transferí</h2>
+      <p>Escribe el teléfono con el que hiciste tu pedido. Te mostramos tus pedidos por transferencia que todavía no tienen su folio de operación.</p>
+      <label class="campo"><span>Teléfono</span><input id="rTel" inputmode="tel" placeholder="10 dígitos"></label>
+      <button class="btn" id="btnBuscar" style="width:100%">Buscar mis pedidos</button>
+      <div id="rRes"></div>
+    </div>
+  </main>
+
+  <!-- LOGIN -->
+  <main id="v-login" class="oculto">
+    <div class="tarjeta login">
+      <h2>Entrar al panel</h2>
+      <label class="campo"><span>Usuario</span><input id="usr" autocomplete="username"></label>
+      <label class="campo"><span>Contraseña</span><input id="pwd" type="password" autocomplete="current-password"></label>
+      <button class="btn" id="btnEntrar" style="width:100%">Entrar</button>
+      <p id="errLogin" class="aviso error oculto" role="alert"></p>
+    </div>
+  </main>
+
+  <!-- PANEL -->
+  <main id="v-panel" class="oculto panel">
+    <div class="barra">
+      <h1>Panel del dueño</h1>
+      <div class="botones-barra">
+        <button class="btn btn-sec btn-chico" id="btnRecargar">Actualizar</button>
+        <button class="btn btn-sec btn-chico" id="btnSalir">Cerrar sesión</button>
+      </div>
+    </div>
+    <div class="pestañas" role="tablist" id="pest">
+      <button class="pestaña" role="tab" data-p="resumen" aria-selected="true">Resumen</button>
+      <button class="pestaña" role="tab" data-p="mostrador" aria-selected="false">Venta en mostrador</button>
+      <button class="pestaña" role="tab" data-p="verificar" aria-selected="false">Verificar pagos</button>
+      <button class="pestaña" role="tab" data-p="pedidos" aria-selected="false">Todos los pedidos</button>
+      <button class="pestaña" role="tab" data-p="hornear" aria-selected="false">Qué hornear</button>
+      <button class="pestaña" role="tab" data-p="productos" aria-selected="false">Productos</button>
+      <button class="pestaña" role="tab" data-p="existencias" aria-selected="false">Existencias</button>
+      <button class="pestaña" role="tab" data-p="calendario" aria-selected="false">Días que abro</button>
+      <button class="pestaña" role="tab" data-p="cobro" aria-selected="false">Datos de cobro</button>
+      <button class="pestaña" role="tab" data-p="cartel" aria-selected="false">Cartel QR</button>
+    </div>
+    <div id="panel"><div class="cargando">Cargando…</div></div>
+  </main>
+
+  <footer>La Concha Rosa · Pedidos en línea</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbx2jejiaYsNimFJck8Gu4ZZ5zZiOyZVUnvs6m1NwrTlfdy4K1VkksrHwKqwwkczoOME/exec";
+const PAGINA = "https://negociobz.github.io/tienda/panaderia.html";
+const QR_SVG = `<svg viewBox="0 0 45 45" width="240" height="240" shape-rendering="crispEdges" role="img" aria-label="Código QR de la tienda"><rect width="45" height="45" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM17 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM36 2h1v1h-1zM37 2h1v1h-1zM38 2h1v1h-1zM39 2h1v1h-1zM40 2h1v1h-1zM41 2h1v1h-1zM42 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM36 3h1v1h-1zM42 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM36 4h1v1h-1zM38 4h1v1h-1zM39 4h1v1h-1zM40 4h1v1h-1zM42 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM32 5h1v1h-1zM33 5h1v1h-1zM36 5h1v1h-1zM38 5h1v1h-1zM39 5h1v1h-1zM40 5h1v1h-1zM42 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM39 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM25 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM31 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM42 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM39 8h1v1h-1zM40 8h1v1h-1zM41 8h1v1h-1zM42 8h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM34 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM28 10h1v1h-1zM31 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM37 10h1v1h-1zM40 10h1v1h-1zM41 10h1v1h-1zM42 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM34 11h1v1h-1zM35 11h1v1h-1zM36 11h1v1h-1zM38 11h1v1h-1zM40 11h1v1h-1zM41 11h1v1h-1zM42 11h1v1h-1zM2 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM34 12h1v1h-1zM36 12h1v1h-1zM37 12h1v1h-1zM38 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM38 13h1v1h-1zM39 13h1v1h-1zM41 13h1v1h-1zM42 13h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM39 14h1v1h-1zM40 14h1v1h-1zM42 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM37 15h1v1h-1zM38 15h1v1h-1zM41 15h1v1h-1zM42 15h1v1h-1zM2 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM35 16h1v1h-1zM37 16h1v1h-1zM40 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM33 17h1v1h-1zM34 17h1v1h-1zM36 17h1v1h-1zM37 17h1v1h-1zM38 17h1v1h-1zM39 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM33 18h1v1h-1zM35 18h1v1h-1zM37 18h1v1h-1zM39 18h1v1h-1zM40 18h1v1h-1zM41 18h1v1h-1zM42 18h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM36 19h1v1h-1zM37 19h1v1h-1zM38 19h1v1h-1zM39 19h1v1h-1zM41 19h1v1h-1zM42 19h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM34 20h1v1h-1zM35 20h1v1h-1zM36 20h1v1h-1zM38 20h1v1h-1zM39 20h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM38 21h1v1h-1zM39 21h1v1h-1zM42 21h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM34 22h1v1h-1zM40 22h1v1h-1zM42 22h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM25 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM37 23h1v1h-1zM38 23h1v1h-1zM40 23h1v1h-1zM41 23h1v1h-1zM42 23h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM36 24h1v1h-1zM37 24h1v1h-1zM38 24h1v1h-1zM2 25h1v1h-1zM5 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM30 25h1v1h-1zM36 25h1v1h-1zM37 25h1v1h-1zM39 25h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM25 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM39 26h1v1h-1zM40 26h1v1h-1zM41 26h1v1h-1zM3 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM36 27h1v1h-1zM37 27h1v1h-1zM38 27h1v1h-1zM39 27h1v1h-1zM41 27h1v1h-1zM42 27h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM34 28h1v1h-1zM36 28h1v1h-1zM38 28h1v1h-1zM41 28h1v1h-1zM2 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM35 29h1v1h-1zM36 29h1v1h-1zM37 29h1v1h-1zM38 29h1v1h-1zM39 29h1v1h-1zM2 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM31 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM36 30h1v1h-1zM39 30h1v1h-1zM40 30h1v1h-1zM41 30h1v1h-1zM2 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM32 31h1v1h-1zM35 31h1v1h-1zM37 31h1v1h-1zM38 31h1v1h-1zM40 31h1v1h-1zM41 31h1v1h-1zM42 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM40 32h1v1h-1zM2 33h1v1h-1zM7 33h1v1h-1zM9 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM17 33h1v1h-1zM20 33h1v1h-1zM23 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM37 33h1v1h-1zM41 33h1v1h-1zM2 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM23 34h1v1h-1zM24 34h1v1h-1zM28 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM34 34h1v1h-1zM35 34h1v1h-1zM36 34h1v1h-1zM37 34h1v1h-1zM38 34h1v1h-1zM40 34h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM13 35h1v1h-1zM15 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM38 35h1v1h-1zM39 35h1v1h-1zM40 35h1v1h-1zM41 35h1v1h-1zM42 35h1v1h-1zM2 36h1v1h-1zM3 36h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM11 36h1v1h-1zM12 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM16 36h1v1h-1zM17 36h1v1h-1zM18 36h1v1h-1zM20 36h1v1h-1zM22 36h1v1h-1zM24 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM36 36h1v1h-1zM38 36h1v1h-1zM40 36h1v1h-1zM2 37h1v1h-1zM8 37h1v1h-1zM11 37h1v1h-1zM12 37h1v1h-1zM13 37h1v1h-1zM15 37h1v1h-1zM17 37h1v1h-1zM21 37h1v1h-1zM24 37h1v1h-1zM25 37h1v1h-1zM26 37h1v1h-1zM27 37h1v1h-1zM29 37h1v1h-1zM30 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM38 37h1v1h-1zM39 37h1v1h-1zM2 38h1v1h-1zM4 38h1v1h-1zM5 38h1v1h-1zM6 38h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM12 38h1v1h-1zM15 38h1v1h-1zM16 38h1v1h-1zM21 38h1v1h-1zM22 38h1v1h-1zM23 38h1v1h-1zM27 38h1v1h-1zM29 38h1v1h-1zM32 38h1v1h-1zM34 38h1v1h-1zM35 38h1v1h-1zM36 38h1v1h-1zM37 38h1v1h-1zM38 38h1v1h-1zM40 38h1v1h-1zM41 38h1v1h-1zM42 38h1v1h-1zM2 39h1v1h-1zM4 39h1v1h-1zM5 39h1v1h-1zM6 39h1v1h-1zM8 39h1v1h-1zM10 39h1v1h-1zM13 39h1v1h-1zM14 39h1v1h-1zM15 39h1v1h-1zM19 39h1v1h-1zM20 39h1v1h-1zM21 39h1v1h-1zM23 39h1v1h-1zM25 39h1v1h-1zM27 39h1v1h-1zM30 39h1v1h-1zM35 39h1v1h-1zM37 39h1v1h-1zM39 39h1v1h-1zM42 39h1v1h-1zM2 40h1v1h-1zM4 40h1v1h-1zM5 40h1v1h-1zM6 40h1v1h-1zM8 40h1v1h-1zM10 40h1v1h-1zM11 40h1v1h-1zM13 40h1v1h-1zM15 40h1v1h-1zM17 40h1v1h-1zM19 40h1v1h-1zM20 40h1v1h-1zM21 40h1v1h-1zM24 40h1v1h-1zM28 40h1v1h-1zM29 40h1v1h-1zM30 40h1v1h-1zM31 40h1v1h-1zM35 40h1v1h-1zM36 40h1v1h-1zM37 40h1v1h-1zM38 40h1v1h-1zM41 40h1v1h-1zM2 41h1v1h-1zM8 41h1v1h-1zM12 41h1v1h-1zM13 41h1v1h-1zM17 41h1v1h-1zM18 41h1v1h-1zM20 41h1v1h-1zM23 41h1v1h-1zM24 41h1v1h-1zM27 41h1v1h-1zM28 41h1v1h-1zM29 41h1v1h-1zM34 41h1v1h-1zM38 41h1v1h-1zM39 41h1v1h-1zM41 41h1v1h-1zM2 42h1v1h-1zM3 42h1v1h-1zM4 42h1v1h-1zM5 42h1v1h-1zM6 42h1v1h-1zM7 42h1v1h-1zM8 42h1v1h-1zM14 42h1v1h-1zM16 42h1v1h-1zM17 42h1v1h-1zM19 42h1v1h-1zM20 42h1v1h-1zM21 42h1v1h-1zM23 42h1v1h-1zM26 42h1v1h-1zM27 42h1v1h-1zM31 42h1v1h-1zM33 42h1v1h-1zM35 42h1v1h-1zM37 42h1v1h-1zM38 42h1v1h-1zM40 42h1v1h-1z" fill="#3D2A22"/></svg>`;
+
+/* ================= Dibujos ================= */
+const SVG = {
+  P01:`<svg viewBox="0 0 120 90"><path d="M10 62c0-28 22-46 50-46s50 18 50 46z" fill="#F7A8C4"/><path d="M22 60c4-18 18-30 38-32M60 28c20 2 34 14 38 32M38 60c2-14 10-22 22-24M82 60c-2-14-10-22-22-24M60 36v24" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="8" y="60" width="104" height="14" rx="7" fill="#E9B67A"/></svg>`,
+  P02:`<svg viewBox="0 0 120 90"><path d="M8 45 60 14l52 31-52 31z" fill="#B07642"/><g fill="#F5E6C8"><circle cx="40" cy="40" r="2.5"/><circle cx="55" cy="32" r="2.5"/><circle cx="70" cy="44" r="2.5"/><circle cx="52" cy="52" r="2.5"/><circle cx="82" cy="40" r="2.5"/><circle cx="62" cy="62" r="2.5"/><circle cx="34" cy="50" r="2.5"/></g></svg>`,
+  P03:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="48" rx="46" ry="32" fill="#E3A35E"/><ellipse cx="60" cy="48" rx="16" ry="10" fill="#FFD6E3"/><path d="M24 40c8-14 22-20 36-20s28 6 36 20" stroke="#FFF3D6" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/></svg>`,
+  P04:`<svg viewBox="0 0 120 90"><path d="M60 76C30 76 12 60 12 42 12 24 30 14 46 22c6 3 10 9 14 16 4-7 8-13 14-16 16-8 34 2 34 20 0 18-18 34-48 34z" fill="#D9934B"/><path d="M28 40c6-8 16-8 22 0M70 40c6-8 16-8 22 0M34 52c8-6 18-6 26 2M60 54c8-8 18-8 26-2" stroke="#F6D29A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+  P05:`<svg viewBox="0 0 120 90"><path d="M10 50c6-20 30-28 50-28s44 8 50 28c-6 14-30 20-50 20S16 64 10 50z" fill="#E2B272"/><path d="M38 36c10 6 34 6 44 0" stroke="#C88B45" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+  P06:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="48" rx="44" ry="32" fill="#E9B67A"/><path d="M20 44c4-18 22-26 40-26s36 8 40 26c-6 10-22 16-40 16s-34-6-40-16z" fill="#7B4A33"/><ellipse cx="60" cy="44" rx="13" ry="8" fill="#FFD6E3"/><g stroke-width="3" stroke-linecap="round"><path d="M34 38l5 3" stroke="#FFD43B"/><path d="M80 34l4-4" stroke="#69DB7C"/><path d="M84 50l5 2" stroke="#F7A8C4"/><path d="M40 54l-3 4" stroke="#74C0FC"/></g></svg>`
+};
+SVG.GEN = `<svg viewBox="0 0 120 90"><ellipse cx="60" cy="56" rx="48" ry="22" fill="#E2B272"/><path d="M14 54c4-22 24-34 46-34s42 12 46 34c-10 8-28 12-46 12s-36-4-46-12z" fill="#EBC28A"/><path d="M36 36l8 10M56 30l4 12M78 34l-4 11" stroke="#C88B45" stroke-width="4" stroke-linecap="round"/></svg>`;
+const dibujo = id => SVG[id] || SVG.GEN;
+function artePan(p){
+  if(p.foto) return `<div class="pan-arte con-foto"><img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" data-pid="${p.id}" onerror="fotoFallo(this)"></div>`;
+  return `<div class="pan-arte" aria-hidden="true">${dibujo(p.id)}</div>`;
+}
+function fotoFallo(img){ const caja = img.parentNode; caja.classList.remove("con-foto"); caja.innerHTML = dibujo(img.dataset.pid); }
+const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const METODOS = {EFECTIVO:"Efectivo", TRANSFERENCIA:"Transferencia / DiMo", MERCADOPAGO:"Mercado Pago"};
+const ESTADOS = {
+  ESPERA:["Sin folio de operación","e-espera"], REVISAR:["Por verificar","e-revisar"],
+  PAGADO:["Pagado","e-pagado"], LOCAL:["Paga al recoger","e-local"],
+  ENTREGADO:["Entregado","e-entregado"], RECHAZADO:["Pago no encontrado","e-rechazado"],
+  NO_PASO:["No pasó","e-nopaso"], CANCELADO:["Cancelado","e-cancelado"]
+};
+const APARTAN = ["ESPERA","REVISAR","PAGADO","LOCAL","ENTREGADO","RECHAZADO"];
+
+/* ================= Utilidades ================= */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const deIso = s => { const [a,m,d] = s.split("-").map(Number); return new Date(a,m-1,d); };
+const corta = s => { const d = deIso(s); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${String(d.getFullYear()).slice(2)}`; };
+const nomDia = s => DIAS[deIso(s).getDay()];
+const dinero = n => "$" + (+n).toLocaleString("es-MX",{minimumFractionDigits:0,maximumFractionDigits:2});
+const soloDig = s => String(s||"").replace(/\D/g,"");
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function hace(ms){ const m=Math.round((Date.now()-ms)/60000); if(m<1) return "ahora"; if(m<60) return `hace ${m} min`; const h=Math.round(m/60); return h<24?`hace ${h} h`:`hace ${Math.round(h/24)} días`; }
+function normalizaTel(txt){
+  let d = soloDig(txt);
+  if(d.length===13 && d.startsWith("521")) d = d.slice(3);
+  else if(d.length===12 && d.startsWith("52")) d = d.slice(2);
+  else if(d.length===11 && (d.startsWith("1") || d.startsWith("0"))) d = d.slice(1);
+  return d.length===10 ? d : null;
+}
+
+/* ================= Conexión con el servidor ================= */
+async function api(datos){
+  let r;
+  try{
+    r = await fetch(API, {method:"POST", body: JSON.stringify(datos)});
+  }catch(e){ return {ok:false, error:"Sin conexión. Revisa tu internet e inténtalo de nuevo."}; }
+  try{ return await r.json(); }
+  catch(e){ return {ok:false, error:"El servidor no respondió bien. Inténtalo de nuevo en un momento."}; }
+}
+
+/* ================= Tienda ================= */
+let CAT = null, fecha = null, carrito = {};
+const diaDe = (datos, f) => datos.dias.find(d => d.fecha === f);
+function etiqueta(f, hoy){
+  const d = deIso(hoy); d.setDate(d.getDate()+1);
+  const man = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const pre = f===hoy ? "Hoy, " : f===man ? "Mañana, " : "";
+  return `${pre}${nomDia(f)} ${corta(f)}`;
+}
+const horarioTxt = (datos, f) => { const d = diaDe(datos, f) || {}; return `${nomDia(f)} ${corta(f)} de ${d.ap||"?"} a ${d.ci||"?"} h`; };
+function fechasVenta(){
+  return CAT.dias.filter(d => d.abre && !(d.fecha===CAT.hoy && CAT.ahora >= d.ci)).map(d => d.fecha);
+}
+const quedan = (f,pid) => { const d = diaDe(CAT,f); return d && d.inv[pid] ? d.inv[pid].quedan : 0; };
+const totalC = () => Object.entries(carrito).reduce((s,[id,c]) => s + c*CAT.productos.find(p=>p.id===id).precio, 0);
+
+async function cargarTienda(silencioso){
+  if(!silencioso){ $("tiendaCargando").classList.remove("oculto"); }
+  const r = await api({accion:"catalogo"});
+  $("tiendaCargando").classList.add("oculto");
+  if(!r.ok){ $("tiendaError").textContent = r.error || "No se pudo cargar el pan."; $("tiendaError").classList.remove("oculto"); return; }
+  $("tiendaError").classList.add("oculto");
+  CAT = r; $("tiendaContenido").classList.remove("oculto");
+  // si alguien compró mientras tanto, ajusta el carrito a lo que queda
+  if(fecha) Object.keys(carrito).forEach(id => { const q = quedan(fecha,id); if(carrito[id] > q){ if(q>0) carrito[id]=q; else delete carrito[id]; } });
+  pintarTienda();
+}
+function pintarTienda(){
+  if(!CAT) return;
+  const fs = fechasVenta();
+  if(!fs.includes(fecha)){ fecha = fs[0] || null; carrito = {}; }
+  $("chips").innerHTML = fs.map(f => {
+    const t = etiqueta(f, CAT.hoy).split(", ");
+    const titulo = t.length>1 ? t[0] : nomDia(f).replace(/^./, c=>c.toUpperCase());
+    return `<button class="chip" data-fecha="${f}" aria-pressed="${f===fecha}">${titulo}<small>${t.length>1?t[1]:corta(f)}</small></button>`;
+  }).join("") || `<p class="vacio">No hay días abiertos en las próximas dos semanas.</p>`;
+  document.querySelectorAll("[data-fecha]").forEach(b => b.onclick = () => { fecha = b.dataset.fecha; carrito = {}; pintarTienda(); });
+  $("horario").textContent = fecha ? `Recoges tu pan el ${horarioTxt(CAT, fecha)}. Solo mostramos los días que abrimos.` : "";
+
+  $("catalogo").innerHTML = CAT.productos.map(p => {
+    const q = fecha ? quedan(fecha,p.id) : 0, c = carrito[p.id]||0, libres = q - c;
+    return `<article class="pan">
+      ${artePan(p)}
+      <h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
+      <div class="pan-pie"><span class="precio">${dinero(p.precio)}</span>
+        <span class="quedan ${libres<=5?"pocas":""}">${q===0?"Agotado":"Quedan "+libres}</span></div>
+      <div class="contador">
+        <button aria-label="Quitar ${esc(p.nombre)}" data-menos="${p.id}" ${c===0?"disabled":""}>−</button>
+        <span>${c}</span>
+        <button aria-label="Agregar ${esc(p.nombre)}" data-mas="${p.id}" ${libres<=0?"disabled":""}>+</button>
+      </div></article>`;
+  }).join("");
+  document.querySelectorAll("[data-mas]").forEach(b => b.onclick = () => mover(b.dataset.mas, 1));
+  document.querySelectorAll("[data-menos]").forEach(b => b.onclick = () => mover(b.dataset.menos, -1));
+
+  const it = Object.entries(carrito);
+  $("paraCuando").textContent = fecha ? `Para: ${etiqueta(fecha, CAT.hoy)}` : "Elige una fecha";
+  $("lista").innerHTML = it.length ? it.map(([id,c]) => { const p = CAT.productos.find(x=>x.id===id); return `<li><span>${c} × ${esc(p.nombre)}</span><b>${dinero(c*p.precio)}</b></li>`; }).join("") : `<li class="vacio">Agrega piezas con el botón +</li>`;
+  $("total").textContent = dinero(totalC());
+  $("btnPedir").disabled = !it.length;
+}
+function mover(id,n){ const c=(carrito[id]||0)+n; if(c<0 || c>quedan(fecha,id)) return; if(c) carrito[id]=c; else delete carrito[id]; pintarTienda(); }
+
+$("btnPedir").onclick = async () => {
+  const err = $("err"), n = $("nombre").value.trim(), t = normalizaTel($("tel").value);
+  if(!n || !t){ err.textContent = "Escribe tu nombre y un teléfono de 10 dígitos para avisarte cuando tu pan esté listo."; err.classList.remove("oculto"); return; }
+  err.classList.add("oculto"); $("tel").value = t;
+  const metodo = document.querySelector('input[name="pago"]:checked').value;
+  const b = $("btnPedir"); b.disabled = true; b.textContent = "Enviando tu pedido…";
+  const r = await api({accion:"pedir", fecha, cliente:n, telefono:t, metodo,
+    piezas: Object.entries(carrito).map(([pid,cant]) => ({pid, cant}))});
+  b.textContent = "Hacer pedido";
+  if(!r.ok){ err.textContent = r.error; err.classList.remove("oculto"); b.disabled = false; cargarTienda(true); return; }
+  carrito = {};
+  pintarTicket(r.pedido); ir("ok");
+  cargarTienda(true);
+};
+
+/* ================= Comprobante ================= */
+function formFolio(o, origen){
+  return `<label class="campo"><span>Folio de operación de tu transferencia</span>
+    <input id="fo_${o.pedido}" placeholder="Viene en el comprobante de tu banco" autocomplete="off"></label>
+    <p class="ayuda">En algunos bancos aparece como clave de rastreo o número de referencia.</p>
+    <button class="btn btn-verde" style="width:100%;margin-top:8px" data-enviar="${o.pedido}" data-tel="${o.telefono}" data-origen="${origen}">Registrar mi pago</button>
+    <p id="msg_${o.pedido}" class="oculto" role="alert"></p>`;
+}
+function conectarForms(){
+  document.querySelectorAll("[data-enviar]").forEach(b => b.onclick = async () => {
+    const num = b.dataset.enviar, m = $("msg_"+num);
+    b.disabled = true; b.textContent = "Registrando…";
+    const r = await api({accion:"folio", pedido:num, telefono:b.dataset.tel, folio:$("fo_"+num).value});
+    b.disabled = false; b.textContent = "Registrar mi pago";
+    if(!r.ok){ m.className = "aviso error"; m.textContent = r.error; return; }
+    if(b.dataset.origen === "ticket") pintarTicket(r.pedido); else buscarPendientes();
+  });
+  document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = () => {
+    try{ navigator.clipboard.writeText(b.dataset.copiar).then(() => { b.textContent="Copiado"; setTimeout(()=>b.textContent="Copiar",1500); }); }catch(e){}
+  });
+}
+function pintarTicket(o){
+  const c = CAT.cobro, cuando = horarioTxt(CAT, o.fecha);
+  let cabeza = "", cuerpo = "";
+  if(o.estado==="LOCAL") cabeza = `<h2>¡Tu pan está apartado!</h2><p class="aviso">Pagas ${dinero(o.total)} en efectivo cuando lo recojas.</p>`;
+  if(o.estado==="REVISAR") cabeza = `<h2>¡Recibimos tu folio de operación!</h2>
+    <p class="aviso bien">Folio de operación: <b class="clave">${esc(o.folio_operacion)}</b><br>Vamos a confirmar tu pago y te avisamos por WhatsApp.</p>`;
+  if(o.estado==="ESPERA"){
+    cabeza = `<h2>Tu pedido está apartado</h2><p>Para confirmarlo, haz tu transferencia y registra tu folio de operación.</p>`;
+    cuerpo = `<ol class="pasos">
+      <li><b>Transfiere el monto exacto</b> desde la app de tu banco. En el concepto escribe tu número de pedido.
+        <div class="datos-banco">
+          <div><span>Monto exacto</span><b>${dinero(o.total)}</b></div>
+          <div><span>Concepto</span><b>${o.pedido}<button class="copiar" data-copiar="${o.pedido}">Copiar</button></b></div>
+          <div><span>CLABE (${esc(c.banco)})</span><b>${esc(c.clabe)}<button class="copiar" data-copiar="${esc(c.clabe)}">Copiar</button></b></div>
+          <div><span>O por DiMo al celular</span><b>${esc(c.cel)}<button class="copiar" data-copiar="${esc(c.cel)}">Copiar</button></b></div>
+          <div><span>A nombre de</span><b>${esc(c.titular)}</b></div>
+        </div></li>
+      <li><b>Pega aquí el folio de operación</b> que te da tu banco al terminar.</li>
+    </ol>
+    ${formFolio(o,"ticket")}
+    <p class="aviso" style="font-size:.9rem">Sin el folio de operación tu pedido no queda confirmado. Si se cierra esta página, usa el botón <b>Ya transferí</b> con tu teléfono.</p>`;
+  }
+  $("ticket").innerHTML = `${cabeza}
+    <p style="text-align:center;color:var(--tenue);margin:14px 0 0">Tu número de pedido</p>
+    <div class="pedido-grande">${o.pedido}</div>
+    <p style="text-align:center">Recoge en el local el <b>${cuando}</b>.</p>
+    ${cuerpo}
+    <table class="ticket">${o.piezas.map(i => { const p = CAT.productos.find(x=>x.id===i.pid); return `<tr><td>${i.cant} × ${esc(p?p.nombre:i.pid)}</td><td>${dinero(i.cant*i.precio)}</td></tr>`; }).join("")}
+    <tr><td><b>Total</b></td><td><b>${dinero(o.total)}</b></td></tr></table>
+    <p class="ayuda" style="text-align:center">Los pedidos ya pagados que no se recojan a tiempo se guardan para el siguiente día que abrimos.</p>
+    <button class="btn btn-sec" style="width:100%;margin-top:10px" data-ir="tienda">Hacer otro pedido</button>`;
+  conectarNavegacion($("ticket")); conectarForms();
+}
+
+/* ================= Ya transferí ================= */
+async function buscarPendientes(){
+  const t = normalizaTel($("rTel").value), R = $("rRes");
+  if(!t){ R.innerHTML = `<p class="aviso error">Escribe tu teléfono de 10 dígitos.</p>`; return; }
+  R.innerHTML = `<div class="cargando">Buscando…</div>`;
+  if(!CAT) await cargarTienda(true);
+  const r = await api({accion:"pendientes", telefono:t});
+  if(!r.ok){ R.innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return; }
+  const pend = r.pedidos.filter(o => ["ESPERA","RECHAZADO"].includes(o.estado));
+  const enRev = r.pedidos.filter(o => o.estado==="REVISAR");
+  if(!r.pedidos.length){ R.innerHTML = `<p class="aviso">No hay pedidos por transferencia pendientes con ese teléfono.</p>`; return; }
+  const nombre = id => { const p = CAT && CAT.productos.find(x=>x.id===id); return p ? p.nombre : id; };
+  R.innerHTML = (pend.length ? pend.map(o => `
+    <div class="tarjeta" style="margin-top:14px">
+      <h3>Pedido ${o.pedido} · ${dinero(o.total)}</h3>
+      <p style="margin:0">Para el ${CAT?etiqueta(o.fecha,CAT.hoy):o.fecha} · ${o.piezas.map(i=>i.cant+" "+esc(nombre(i.pid))).join(", ")}</p>
+      ${o.estado==="RECHAZADO"?`<p class="aviso error">No encontramos tu pago con el folio anterior. Revisa el comprobante y escribe el folio de operación correcto.</p>`:""}
+      ${formFolio(o,"registrar")}
+    </div>`).join("") : `<p class="aviso">No tienes pagos pendientes de registrar.</p>`)
+    + (enRev.length ? `<p class="aviso bien">Ya recibimos el folio de operación de ${enRev.map(o=>o.pedido).join(", ")}. Lo estamos verificando.</p>` : "");
+  conectarForms();
+}
+$("btnBuscar").onclick = buscarPendientes;
+$("rTel").addEventListener("keydown", e => { if(e.key==="Enter") buscarPendientes(); });
+
+/* ================= Navegación ================= */
+let SESION = null, vista = "tienda", tToast;
+function aviso(t){ const e=$("toast"); e.textContent=t; e.classList.add("ver"); clearTimeout(tToast); tToast=setTimeout(()=>e.classList.remove("ver"),5000); }
+function ir(v){
+  vista = v;
+  ["tienda","ok","registrar","login","panel"].forEach(x => $("v-"+x).classList.toggle("oculto", x!==v));
+  if(v==="tienda") cargarTienda(!!CAT);
+  if(v==="registrar") $("rRes").innerHTML = "";
+  if(v==="panel") cargarPanel();
+  window.scrollTo(0,0);
+}
+function conectarNavegacion(raiz){ raiz.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => ir(b.dataset.ir)); }
+conectarNavegacion(document);
+$("btnPanel").onclick = () => ir(SESION ? "panel" : "login");
+async function entrar(){
+  const usuario = $("usr").value.trim(), clave = $("pwd").value, e = $("errLogin");
+  $("btnEntrar").disabled = true; $("btnEntrar").textContent = "Entrando…";
+  const r = await api({accion:"login", usuario, clave});
+  $("btnEntrar").disabled = false; $("btnEntrar").textContent = "Entrar";
+  if(!r.ok){ e.textContent = r.error || "Usuario o contraseña incorrectos."; e.classList.remove("oculto"); return; }
+  e.classList.add("oculto"); SESION = {usuario, clave}; $("pwd").value = ""; ir("panel");
+}
+$("btnEntrar").onclick = entrar;
+$("pwd").addEventListener("keydown", e => { if(e.key==="Enter") entrar(); });
+$("btnSalir").onclick = () => { SESION = null; PANEL = null; ir("tienda"); };
+$("btnRecargar").onclick = () => cargarPanel();
+
+/* ================= WhatsApp ================= */
+const wa = (o, t) => `https://wa.me/52${o.telefono}?text=${encodeURIComponent(t)}`;
+const msgListo = o => `Hola ${o.cliente}, tu pan de La Concha Rosa ya está listo. Pedido ${o.pedido}. Te esperamos el ${horarioTxt(PANEL,o.fecha)}. ¡Gracias por tu compra!`;
+const msgFaltaFolio = o => `Hola ${o.cliente}, te escribimos de La Concha Rosa. Tu pedido ${o.pedido} por ${dinero(o.total)} todavía no está confirmado porque no hemos recibido el folio de operación de tu transferencia.\n\nPor favor regístralo aquí: ${PAGINA}#ya-transferi\n\nTambién puedes responder a este mensaje con el folio o con una foto de tu comprobante. ¡Gracias!`;
+const msgNoEncontrado = o => `Hola ${o.cliente}, te escribimos de La Concha Rosa. No encontramos el pago de tu pedido ${o.pedido} por ${dinero(o.total)}.\n\nPor favor revisa tu comprobante y registra el folio de operación correcto aquí: ${PAGINA}#ya-transferi\n\nO respóndenos con una foto de tu comprobante. ¡Gracias!`;
+
+/* ================= Panel ================= */
+let PANEL = null, pest = "resumen", diaSel = null, filtro = "TODOS", ocupado = false;
+async function adminApi(datos){ return api(Object.assign({usuario:SESION.usuario, clave:SESION.clave}, datos)); }
+async function cargarPanel(){
+  if(!SESION) return ir("login");
+  if(!PANEL) $("panel").innerHTML = `<div class="cargando">Cargando…</div>`;
+  const r = await adminApi({accion:"panel"});
+  if(!r.ok){ $("panel").innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return; }
+  PANEL = r; pintarPanel();
+}
+async function hacer(datos, exito){
+  if(ocupado) return; ocupado = true;
+  document.body.style.cursor = "progress";
+  const r = await adminApi(datos);
+  ocupado = false; document.body.style.cursor = "";
+  if(!r.ok){ alert(r.error); }
+  else if(exito) aviso(exito);
+  await cargarPanel();
+}
+document.querySelectorAll("#pest button").forEach(b => b.onclick = () => {
+  pest = b.dataset.p;
+  document.querySelectorAll("#pest button").forEach(x => x.setAttribute("aria-selected", x===b));
+  pintarPanel();
+});
+const nombrePan = id => { const p = (PANEL.todosProductos||PANEL.productos).find(x=>x.id===id); return p ? p.nombre : id; };
+const piezasDe = o => o.piezas.map(i => `${i.cant} ${esc(nombrePan(i.pid))}`).join(", ");
+const etq = f => etiqueta(f, PANEL.hoy);
+const etiquetaEstado = e => `<span class="estado ${(ESTADOS[e]||["",""])[1]}">${(ESTADOS[e]||[e])[0]}</span>`;
+const inv = (f,pid) => { const d = diaDe(PANEL,f); return d && d.inv[pid] ? d.inv[pid] : {voy:0,mostrador:0,apartadas:0,quedan:0}; };
+
+function acciones(o){
+  const b = (acc, txt, clase="") => `<button class="btn btn-chico ${clase}" data-accion="${acc}" data-pedido="${o.pedido}">${txt}</button>`;
+  const l = (href, txt) => `<a class="btn btn-wa btn-chico" href="${href}" target="_blank" rel="noopener">${txt}</a>`;
+  let a = "";
+  switch(o.estado){
+    case "ESPERA": a = l(wa(o,msgFaltaFolio(o)),"Recordar por WhatsApp") + b("CAPTURAR","Capturar folio","btn-sec") + b("EFECTIVO","Pagó en efectivo","btn-verde") + b("CANCELADO","Cancelar","btn-gris"); break;
+    case "REVISAR": a = b("PAGADO","Sí llegó","btn-verde") + b("RECHAZADO","No llegó","btn-gris"); break;
+    case "RECHAZADO": a = b("PAGADO","Sí llegó (corregir)","btn-verde") + l(wa(o,msgNoEncontrado(o)),"Avisar por WhatsApp") + b("CAPTURAR","Capturar otro folio","btn-sec") + b("EFECTIVO","Pagó en efectivo") + b("CANCELADO","Cancelar","btn-gris"); break;
+    case "PAGADO": a = l(wa(o,msgListo(o)),"Avisar que está listo") + b("ENTREGADO","Entregado") + b("MOVER","Pasar al siguiente día","btn-sec"); break;
+    case "LOCAL": a = l(wa(o,msgListo(o)),"Avisar que está listo") + b("ENTREGADO","Pagó y se entregó") + b("NO_PASO","No pasó","btn-gris"); break;
+    case "NO_PASO": case "CANCELADO": a = b("REACTIVAR","Reactivar","btn-sec"); break;
+  }
+  return `<div class="acciones">${a}</div>`;
+}
+function accion(num, acc){
+  const o = PANEL.pedidos.find(x => x.pedido===num);
+  if(acc==="CAPTURAR"){
+    const t = prompt(`Folio de operación que te mandó ${o.cliente} para el pedido ${num}:`);
+    if(t) hacer({accion:"capturar", pedido:num, folio:t}, "Folio registrado. Ahora verifícalo.");
+    return;
+  }
+  const preguntas = {
+    EFECTIVO:`¿${o.cliente} pagó ${dinero(o.total)} en efectivo en el local?`,
+    CANCELADO:`¿Cancelar el pedido ${num}? Las piezas vuelven a quedar disponibles para vender.`,
+    NO_PASO:`¿Marcar que ${o.cliente} no pasó por el pedido ${num}? Las piezas vuelven a quedar disponibles para vender.`,
+    MOVER:`¿Pasar el pedido ${num} al siguiente día que abres?`
+  };
+  if(preguntas[acc] && !confirm(preguntas[acc])) return;
+  const hechos = {PAGADO:"Pago confirmado.", RECHAZADO:"Marcado como pago no encontrado.", EFECTIVO:"Marcado como pagado en efectivo.", ENTREGADO:"Pedido entregado.", CANCELADO:"Pedido cancelado.", NO_PASO:"Marcado como no pasó.", REACTIVAR:"Pedido reactivado.", MOVER:"Pedido pasado al siguiente día."};
+  hacer({accion:"estado", pedido:num, nuevo:acc}, hechos[acc]);
+}
+function tablaPedidos(lista, vacio){
+  if(!lista.length) return `<p class="vacio">${vacio}</p>`;
+  return `<div class="tabla-scroll"><table class="datos"><thead><tr>
+    <th>Pedido</th><th>Para</th><th>Cliente</th><th>Piezas</th><th>Total</th><th>Pago</th><th>Folio de operación</th><th>Estado</th><th>Acciones</th>
+  </tr></thead><tbody>${lista.map(o => `<tr>
+    <td><b>${o.pedido}</b><br><small>${hace(o.creado)}</small></td>
+    <td>${etq(o.fecha)}</td>
+    <td>${esc(o.cliente)}<br><small>${o.telefono}</small></td>
+    <td>${piezasDe(o)}</td>
+    <td><b>${dinero(o.total)}</b></td>
+    <td>${METODOS[o.metodo]||o.metodo}${o.metodo_original?`<br><small>Eligió ${(METODOS[o.metodo_original]||"").toLowerCase()}</small>`:""}</td>
+    <td>${o.folio_operacion?`<span class="clave">${esc(o.folio_operacion)}</span>`:"—"}</td>
+    <td>${etiquetaEstado(o.estado)}</td>
+    <td>${acciones(o)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function controlMostrador(f){
+  return PANEL.productos.map(p => { const i = inv(f,p.id);
+    return `<button data-vender="${p.id}" data-dia="${f}" ${i.quedan<=0?"disabled":""}>+1 ${esc(p.nombre)}<small>Quedan ${i.quedan} · vendidas ${i.mostrador}</small></button>`; }).join("");
+}
+function selectorDia(){
+  const abiertos = PANEL.dias.filter(d => d.abre).map(d => d.fecha);
+  if(!diaSel || !abiertos.includes(diaSel)) diaSel = abiertos[0];
+  return {abiertos, html:`<label class="campo" style="max-width:320px"><span>Día</span><select id="selDia">${abiertos.map(f=>`<option value="${f}" ${f===diaSel?"selected":""}>${etq(f)}</option>`).join("")}</select></label>`};
+}
+
+function pintarPanel(){
+  if(!PANEL) return;
+  const P = $("panel"), hoy = PANEL.hoy, man = (PANEL.dias[1]||{}).fecha;
+  const activos = PANEL.pedidos.filter(o => ["ESPERA","REVISAR","PAGADO","LOCAL","ENTREGADO"].includes(o.estado));
+  const pz = l => l.reduce((s,o) => s + o.piezas.reduce((a,i)=>a+i.cant,0), 0);
+  const ventaMostrador = f => PANEL.productos.reduce((s,p) => s + inv(f,p.id).mostrador*p.precio, 0);
+  const dHoy = diaDe(PANEL, hoy);
+
+  if(pest==="resumen"){
+    const cobrado = PANEL.pedidos.filter(o => ["PAGADO","ENTREGADO"].includes(o.estado)).reduce((s,o)=>s+o.total,0);
+    const efectivo = PANEL.pedidos.filter(o => o.estado==="LOCAL").reduce((s,o)=>s+o.total,0);
+    const rev = PANEL.pedidos.filter(o => o.estado==="REVISAR").length;
+    const sin = PANEL.pedidos.filter(o => o.estado==="ESPERA").length;
+    const deHoy = activos.filter(o=>o.fecha===hoy), deMan = activos.filter(o=>o.fecha===man);
+    P.innerHTML = `
+      <div class="resumen">
+        <div class="cifra">Pedidos para hoy<b>${deHoy.length}</b>${pz(deHoy)} piezas</div>
+        <div class="cifra">Pedidos para mañana<b>${deMan.length}</b>${pz(deMan)} piezas</div>
+        <div class="cifra verde">Cobrado en línea<b>${dinero(cobrado)}</b>Pagos confirmados y entregas</div>
+        <div class="cifra verde">Mostrador hoy<b>${dinero(ventaMostrador(hoy))}</b>Ventas en el local</div>
+        <div class="cifra">Efectivo por cobrar<b>${dinero(efectivo)}</b>Pagan al recoger</div>
+        <div class="cifra alerta">Por verificar<b>${rev}</b>Ya mandaron su folio</div>
+        <div class="cifra alerta">Sin folio de operación<b>${sin}</b>Eligieron transferencia</div>
+      </div>
+      ${dHoy && dHoy.abre ? `<div class="tarjeta"><h3>Venta rápida en mostrador (hoy)</h3><p>Toca un pan cada vez que lo vendas en el local. Se descuenta de las existencias de hoy.</p><div class="mostrador">${controlMostrador(hoy)}</div></div>` : ""}
+      <div class="tarjeta"><h3>Pedidos de hoy</h3>${tablaPedidos(PANEL.pedidos.filter(o=>o.fecha===hoy && o.estado!=="CANCELADO").reverse(),"Todavía no hay pedidos para hoy.")}</div>
+      <div class="tarjeta"><h3>Al cerrar el día</h3>
+        <p>Si alguien de <b>efectivo al recoger</b> no pasó, márcalo con <b>No pasó</b> y esas piezas vuelven a estar disponibles. Si alguien que <b>ya pagó</b> no pasó, usa <b>Pasar al siguiente día</b> para guardarle su pan.</p></div>`;
+  }
+
+  if(pest==="mostrador"){
+    const s = selectorDia();
+    P.innerHTML = `<div class="tarjeta"><h3>Venta en mostrador</h3>
+      <p>Registra el pan que vendes directo en el local, para que las existencias cuadren con la tienda en línea.</p>
+      ${s.html}
+      ${diaSel?`<div class="mostrador" style="margin-top:10px">${controlMostrador(diaSel)}</div>
+      <p style="margin-top:14px">Total vendido en mostrador: <b>${dinero(ventaMostrador(diaSel))}</b></p>`:`<p class="vacio">No hay días abiertos.</p>`}</div>`;
+  }
+
+  if(pest==="verificar"){
+    const rev = PANEL.pedidos.filter(o=>o.estado==="REVISAR");
+    const sin = PANEL.pedidos.filter(o=>o.estado==="ESPERA").sort((a,b)=>a.creado-b.creado);
+    const rech = PANEL.pedidos.filter(o=>o.estado==="RECHAZADO");
+    P.innerHTML = `
+      <div class="tarjeta"><h3>Por verificar (${rev.length})</h3>
+        <p>Busca el folio de operación en tu app del banco o en el sitio de comprobantes de Banxico (CEP). Revisa que el monto y el concepto coincidan.</p>
+        ${tablaPedidos(rev,"No hay transferencias por verificar.")}</div>
+      <div class="tarjeta"><h3>Sin folio de operación (${sin.length})</h3>
+        <p>Eligieron transferencia pero no han mandado su folio. Recuérdales por WhatsApp, captura el folio si te lo mandaron por mensaje, o marca que pagaron en efectivo si llegaron al local.</p>
+        ${tablaPedidos(sin,"No hay pedidos pendientes.")}</div>
+      <div class="tarjeta"><h3>Pagos no encontrados (${rech.length})</h3>
+        <p>Marcaste que el dinero no llegó. Si después lo ves en tu banco, usa <b>Sí llegó (corregir)</b>. El folio anterior queda bloqueado para que nadie lo vuelva a usar.</p>
+        ${tablaPedidos(rech,"Ninguno.")}</div>`;
+  }
+
+  if(pest==="pedidos"){
+    const lista = [...PANEL.pedidos].reverse().filter(o => filtro==="TODOS" || o.estado===filtro);
+    P.innerHTML = `<div class="tarjeta"><h3>Todos los pedidos</h3>
+      <div class="fila-filtro"><label class="campo"><span>Mostrar</span><select id="selFiltro">
+        <option value="TODOS">Todos</option>${Object.keys(ESTADOS).map(k=>`<option value="${k}">${ESTADOS[k][0]}</option>`).join("")}
+      </select></label></div>
+      ${tablaPedidos(lista,"No hay pedidos con ese estado.")}</div>`;
+    $("selFiltro").value = filtro;
+    $("selFiltro").onchange = e => { filtro = e.target.value; pintarPanel(); };
+  }
+
+  if(pest==="hornear"){
+    const conPed = PANEL.dias.map(d=>d.fecha).filter(f => PANEL.pedidos.some(o => o.fecha===f && APARTAN.includes(o.estado)));
+    P.innerHTML = conPed.length ? conPed.map(f => `<div class="tarjeta"><h3>${etq(f)}</h3>
+      <div class="tabla-scroll"><table class="datos" style="min-width:520px"><thead><tr><th>Pan</th><th>Apartadas en línea</th><th>Vendidas en mostrador</th><th>Voy a tener</th><th>Quedan</th></tr></thead><tbody>
+      ${PANEL.productos.map(p=>({p,i:inv(f,p.id)})).filter(x=>x.i.apartadas>0).map(x=>`<tr><td>${esc(x.p.nombre)}</td><td><b>${x.i.apartadas}</b></td><td>${x.i.mostrador}</td><td>${x.i.voy}</td><td>${x.i.quedan}</td></tr>`).join("")}
+      </tbody></table></div></div>`).join("")
+      : `<div class="tarjeta"><p>Todavía no hay pedidos. Cuando lleguen, aquí verás cuánto hornear cada día.</p></div>`;
+  }
+
+  if(pest==="existencias"){
+    const s = selectorDia();
+    P.innerHTML = `<div class="tarjeta"><h3>Existencias por día</h3>
+      <p>Voy a tener − apartadas en línea − vendidas en mostrador = quedan. La tienda solo deja apartar lo que queda.</p>
+      ${s.html}
+      ${diaSel?`<div class="tabla-scroll"><table class="datos" style="min-width:620px"><thead><tr><th>Pan</th><th>Voy a tener</th><th>Apartadas en línea</th><th>Vendidas en mostrador</th><th>Quedan</th></tr></thead><tbody>
+      ${PANEL.productos.map(p=>{ const i = inv(diaSel,p.id); return `<tr><td>${esc(p.nombre)}</td>
+        <td><input type="number" min="0" data-inv="${p.id}" value="${i.voy}"></td>
+        <td>${i.apartadas}</td>
+        <td><span class="paso-num"><button aria-label="Quitar venta de ${esc(p.nombre)}" data-mos="${diaSel}|${p.id}|-1">−</button><span>${i.mostrador}</span><button aria-label="Agregar venta de ${esc(p.nombre)}" data-mos="${diaSel}|${p.id}|1">+</button></span></td>
+        <td><b>${i.quedan}</b></td></tr>`; }).join("")}
+      </tbody></table></div>`:`<p class="vacio">No hay días abiertos. Márcalos en Días que abro.</p>`}</div>`;
+  }
+
+  if(pest==="calendario"){
+    P.innerHTML = `<div class="tarjeta"><h3>Días que abro</h3>
+      <p>Los días cerrados no aparecen en la tienda. Después de la hora de cierre, “Hoy” deja de mostrarse.</p>
+      <div class="tabla-scroll"><table class="datos" style="min-width:520px"><thead><tr><th>Día</th><th>¿Abro?</th><th>Abre</th><th>Cierra</th></tr></thead><tbody>
+      ${PANEL.dias.map(d => `<tr><td>${etq(d.fecha)}</td>
+        <td><label><input type="checkbox" data-abre="${d.fecha}" ${d.abre?"checked":""}> ${d.abre?"Abro":"No abro"}</label></td>
+        <td><input type="time" data-ap="${d.fecha}" value="${d.ap}" ${d.abre?"":"disabled"}></td>
+        <td><input type="time" data-ci="${d.fecha}" value="${d.ci}" ${d.abre?"":"disabled"}></td></tr>`).join("")}
+      </tbody></table></div></div>`;
+  }
+
+  if(pest==="cobro"){
+    const c = PANEL.cobro;
+    P.innerHTML = `<div class="tarjeta" style="max-width:520px"><h3>Datos de cobro</h3>
+      <p>Esto es lo que ven tus clientes cuando eligen transferencia. Los de ejemplo son ficticios: cámbialos por los tuyos.</p>
+      <label class="campo"><span>A nombre de</span><input id="cTit" value="${esc(c.titular)}"></label>
+      <label class="campo"><span>Banco</span><input id="cBan" value="${esc(c.banco)}"></label>
+      <label class="campo"><span>CLABE (18 dígitos)</span><input id="cCla" inputmode="numeric" value="${esc(c.clabe)}"></label>
+      <label class="campo"><span>Celular para DiMo</span><input id="cCel" inputmode="tel" value="${esc(c.cel)}"></label>
+      <button class="btn" id="btnCobro">Guardar datos</button></div>`;
+    $("btnCobro").onclick = () => {
+      const clabe = soloDig($("cCla").value), cel = normalizaTel($("cCel").value);
+      if(clabe.length!==18 || !cel){ alert("La CLABE debe tener 18 dígitos y el celular 10."); return; }
+      hacer({accion:"cobro", titular:$("cTit").value.trim(), banco:$("cBan").value.trim(), clabe, cel}, "Datos de cobro guardados.");
+    };
+  }
+
+  if(pest==="productos"){
+    const lista = PANEL.todosProductos || [];
+    P.innerHTML = `<div class="tarjeta"><h3>Agregar un pan nuevo</h3>
+        <p>Empieza con 30 piezas por día; después ajústalas en Existencias.</p>
+        <div class="nuevo-pan">
+          <label class="campo"><span>Nombre</span><input id="nNom" placeholder="Ej. Polvorón"></label>
+          <label class="campo"><span>Precio</span><input id="nPre" inputmode="decimal" placeholder="Ej. 10"></label>
+          <label class="campo ancho"><span>Descripción corta</span><textarea id="nDes" placeholder="Ej. Desmoronable, con azúcar."></textarea></label>
+          <div class="ancho"><button class="btn" id="btnNuevo">Agregar pan</button></div>
+        </div></div>
+      <div class="tarjeta"><h3>Mis panes</h3>
+        <p>Cambia nombre, precio o descripción y da clic en <b>Guardar cambios</b>. Para que un pan deje de salir en la tienda, quítale la palomita de <b>Se vende</b>. La foto se sube desde tu celular o tu computadora.</p>
+        <div class="productos-lista">${lista.map(p => `<div class="prod ${p.activo?"":"apagado"}">
+          ${artePan(p)}
+          <label class="campo"><span>Nombre</span><input id="pn_${p.id}" value="${esc(p.nombre)}"></label>
+          <label class="campo"><span>Precio</span><input id="pp_${p.id}" inputmode="decimal" value="${p.precio}"></label>
+          <label class="campo"><span>Descripción</span><textarea id="pd_${p.id}">${esc(p.desc)}</textarea></label>
+          <label style="display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:800"><input type="checkbox" id="pa_${p.id}" ${p.activo?"checked":""}> Se vende</label>
+          <div class="acciones">
+            <button class="btn btn-chico" data-guardar="${p.id}">Guardar cambios</button>
+            <span class="btn btn-sec btn-chico foto-btn">${p.foto?"Cambiar foto":"Subir foto"}<input type="file" accept="image/*" data-foto="${p.id}" aria-label="Foto de ${esc(p.nombre)}"></span>
+            ${p.foto?`<button class="btn btn-gris btn-chico" data-quitarfoto="${p.id}">Quitar foto</button>`:""}
+          </div></div>`).join("")}</div></div>`;
+    $("btnNuevo").onclick = () => {
+      const nombre = $("nNom").value.trim(), precio = $("nPre").value.trim();
+      if(!nombre || !(Number(precio.replace(",","."))>0)){ alert("Escribe el nombre y un precio mayor a cero."); return; }
+      hacer({accion:"producto", nombre, precio, desc:$("nDes").value.trim()}, `${nombre} agregado. Ya puedes subirle su foto.`);
+    };
+    document.querySelectorAll("[data-guardar]").forEach(b => b.onclick = () => {
+      const id = b.dataset.guardar;
+      hacer({accion:"producto", id, nombre:$("pn_"+id).value.trim(), precio:$("pp_"+id).value.trim(), desc:$("pd_"+id).value.trim(), activo:$("pa_"+id).checked}, "Cambios guardados.");
+    });
+    document.querySelectorAll("[data-foto]").forEach(inp => inp.onchange = async () => {
+      const archivo = inp.files[0]; if(!archivo) return;
+      const etiquetaBtn = inp.parentNode; etiquetaBtn.firstChild.textContent = "Subiendo…";
+      try{
+        const datos = await reducirFoto(archivo);
+        await hacer({accion:"foto", pid:inp.dataset.foto, datos}, "Foto guardada. Ya se ve en la tienda.");
+      }catch(e){ alert(e.message || "No se pudo leer esa foto. Prueba con otra."); pintarPanel(); }
+    });
+    document.querySelectorAll("[data-quitarfoto]").forEach(b => b.onclick = () => {
+      if(confirm("¿Quitar la foto de este pan? Volverá a salir el dibujito.")) hacer({accion:"quitarFoto", pid:b.dataset.quitarfoto}, "Foto quitada.");
+    });
+  }
+
+  if(pest==="cartel"){
+    P.innerHTML = `<div class="tarjeta">
+      <p class="no-imprimir">Imprime este cartel y pégalo en tu local. El QR abre tu tienda en línea.</p>
+      <div class="cartel">
+        <h2>¡Aparta tu pan!</h2>
+        <p>Escanea con la cámara de tu celular, elige tus piezas y paga como prefieras.</p>
+        <div class="qr">${QR_SVG}</div>
+        <p><b>La Concha Rosa</b><br>Efectivo o transferencia</p>
+        <p class="url">${PAGINA}</p>
+      </div>
+      <p style="text-align:center;margin-top:16px" class="no-imprimir"><button class="btn" id="btnImprimir">Imprimir cartel</button></p>
+    </div>`;
+    $("btnImprimir").onclick = () => window.print();
+  }
+
+  // Conectar controles
+  document.querySelectorAll("[data-accion]").forEach(b => b.onclick = () => accion(b.dataset.pedido, b.dataset.accion));
+  const sd = $("selDia"); if(sd) sd.onchange = () => { diaSel = sd.value; pintarPanel(); };
+  document.querySelectorAll("[data-vender]").forEach(b => b.onclick = () => hacer({accion:"mostrador", fecha:b.dataset.dia, pid:b.dataset.vender, cambio:1}));
+  document.querySelectorAll("[data-mos]").forEach(b => b.onclick = () => { const [f,pid,n] = b.dataset.mos.split("|"); hacer({accion:"mostrador", fecha:f, pid, cambio:Number(n)}); });
+  document.querySelectorAll("[data-inv]").forEach(i => i.onchange = () => hacer({accion:"existencia", fecha:diaSel, pid:i.dataset.inv, valor:i.value}, "Existencias guardadas."));
+  document.querySelectorAll("[data-abre]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.abre, abre:i.checked}));
+  document.querySelectorAll("[data-ap]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.ap, ap:i.value}));
+  document.querySelectorAll("[data-ci]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.ci, ci:i.value}));
+}
+
+/* Reduce la foto en el celular antes de subirla, para que suba rápido */
+function reducirFoto(archivo){
+  return new Promise((resolver, fallar) => {
+    const img = new Image(), url = URL.createObjectURL(archivo);
+    img.onload = () => {
+      const max = 900, k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolver(c.toDataURL("image/jpeg", 0.82).split(",")[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); fallar(new Error("No se pudo leer esa foto. Prueba con otra en formato JPG o PNG.")); };
+    img.src = url;
+  });
+}
+
+/* ================= Actualización automática ================= */
+setInterval(() => {
+  if(document.hidden) return;
+  const escribiendo = document.activeElement && ["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName);
+  if(vista==="tienda" && CAT) cargarTienda(true);
+  if(vista==="panel" && SESION && !escribiendo && !ocupado && pest!=="cobro" && pest!=="cartel" && pest!=="productos") cargarPanel();
+}, 30000);
+
+/* ================= Arranque ================= */
+(function papelPicado(){
+  const colores=["#D6336C","#F59F00","#1F8A7A","#7048E8","#F783AC"]; let g="";
+  for(let i=0;i<12;i++){
+    const x=i*50, col=colores[i%colores.length];
+    g+=`<path d="M${x} 0h50v34l-25 12-25-12z" fill="${col}"/><circle cx="${x+25}" cy="16" r="6" fill="var(--fondo)"/><path d="M${x+10} 8l4 4M${x+40} 8l-4 4M${x+12} 28l5-3M${x+38} 28l-5-3" stroke="var(--fondo)" stroke-width="3"/>`;
+  }
+  $("banderas").innerHTML = g + `<path d="M0 1h600" stroke="#5B3A29" stroke-width="2"/>`;
+})();
+$("arteGrande").innerHTML = SVG.P01;
+function porEnlace(){ if(location.hash==="#ya-transferi") ir("registrar"); }
+window.addEventListener("hashchange", porEnlace);
+cargarTienda(false);
+porEnlace();
+</script>
+</body>
+</html>
