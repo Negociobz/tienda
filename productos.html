@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panadería Dulce Pan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#FFF1F5; --papel:#FFFFFF; --rosa:#D6336C; --rosa-suave:#FFD6E3;
+  --cacao:#5B3A29; --texto:#3D2A22; --tenue:#8A6F66; --vainilla:#FFE9B8;
+  --menta:#1F8A7A; --menta-suave:#D3F2EC; --borde:#F3C3D3; --mp:#0A6FD6; --mp-suave:#E7F1FC;
+  --alerta:#C2410C; --alerta-suave:#FFE4D5; --gris:#E9E1E4; --wa:#1E9E5A;
+  --sombra:0 6px 18px rgba(214,51,108,.14);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --fondo:#22161B; --papel:#2E1F25; --rosa:#FF6F9E; --rosa-suave:#4A2633;
+    --cacao:#F2D2BF; --texto:#F6E7EC; --tenue:#C9AFB7; --vainilla:#5A4320;
+    --menta:#4FD1BC; --menta-suave:#173E38; --borde:#5A3443; --mp:#5AA9FF; --mp-suave:#1C2B3D;
+    --alerta:#FF9A62; --alerta-suave:#4A2A1A; --gris:#3E2E34; --wa:#3DD68C;
+    --sombra:0 6px 18px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fondo);color:var(--texto);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:"Fraunces",Georgia,"Times New Roman",serif;color:var(--cacao);margin:0 0 .4em;line-height:1.15}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.oculto{display:none!important}
+.envoltura{max-width:1120px;margin:0 auto;padding:0 18px}
+.papel-picado{display:block;width:100%;height:46px}
+
+header.cabeza{padding:10px 0 20px}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:1.35rem;color:var(--rosa);background:none;border:0;padding:0}
+.botones-barra{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:800;background:var(--rosa);color:#fff;text-decoration:none;display:inline-block;text-align:center}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-sec{background:transparent;color:var(--rosa);border:2px solid var(--rosa)}
+.btn-chico{padding:6px 12px;font-size:.86rem}
+.btn-verde{background:var(--menta)}
+.btn-wa{background:var(--wa)}
+.btn-gris{background:var(--gris);color:var(--texto)}
+.insignia{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--menta);color:#fff;font-size:.78rem;margin-left:4px}
+
+.portada{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;margin-top:10px}
+.portada h1{font-size:clamp(1.9rem,5vw,3.1rem)}
+.portada p{color:var(--tenue);max-width:46ch;font-size:1.06rem}
+.portada-arte{background:var(--rosa-suave);border-radius:40% 60% 55% 45%/50% 45% 55% 50%;aspect-ratio:1.25;display:grid;place-items:center}
+.portada-arte svg{width:74%;height:auto}
+
+.fechas{margin:26px 0 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
+.chip{flex:0 0 auto;border:2px solid var(--borde);background:var(--papel);color:var(--texto);border-radius:14px;padding:8px 14px;font-weight:800;text-align:left}
+.chip small{display:block;font-weight:600;color:var(--tenue)}
+.chip[aria-pressed="true"]{border-color:var(--rosa);background:var(--rosa);color:#fff}
+.chip[aria-pressed="true"] small{color:#ffe3ec}
+.aviso{background:var(--vainilla);border-radius:12px;padding:10px 14px;margin:8px 0 0;font-weight:600}
+.aviso.error{background:var(--alerta-suave);color:var(--alerta)}
+.aviso.bien{background:var(--menta-suave);color:var(--menta)}
+
+.diseño{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start;margin:16px 0 40px}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.pan{background:var(--papel);border-radius:22px;padding:14px;box-shadow:var(--sombra);display:flex;flex-direction:column}
+.pan-arte{background:var(--rosa-suave);border-radius:16px;display:grid;place-items:center;height:120px}
+.pan-arte svg{height:92px;width:auto}
+.pan h3{font-size:1.15rem;margin:10px 0 2px}
+.pan p{margin:0;color:var(--tenue);font-size:.9rem;flex:1}
+.pan-pie{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.precio{font-weight:800;font-size:1.15rem;color:var(--rosa)}
+.quedan{font-size:.85rem;color:var(--menta);font-weight:800}
+.quedan.pocas{color:var(--alerta)}
+.contador{display:flex;align-items:center;gap:6px;margin-top:8px}
+.contador button{width:34px;height:34px;border-radius:50%;border:2px solid var(--rosa);background:transparent;color:var(--rosa);font-weight:800;font-size:1.1rem}
+.contador button:disabled{opacity:.35}
+.contador span{min-width:26px;text-align:center;font-weight:800}
+
+.carrito{background:var(--papel);border-radius:22px;padding:18px;box-shadow:var(--sombra);position:sticky;top:12px}
+.carrito ul{list-style:none;padding:0;margin:8px 0}
+.carrito li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--borde)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;margin:10px 0}
+.campo{display:block;margin:8px 0}
+.campo span{display:block;font-size:.88rem;font-weight:800;color:var(--tenue)}
+.campo input,.campo select{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--borde);background:var(--fondo);color:var(--texto);font:inherit}
+.ayuda{font-size:.82rem;color:var(--tenue);margin:2px 0 0}
+.vacio{color:var(--tenue);font-style:italic}
+.pagos{border:0;padding:0;margin:10px 0}
+.pagos legend{font-weight:800;color:var(--tenue);font-size:.88rem;margin-bottom:4px}
+.opcion{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--borde);border-radius:14px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.opcion input{margin-top:4px;accent-color:var(--rosa)}
+.opcion b{display:block}
+.opcion small{color:var(--tenue)}
+.opcion:has(input:checked){border-color:var(--rosa);background:var(--rosa-suave)}
+.enlace{background:none;border:0;color:var(--rosa);font-weight:800;text-decoration:underline;padding:0}
+
+.caja{max-width:520px;margin:24px auto;background:var(--papel);border-radius:20px;padding:22px;box-shadow:var(--sombra)}
+.pago-cabeza{background:var(--mp);color:#fff;padding:16px 20px;font-weight:800;margin:-22px -22px 16px;border-radius:20px 20px 0 0}
+.metodo{display:flex;align-items:center;gap:10px;border:2px solid var(--borde);border-radius:12px;padding:12px;margin:8px 0}
+.metodo input{accent-color:var(--mp)}
+.nota-sim{background:var(--mp-suave);border-radius:10px;padding:10px;font-size:.9rem}
+.pedido-grande{font-family:"Fraunces",Georgia,serif;font-size:2.2rem;color:var(--rosa);text-align:center;margin:2px 0}
+.datos-banco{background:var(--fondo);border:2px dashed var(--borde);border-radius:14px;padding:12px 14px;margin:10px 0}
+.datos-banco div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;flex-wrap:wrap}
+.datos-banco span{color:var(--tenue)}
+.datos-banco b{font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em}
+.copiar{border:0;background:var(--rosa-suave);color:var(--rosa);border-radius:8px;padding:2px 8px;font-weight:800;font-size:.8rem;margin-left:6px}
+.pasos{padding-left:20px}
+.pasos li{margin:6px 0}
+table.ticket{width:100%;border-collapse:collapse;margin:10px 0}
+table.ticket td{padding:5px 0;border-bottom:1px dashed var(--borde)}
+table.ticket td:last-child{text-align:right}
+
+.panel{margin:10px 0 40px}
+.pestañas{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.pestaña{border:2px solid var(--borde);background:var(--papel);color:var(--texto);border-radius:999px;padding:8px 14px;font-weight:800}
+.pestaña[aria-selected="true"]{background:var(--cacao);border-color:var(--cacao);color:var(--fondo)}
+.tarjeta{background:var(--papel);border-radius:18px;padding:18px;box-shadow:var(--sombra);margin-bottom:16px}
+.tarjeta > p{color:var(--tenue);margin-top:0}
+.tabla-scroll{overflow-x:auto}
+table.datos{width:100%;border-collapse:collapse;min-width:680px}
+table.datos th,table.datos td{padding:8px 10px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top}
+table.datos th{color:var(--tenue);font-size:.85rem}
+table.datos small{color:var(--tenue)}
+table.datos input[type=number],table.datos input[type=time]{width:90px;padding:6px 8px;border-radius:10px;border:2px solid var(--borde);background:var(--fondo);color:var(--texto);font:inherit}
+.acciones{display:flex;gap:6px;flex-wrap:wrap}
+.resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.cifra{background:var(--rosa-suave);border-radius:16px;padding:14px;font-size:.9rem}
+.cifra b{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.7rem;color:var(--cacao)}
+.cifra.alerta{background:var(--alerta-suave)}
+.cifra.verde{background:var(--menta-suave)}
+.estado{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.e-espera{background:var(--alerta-suave);color:var(--alerta)}
+.e-revisar{background:var(--vainilla);color:var(--cacao)}
+.e-pagado{background:var(--menta-suave);color:var(--menta)}
+.e-local{background:var(--rosa-suave);color:var(--rosa)}
+.e-entregado{background:var(--menta);color:#fff}
+.e-cancelado,.e-rechazado,.e-nopaso{background:var(--gris);color:var(--tenue)}
+.clave{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;word-break:break-all}
+.login{max-width:360px;margin:30px auto}
+.fila-filtro{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:10px}
+.fila-filtro .campo{margin:0;min-width:200px}
+.mostrador{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mostrador button{border:2px solid var(--borde);background:var(--fondo);color:var(--texto);border-radius:16px;padding:10px;text-align:left;font-weight:800}
+.mostrador button small{display:block;color:var(--tenue);font-weight:600}
+.mostrador button:disabled{opacity:.4}
+.paso-num{display:inline-flex;gap:4px;align-items:center}
+.paso-num button{width:28px;height:28px;border-radius:50%;border:2px solid var(--rosa);background:transparent;color:var(--rosa);font-weight:800}
+.paso-num span{min-width:28px;text-align:center;font-weight:800}
+
+.cartel{max-width:400px;margin:0 auto;background:var(--rosa);color:#fff;border-radius:26px;padding:26px;text-align:center}
+.cartel h2{color:#fff;font-size:2.1rem}
+.cartel .qr{background:#fff;border-radius:16px;padding:12px;display:inline-block;margin:12px 0}
+.cartel .qr svg{display:block;width:240px;height:240px}
+.cartel .url{font-size:.78rem;word-break:break-all;opacity:.9}
+
+.toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:340px;background:var(--cacao);color:var(--fondo);padding:14px 16px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(160%);transition:transform .35s ease;z-index:20}
+.toast.ver{transform:translateY(0)}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+footer{color:var(--tenue);text-align:center;font-size:.85rem;padding:20px 0 40px}
+@media (max-width:840px){
+  .portada{grid-template-columns:1fr}
+  .portada-arte{max-width:300px;margin:0 auto}
+  .diseño{grid-template-columns:1fr}
+  .carrito{position:static}
+}
+@media print{
+  body{background:#fff}
+  .papel-picado,header.cabeza,footer,.pestañas,.no-imprimir,#v-panel > .barra,.toast{display:none!important}
+  .cartel{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none}
+}
+
+.opcion.apagada{opacity:.55;cursor:not-allowed;background:var(--gris)}
+.cargando{padding:30px;text-align:center;color:var(--tenue);font-weight:700}
+.pan-arte.con-foto{height:160px;padding:0;overflow:hidden}
+.pan-arte img{width:100%;height:100%;object-fit:cover;display:block}
+.paso-num-t{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rosa);color:#fff;font-family:"Nunito",sans-serif;font-size:1rem;margin-right:8px;vertical-align:middle}
+.chip{min-width:120px;font-size:1.05rem}
+.chip small{font-size:.92rem}
+.resumen-fecha{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--rosa-suave);border-radius:12px;padding:10px 12px;font-weight:800;margin:6px 0}
+.resumen-fecha.vacia{background:var(--alerta-suave);color:var(--alerta)}
+.productos-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.prod{border:2px solid var(--borde);border-radius:18px;padding:14px;background:var(--fondo)}
+.prod.apagado{opacity:.6}
+.prod .pan-arte{margin-bottom:8px}
+textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--borde);background:var(--papel);color:var(--texto);font:inherit;resize:vertical;min-height:56px}
+.prod .campo input{background:var(--papel)}
+.foto-btn{position:relative;overflow:hidden}
+.foto-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.form-grid{display:grid;grid-template-columns:2fr 1fr;gap:10px;align-items:end}
+.form-grid .ancho{grid-column:1/-1}
+@media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;padding:10px;background:var(--fondo);border-radius:14px;border:2px solid var(--borde)}
+.burbuja{max-width:80%;padding:8px 12px;border-radius:14px;background:var(--papel);box-shadow:var(--sombra);white-space:pre-wrap;word-break:break-word}
+.burbuja.mia{align-self:flex-end;background:var(--rosa);color:#fff}
+.burbuja small{display:block;opacity:.75;font-size:.75rem;margin-top:2px}
+.compartir-botones{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.ubicacion{background:var(--papel);border-radius:14px;padding:12px 14px;box-shadow:var(--sombra);margin:10px 0}
+.insignia-roja{background:var(--rosa)}
+</style>
+</head>
+<body>
+
+<svg class="papel-picado" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><g id="banderas"></g></svg>
+
+<div class="envoltura">
+  <header class="cabeza">
+    <div class="barra">
+      <button class="logo" data-ir="tienda">
+        <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 26c0-10 7-16 16-16s16 6 16 16z" fill="#F7A8C4"/><path d="M8 25c2-6 6-10 12-11M20 14c6 1 10 5 12 11M14 25c1-5 3-8 6-9M26 25c-1-5-3-8-6-9" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="4" y="25" width="32" height="6" rx="3" fill="#E9B67A"/></svg>
+        <span class="t-titulo">Panadería Dulce Pan</span>
+      </button>
+      <div class="botones-barra">
+        <button class="btn btn-sec btn-chico" data-ir="tienda">Hacer pedido</button>
+        <button class="btn btn-sec btn-chico" data-ir="registrar">Ya transferí</button>
+        <button class="btn btn-sec btn-chico" data-ir="compartir">Compartir</button>
+        <button class="btn btn-chico" id="btnPanel">Panel</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TIENDA -->
+  <main id="v-tienda">
+    <section class="portada">
+      <div>
+        <h1 id="tEslogan">Pan dulce recién horneado, apártalo desde tu celular</h1>
+        <p id="tSubtitulo">Elige el día, escoge tus productos y decide cómo pagar.</p>
+      </div>
+      <div class="portada-arte" id="arteGrande" aria-hidden="true"></div>
+    </section>
+
+    <div id="tiendaCargando" class="cargando">Cargando productos…</div>
+    <p id="tiendaError" class="aviso error oculto" role="alert"></p>
+
+    <div id="tiendaContenido" class="oculto">
+      <section class="fechas">
+        <h2><span class="paso-num-t">1</span>¿Para cuándo lo quieres?</h2>
+        <div class="chips" id="chips" role="group" aria-label="Días disponibles"></div>
+        <p class="aviso" id="horario"></p>
+      </section>
+
+      <div class="diseño">
+        <section>
+          <h2><span class="paso-num-t">2</span><span id="tTituloProductos">Nuestra promoción</span></h2>
+          <div class="catalogo" id="catalogo"></div>
+        </section>
+        <aside class="carrito" aria-label="Tu pedido">
+          <h2><span class="paso-num-t">3</span>Tu pedido</h2>
+          <div id="resumenFecha" class="resumen-fecha vacia"></div>
+          <ul id="lista"></ul>
+          <div class="total"><span>Total</span><span id="total">$0</span></div>
+          <label class="campo"><span>¿A qué hora pasas por él?</span><select id="hora"></select></label>
+          <label class="campo"><span>Tu nombre</span><input id="nombre" autocomplete="name" placeholder="Ej. María López"></label>
+          <label class="campo"><span>Teléfono (WhatsApp)</span><input id="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos"></label>
+          <fieldset class="pagos">
+            <legend>¿Cómo quieres pagar?</legend>
+            <label class="opcion"><input type="radio" name="pago" value="EFECTIVO" checked><span><b>Efectivo al recoger</b><small>Apartas tu pedido y pagas en el local.</small></span></label>
+            <label class="opcion"><input type="radio" name="pago" value="TRANSFERENCIA"><span><b>Transferencia o DiMo</b><small>Sin comisión. Te damos la CLABE y tu número de pedido.</small></span></label>
+            <label class="opcion" id="opMP"><input type="radio" name="pago" value="MERCADOPAGO"><span><b>Mercado Pago</b><small id="mpNota">Tarjeta de débito, crédito o saldo.</small></span></label>
+          </fieldset>
+          <p id="avisoHoy" class="aviso oculto"></p>
+          <button class="btn" id="btnPedir" style="width:100%">Hacer pedido</button>
+          <p id="err" class="aviso error oculto" role="alert"></p>
+          <p style="font-size:.9rem;margin-bottom:0">¿Ya hiciste tu transferencia y se cerró la página? <button class="enlace" data-ir="registrar">Registra tu pago aquí</button></p>
+        </aside>
+      </div>
+      <div id="ubicacionTienda"></div>
+    </div>
+  </main>
+
+  <!-- COMPROBANTE -->
+  <main id="v-ok" class="oculto"><div class="caja" id="ticket"></div></main>
+
+  <!-- YA TRANSFERÍ -->
+  <main id="v-registrar" class="oculto">
+    <div class="caja">
+      <h2>Ya transferí</h2>
+      <p>Escribe el teléfono con el que hiciste tu pedido. Te mostramos tus pedidos por transferencia que todavía no tienen su folio de operación.</p>
+      <label class="campo"><span>Teléfono</span><input id="rTel" inputmode="tel" placeholder="10 dígitos"></label>
+      <button class="btn" id="btnBuscar" style="width:100%">Buscar mis pedidos</button>
+      <div id="rRes"></div>
+    </div>
+  </main>
+
+  <!-- COMPARTIR -->
+  <main id="v-compartir" class="oculto">
+    <div id="cartelPublico"></div>
+  </main>
+
+  <!-- LOGIN -->
+  <main id="v-login" class="oculto">
+    <div class="tarjeta login">
+      <h2>Entrar al panel</h2>
+      <label class="campo"><span>Usuario</span><input id="usr" autocomplete="username"></label>
+      <label class="campo"><span>Contraseña</span><input id="pwd" type="password" autocomplete="current-password"></label>
+      <button class="btn" id="btnEntrar" style="width:100%">Entrar</button>
+      <p id="errLogin" class="aviso error oculto" role="alert"></p>
+    </div>
+  </main>
+
+  <!-- PANEL DEL DUEÑO -->
+  <main id="v-panel" class="oculto panel">
+    <div class="barra">
+      <h1>Panel del dueño</h1>
+      <div class="botones-barra">
+        <button class="btn btn-sec btn-chico" id="btnRecargar">Actualizar</button>
+        <button class="btn btn-sec btn-chico" data-salir>Cerrar sesión</button>
+      </div>
+    </div>
+    <div class="pestañas" role="tablist" id="pest">
+      <button class="pestaña" role="tab" data-p="resumen" aria-selected="true">Resumen</button>
+      <button class="pestaña" role="tab" data-p="verificar" aria-selected="false">Verificar pagos</button>
+      <button class="pestaña" role="tab" data-p="pedidos" aria-selected="false">Todos los pedidos</button>
+      <button class="pestaña" role="tab" data-p="producir" aria-selected="false">Qué producir</button>
+      <button class="pestaña" role="tab" data-p="existencias" aria-selected="false">Existencias</button>
+      <button class="pestaña" role="tab" data-p="productos" aria-selected="false">Productos</button>
+      <button class="pestaña" role="tab" data-p="calendario" aria-selected="false">Días que abro</button>
+      <button class="pestaña" role="tab" data-p="pagos" aria-selected="false">Pagos y avisos</button>
+      <button class="pestaña" role="tab" data-p="textos" aria-selected="false">Textos de la página</button>
+      <button class="pestaña" role="tab" data-p="reportes" aria-selected="false">Reportes PDF</button>
+      <button class="pestaña" role="tab" data-p="cartel" aria-selected="false">Cartel QR</button>
+      <button class="pestaña" role="tab" data-p="soporte" aria-selected="false">Soporte<span id="insSoporte" class="insignia insignia-roja oculto">0</span></button>
+    </div>
+    <div id="panel"><div class="cargando">Cargando…</div></div>
+  </main>
+
+  <!-- SOPORTE (creador) -->
+  <main id="v-soporte" class="oculto panel">
+    <div class="barra">
+      <h1>Mensajes de soporte</h1>
+      <button class="btn btn-sec btn-chico" data-salir>Cerrar sesión</button>
+    </div>
+    <div class="tarjeta" id="chatSoporte"></div>
+  </main>
+
+  <footer><span class="t-titulo">Panadería Dulce Pan</span> · Pedidos en línea</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbx2jejiaYsNimFJck8Gu4ZZ5zZiOyZVUnvs6m1NwrTlfdy4K1VkksrHwKqwwkczoOME/exec";
+const PAGINA = "https://negociobz.github.io/tienda/productos.html";
+const QR_SVG = `<svg viewBox="0 0 45 45" width="240" height="240" shape-rendering="crispEdges" role="img" aria-label="Código QR de la tienda"><rect width="45" height="45" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM25 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM36 2h1v1h-1zM37 2h1v1h-1zM38 2h1v1h-1zM39 2h1v1h-1zM40 2h1v1h-1zM41 2h1v1h-1zM42 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM42 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM36 4h1v1h-1zM38 4h1v1h-1zM39 4h1v1h-1zM40 4h1v1h-1zM42 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM32 5h1v1h-1zM33 5h1v1h-1zM36 5h1v1h-1zM38 5h1v1h-1zM39 5h1v1h-1zM40 5h1v1h-1zM42 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM39 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM25 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM31 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM42 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM39 8h1v1h-1zM40 8h1v1h-1zM41 8h1v1h-1zM42 8h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM34 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM28 10h1v1h-1zM31 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM37 10h1v1h-1zM40 10h1v1h-1zM41 10h1v1h-1zM42 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM34 11h1v1h-1zM35 11h1v1h-1zM36 11h1v1h-1zM38 11h1v1h-1zM40 11h1v1h-1zM41 11h1v1h-1zM42 11h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM34 12h1v1h-1zM36 12h1v1h-1zM37 12h1v1h-1zM38 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM38 13h1v1h-1zM39 13h1v1h-1zM41 13h1v1h-1zM42 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM39 14h1v1h-1zM40 14h1v1h-1zM42 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM37 15h1v1h-1zM38 15h1v1h-1zM41 15h1v1h-1zM42 15h1v1h-1zM2 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM33 16h1v1h-1zM35 16h1v1h-1zM37 16h1v1h-1zM40 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM33 17h1v1h-1zM34 17h1v1h-1zM36 17h1v1h-1zM37 17h1v1h-1zM38 17h1v1h-1zM39 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM33 18h1v1h-1zM35 18h1v1h-1zM37 18h1v1h-1zM39 18h1v1h-1zM40 18h1v1h-1zM41 18h1v1h-1zM42 18h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM36 19h1v1h-1zM37 19h1v1h-1zM38 19h1v1h-1zM39 19h1v1h-1zM41 19h1v1h-1zM42 19h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM35 20h1v1h-1zM36 20h1v1h-1zM38 20h1v1h-1zM39 20h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM38 21h1v1h-1zM39 21h1v1h-1zM42 21h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM34 22h1v1h-1zM40 22h1v1h-1zM42 22h1v1h-1zM3 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM37 23h1v1h-1zM38 23h1v1h-1zM40 23h1v1h-1zM41 23h1v1h-1zM42 23h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM36 24h1v1h-1zM37 24h1v1h-1zM38 24h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM30 25h1v1h-1zM36 25h1v1h-1zM37 25h1v1h-1zM39 25h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM25 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM39 26h1v1h-1zM40 26h1v1h-1zM41 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM36 27h1v1h-1zM37 27h1v1h-1zM38 27h1v1h-1zM39 27h1v1h-1zM41 27h1v1h-1zM42 27h1v1h-1zM5 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM34 28h1v1h-1zM36 28h1v1h-1zM38 28h1v1h-1zM41 28h1v1h-1zM3 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM35 29h1v1h-1zM36 29h1v1h-1zM37 29h1v1h-1zM38 29h1v1h-1zM39 29h1v1h-1zM42 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM31 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM36 30h1v1h-1zM39 30h1v1h-1zM40 30h1v1h-1zM41 30h1v1h-1zM2 31h1v1h-1zM5 31h1v1h-1zM6 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM32 31h1v1h-1zM35 31h1v1h-1zM37 31h1v1h-1zM38 31h1v1h-1zM40 31h1v1h-1zM41 31h1v1h-1zM42 31h1v1h-1zM2 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM15 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM21 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM40 32h1v1h-1zM2 33h1v1h-1zM7 33h1v1h-1zM9 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM20 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM26 33h1v1h-1zM30 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM37 33h1v1h-1zM41 33h1v1h-1zM2 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM13 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM20 34h1v1h-1zM22 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM34 34h1v1h-1zM35 34h1v1h-1zM36 34h1v1h-1zM37 34h1v1h-1zM38 34h1v1h-1zM40 34h1v1h-1zM10 35h1v1h-1zM11 35h1v1h-1zM13 35h1v1h-1zM18 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM23 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM28 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM34 35h1v1h-1zM38 35h1v1h-1zM39 35h1v1h-1zM40 35h1v1h-1zM41 35h1v1h-1zM42 35h1v1h-1zM2 36h1v1h-1zM3 36h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM12 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM16 36h1v1h-1zM18 36h1v1h-1zM19 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM23 36h1v1h-1zM24 36h1v1h-1zM25 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM36 36h1v1h-1zM38 36h1v1h-1zM40 36h1v1h-1zM2 37h1v1h-1zM8 37h1v1h-1zM11 37h1v1h-1zM12 37h1v1h-1zM13 37h1v1h-1zM14 37h1v1h-1zM15 37h1v1h-1zM20 37h1v1h-1zM21 37h1v1h-1zM23 37h1v1h-1zM26 37h1v1h-1zM27 37h1v1h-1zM28 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM38 37h1v1h-1zM39 37h1v1h-1zM2 38h1v1h-1zM4 38h1v1h-1zM5 38h1v1h-1zM6 38h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM12 38h1v1h-1zM13 38h1v1h-1zM15 38h1v1h-1zM17 38h1v1h-1zM22 38h1v1h-1zM23 38h1v1h-1zM29 38h1v1h-1zM32 38h1v1h-1zM34 38h1v1h-1zM35 38h1v1h-1zM36 38h1v1h-1zM37 38h1v1h-1zM38 38h1v1h-1zM40 38h1v1h-1zM41 38h1v1h-1zM42 38h1v1h-1zM2 39h1v1h-1zM4 39h1v1h-1zM5 39h1v1h-1zM6 39h1v1h-1zM8 39h1v1h-1zM10 39h1v1h-1zM13 39h1v1h-1zM14 39h1v1h-1zM15 39h1v1h-1zM19 39h1v1h-1zM21 39h1v1h-1zM23 39h1v1h-1zM24 39h1v1h-1zM25 39h1v1h-1zM27 39h1v1h-1zM28 39h1v1h-1zM30 39h1v1h-1zM35 39h1v1h-1zM37 39h1v1h-1zM39 39h1v1h-1zM42 39h1v1h-1zM2 40h1v1h-1zM4 40h1v1h-1zM5 40h1v1h-1zM6 40h1v1h-1zM8 40h1v1h-1zM10 40h1v1h-1zM11 40h1v1h-1zM13 40h1v1h-1zM15 40h1v1h-1zM17 40h1v1h-1zM19 40h1v1h-1zM20 40h1v1h-1zM21 40h1v1h-1zM24 40h1v1h-1zM28 40h1v1h-1zM29 40h1v1h-1zM30 40h1v1h-1zM31 40h1v1h-1zM35 40h1v1h-1zM36 40h1v1h-1zM37 40h1v1h-1zM38 40h1v1h-1zM41 40h1v1h-1zM2 41h1v1h-1zM8 41h1v1h-1zM12 41h1v1h-1zM13 41h1v1h-1zM17 41h1v1h-1zM18 41h1v1h-1zM20 41h1v1h-1zM23 41h1v1h-1zM24 41h1v1h-1zM27 41h1v1h-1zM28 41h1v1h-1zM29 41h1v1h-1zM34 41h1v1h-1zM38 41h1v1h-1zM39 41h1v1h-1zM41 41h1v1h-1zM2 42h1v1h-1zM3 42h1v1h-1zM4 42h1v1h-1zM5 42h1v1h-1zM6 42h1v1h-1zM7 42h1v1h-1zM8 42h1v1h-1zM14 42h1v1h-1zM16 42h1v1h-1zM17 42h1v1h-1zM19 42h1v1h-1zM20 42h1v1h-1zM21 42h1v1h-1zM23 42h1v1h-1zM26 42h1v1h-1zM27 42h1v1h-1zM31 42h1v1h-1zM33 42h1v1h-1zM35 42h1v1h-1zM37 42h1v1h-1zM38 42h1v1h-1zM40 42h1v1h-1z" fill="#3D2A22"/></svg>`;
+
+/* ================= Dibujos ================= */
+const SVG = {
+  P01:`<svg viewBox="0 0 120 90"><path d="M10 62c0-28 22-46 50-46s50 18 50 46z" fill="#F7A8C4"/><path d="M22 60c4-18 18-30 38-32M60 28c20 2 34 14 38 32M38 60c2-14 10-22 22-24M82 60c-2-14-10-22-22-24M60 36v24" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="8" y="60" width="104" height="14" rx="7" fill="#E9B67A"/></svg>`,
+  P02:`<svg viewBox="0 0 120 90"><path d="M8 45 60 14l52 31-52 31z" fill="#B07642"/><g fill="#F5E6C8"><circle cx="40" cy="40" r="2.5"/><circle cx="55" cy="32" r="2.5"/><circle cx="70" cy="44" r="2.5"/><circle cx="52" cy="52" r="2.5"/><circle cx="82" cy="40" r="2.5"/><circle cx="62" cy="62" r="2.5"/><circle cx="34" cy="50" r="2.5"/></g></svg>`,
+  P03:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="48" rx="46" ry="32" fill="#E3A35E"/><ellipse cx="60" cy="48" rx="16" ry="10" fill="#FFD6E3"/><path d="M24 40c8-14 22-20 36-20s28 6 36 20" stroke="#FFF3D6" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/></svg>`,
+  P04:`<svg viewBox="0 0 120 90"><path d="M60 76C30 76 12 60 12 42 12 24 30 14 46 22c6 3 10 9 14 16 4-7 8-13 14-16 16-8 34 2 34 20 0 18-18 34-48 34z" fill="#D9934B"/><path d="M28 40c6-8 16-8 22 0M70 40c6-8 16-8 22 0M34 52c8-6 18-6 26 2M60 54c8-8 18-8 26-2" stroke="#F6D29A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+  P05:`<svg viewBox="0 0 120 90"><path d="M10 50c6-20 30-28 50-28s44 8 50 28c-6 14-30 20-50 20S16 64 10 50z" fill="#E2B272"/><path d="M38 36c10 6 34 6 44 0" stroke="#C88B45" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+  GEN:`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="56" rx="48" ry="22" fill="#E2B272"/><path d="M14 54c4-22 24-34 46-34s42 12 46 34c-10 8-28 12-46 12s-36-4-46-12z" fill="#EBC28A"/><path d="M36 36l8 10M56 30l4 12M78 34l-4 11" stroke="#C88B45" stroke-width="4" stroke-linecap="round"/></svg>`
+};
+const dibujo = id => SVG[id] || SVG.GEN;
+const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const METODOS = {EFECTIVO:"Efectivo", TRANSFERENCIA:"Transferencia / DiMo", MERCADOPAGO:"Mercado Pago"};
+const ESTADOS = {
+  ESPERA:["Sin folio de operación","e-espera"], REVISAR:["Por verificar","e-revisar"],
+  ESPERA_MP:["Esperando Mercado Pago","e-espera"],
+  PAGADO:["Pagado","e-pagado"], LOCAL:["Paga al recoger","e-local"],
+  ENTREGADO:["Entregado","e-entregado"], RECHAZADO:["Pago no encontrado","e-rechazado"],
+  NO_PASO:["No pasó","e-nopaso"], CANCELADO:["Cancelado","e-cancelado"]
+};
+const APARTAN = ["ESPERA","REVISAR","PAGADO","LOCAL","ENTREGADO","RECHAZADO","ESPERA_MP"];
+const ACTIVOS = ["ESPERA","REVISAR","PAGADO","LOCAL","ENTREGADO","ESPERA_MP"];
+
+/* ================= Utilidades ================= */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+function deIso(s){
+  s = String(s||"");
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  if(m) return new Date(+m[1], +m[2]-1, +m[3]);
+  const d = new Date(s); return isNaN(d) ? new Date() : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+const isoDe = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const corta = s => { const d = deIso(s); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${String(d.getFullYear()).slice(2)}`; };
+const nomDia = s => DIAS[deIso(s).getDay()];
+const dinero = n => "$" + (+n||0).toLocaleString("es-MX",{minimumFractionDigits:0,maximumFractionDigits:2});
+const soloDig = s => String(s||"").replace(/\D/g,"");
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const minutos = t => { const p = String(t||"0:0").split(":"); return (+p[0])*60 + (+p[1]||0); };
+const hhmm = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+function hace(ms){ const m=Math.round((Date.now()-ms)/60000); if(m<1) return "ahora"; if(m<60) return `hace ${m} min`; const h=Math.round(m/60); return h<24?`hace ${h} h`:`hace ${Math.round(h/24)} días`; }
+function normalizaTel(txt){
+  let d = soloDig(txt);
+  if(d.length===13 && d.startsWith("521")) d = d.slice(3);
+  else if(d.length===12 && d.startsWith("52")) d = d.slice(2);
+  else if(d.length===11 && (d.startsWith("1") || d.startsWith("0"))) d = d.slice(1);
+  return d.length===10 ? d : null;
+}
+function etiqueta(f, hoy){
+  const d = deIso(hoy); d.setDate(d.getDate()+1);
+  const pre = f===hoy ? "Hoy, " : f===isoDe(d) ? "Mañana, " : "";
+  return `${pre}${nomDia(f)} ${corta(f)}`;
+}
+function artePan(p){
+  if(p.foto) return `<div class="pan-arte con-foto"><img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" data-pid="${p.id}" onerror="fotoFallo(this)"></div>`;
+  return `<div class="pan-arte" aria-hidden="true">${dibujo(p.id)}</div>`;
+}
+function fotoFallo(img){ const caja = img.parentNode; caja.classList.remove("con-foto"); caja.innerHTML = dibujo(img.dataset.pid); }
+
+/* ================= Conexión ================= */
+async function api(datos){
+  let r;
+  try{ r = await fetch(API, {method:"POST", body: JSON.stringify(datos)}); }
+  catch(e){ return {ok:false, error:"Sin conexión. Revisa tu internet e inténtalo de nuevo."}; }
+  try{ return await r.json(); }
+  catch(e){ return {ok:false, error:"El servidor no respondió bien. Inténtalo de nuevo en un momento."}; }
+}
+
+/* ================= Textos de la página ================= */
+let TEXTOS = {titulo:"Panadería Dulce Pan", eslogan:"", subtitulo:"", tituloProductos:"Nuestra promoción", direccion:"", mapa:""};
+function aplicarTextos(t){
+  if(!t) return; TEXTOS = t;
+  document.title = t.titulo;
+  document.querySelectorAll(".t-titulo").forEach(e => e.textContent = t.titulo);
+  $("tEslogan").textContent = t.eslogan;
+  $("tSubtitulo").textContent = t.subtitulo;
+  $("tTituloProductos").textContent = t.tituloProductos;
+  $("ubicacionTienda").innerHTML = bloqueUbicacion();
+}
+function bloqueUbicacion(){
+  if(!TEXTOS.direccion && !TEXTOS.mapa) return "";
+  return `<div class="ubicacion"><b>📍 Dónde recoger</b><br>${esc(TEXTOS.direccion)}${TEXTOS.mapa?`<br><a class="enlace" href="${esc(TEXTOS.mapa)}" target="_blank" rel="noopener">Ver en el mapa</a>`:""}</div>`;
+}
+
+/* ================= Tienda ================= */
+let CAT = null, fecha = null, carrito = {}, horaSel = "";
+const diaDe = (datos, f) => datos.dias.find(d => d.fecha === f);
+const horarioTxt = (datos, f) => { const d = diaDe(datos, f) || {}; return `${nomDia(f)} ${corta(f)} de ${d.ap||"?"} a ${d.ci||"?"} h`; };
+const fechasVenta = () => CAT.dias.filter(d => d.abre && !(d.fecha===CAT.hoy && CAT.ahora >= d.ci)).map(d => d.fecha);
+const quedan = (f,pid) => { const d = diaDe(CAT,f); return d && d.inv[pid] ? d.inv[pid].quedan : 0; };
+const totalC = () => Object.entries(carrito).reduce((s,[id,c]) => { const p = CAT.productos.find(x=>x.id===id); return s + (p ? c*p.precio : 0); }, 0);
+function horariosDe(f){
+  const d = diaDe(CAT, f); if(!d) return [];
+  const r = []; let m = Math.ceil(minutos(d.ap)/30)*30;
+  const fin = minutos(d.ci) - 30, ahora = minutos(CAT.ahora);
+  for(; m <= fin; m += 30) if(f !== CAT.hoy || m > ahora) r.push(hhmm(m));
+  return r;
+}
+function necesitaAviso(f){
+  if(!CAT.aviso || !(CAT.aviso.horas > 0) || f !== CAT.hoy) return false;
+  const d = diaDe(CAT, f); return minutos(d.ap) - minutos(CAT.ahora) < CAT.aviso.horas*60;
+}
+
+async function cargarTienda(silencioso){
+  if(!silencioso) $("tiendaCargando").classList.remove("oculto");
+  const r = await api({accion:"catalogo"});
+  $("tiendaCargando").classList.add("oculto");
+  if(!r.ok){ $("tiendaError").textContent = r.error || "No se pudieron cargar los productos."; $("tiendaError").classList.remove("oculto"); return; }
+  $("tiendaError").classList.add("oculto");
+  CAT = r; aplicarTextos(r.textos);
+  $("tiendaContenido").classList.remove("oculto");
+  if(fecha) Object.keys(carrito).forEach(id => { const q = quedan(fecha,id); if(carrito[id] > q){ if(q>0) carrito[id]=q; else delete carrito[id]; } });
+  pintarTienda();
+}
+function pintarTienda(){
+  if(!CAT) return;
+  const fs = fechasVenta();
+  if(fecha && !fs.includes(fecha)){ fecha = null; carrito = {}; }
+  $("chips").innerHTML = fs.map(f => {
+    const t = etiqueta(f, CAT.hoy).split(", ");
+    const titulo = t.length>1 ? t[0] : nomDia(f).replace(/^./, c=>c.toUpperCase());
+    return `<button class="chip" data-fecha="${f}" aria-pressed="${f===fecha}">${titulo}<small>${t.length>1?t[1]:corta(f)}</small></button>`;
+  }).join("") || `<p class="vacio">No hay días abiertos en las próximas dos semanas.</p>`;
+  document.querySelectorAll("[data-fecha]").forEach(b => b.onclick = () => { fecha = b.dataset.fecha; carrito = {}; horaSel = ""; pintarTienda(); });
+  $("horario").textContent = fecha ? `Recoges tu pedido el ${horarioTxt(CAT, fecha)}.` : "👆 Toca el día en que quieres recoger tu pedido.";
+
+  $("catalogo").innerHTML = CAT.productos.map(p => {
+    const q = fecha ? quedan(fecha,p.id) : 0, c = carrito[p.id]||0, libres = q - c;
+    return `<article class="pan">
+      ${artePan(p)}
+      <h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
+      <div class="pan-pie"><span class="precio">${dinero(p.precio)}</span>
+        <span class="quedan ${libres<=5?"pocas":""}">${!fecha?"Elige un día":q===0?"Agotado":"Quedan "+libres}</span></div>
+      <div class="contador">
+        <button aria-label="Quitar ${esc(p.nombre)}" data-menos="${p.id}" ${c===0?"disabled":""}>−</button>
+        <span>${c}</span>
+        <button aria-label="Agregar ${esc(p.nombre)}" data-mas="${p.id}" ${!fecha||libres<=0?"disabled":""}>+</button>
+      </div></article>`;
+  }).join("") || `<p class="vacio">Por ahora no hay productos a la venta.</p>`;
+  document.querySelectorAll("[data-mas]").forEach(b => b.onclick = () => mover(b.dataset.mas, 1));
+  document.querySelectorAll("[data-menos]").forEach(b => b.onclick = () => mover(b.dataset.menos, -1));
+
+  // Resumen del pedido
+  const rf = $("resumenFecha");
+  if(fecha){ rf.className = "resumen-fecha"; rf.innerHTML = `<span>📅 Para: ${etiqueta(fecha, CAT.hoy)}</span><button class="enlace" id="cambiarDia">Cambiar día</button>`; $("cambiarDia").onclick = () => $("chips").scrollIntoView({behavior:"smooth", block:"center"}); }
+  else { rf.className = "resumen-fecha vacia"; rf.textContent = "Todavía no eliges el día (paso 1)."; }
+  const it = Object.entries(carrito);
+  $("lista").innerHTML = it.length ? it.map(([id,c]) => { const p = CAT.productos.find(x=>x.id===id); return `<li><span>${c} × ${esc(p.nombre)}</span><b>${dinero(c*p.precio)}</b></li>`; }).join("") : `<li class="vacio">Agrega productos con el botón +</li>`;
+  const total = totalC();
+  $("total").textContent = dinero(total);
+
+  // Horario para recoger
+  const hs = fecha ? horariosDe(fecha) : [];
+  if(!hs.includes(horaSel)) horaSel = "";
+  $("hora").innerHTML = !fecha ? `<option value="">Primero elige el día</option>`
+    : hs.length ? `<option value="">Elige una hora</option>` + hs.map(h => `<option value="${h}" ${h===horaSel?"selected":""}>${h} h</option>`).join("")
+    : `<option value="">Ya no hay horarios para ese día</option>`;
+  $("hora").disabled = !fecha || !hs.length;
+
+  // Mercado Pago según la compra mínima
+  const mp = CAT.mp || {activo:false, minimo:0}, inp = document.querySelector('input[value="MERCADOPAGO"]');
+  const disponible = mp.activo && total >= mp.minimo && total > 0;
+  inp.disabled = !disponible; $("opMP").classList.toggle("apagada", !disponible);
+  $("mpNota").textContent = !mp.activo ? "Próximamente."
+    : total < mp.minimo && mp.prueba ? `Modo prueba. Disponible en compras desde ${dinero(mp.minimo)}.${total>0?` Te faltan ${dinero(mp.minimo-total)}.`:""}`
+    : mp.prueba ? "Modo prueba: la pantalla de pago es simulada y no se cobra nada."
+    : total < mp.minimo ? `Disponible en compras desde ${dinero(mp.minimo)}.${total>0?` Te faltan ${dinero(mp.minimo-total)}.`:""}`
+    : "Paga con tarjeta de débito, crédito o saldo.";
+  if(!disponible && inp.checked) document.querySelector('input[value="EFECTIVO"]').checked = true;
+
+  // Aviso por WhatsApp si es para hoy y ya está cerca la hora
+  const av = $("avisoHoy");
+  if(fecha && necesitaAviso(fecha)){ av.textContent = "📲 " + CAT.aviso.texto; av.classList.remove("oculto"); }
+  else av.classList.add("oculto");
+
+  $("btnPedir").disabled = !it.length;
+}
+$("hora").onchange = e => { horaSel = e.target.value; };
+function mover(id,n){ if(!fecha) return; const c=(carrito[id]||0)+n; if(c<0 || c>quedan(fecha,id)) return; if(c) carrito[id]=c; else delete carrito[id]; pintarTienda(); }
+
+$("btnPedir").onclick = async () => {
+  const err = $("err"), mostrar = t => { err.textContent = t; err.classList.remove("oculto"); };
+  const n = $("nombre").value.trim(), t = normalizaTel($("tel").value);
+  if(!fecha){ mostrar("Elige el día en que quieres recoger tu pedido (paso 1)."); $("chips").scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  if(!horaSel){ mostrar("Elige a qué hora pasas por tu pedido."); $("hora").focus(); return; }
+  if(!n || !t){ mostrar("Escribe tu nombre y un teléfono de 10 dígitos para avisarte cuando tu pedido esté listo."); return; }
+  err.classList.add("oculto"); $("tel").value = t;
+  const metodo = document.querySelector('input[name="pago"]:checked').value;
+  const pzs = Object.entries(carrito).map(([id,c]) => `${c} ${CAT.productos.find(p=>p.id===id).nombre}`).join(", ");
+  const extra = necesitaAviso(fecha) ? `\n\n${CAT.aviso.texto}` : "";
+  if(!confirm(`Revisa tu pedido:\n\n📅 Para: ${etiqueta(fecha, CAT.hoy)}\n🕔 Pasas a las ${horaSel} h\n🛍️ ${pzs}\n💰 Total: ${dinero(totalC())}\n💳 Pago: ${METODOS[metodo]}${extra}\n\n¿Es correcto?`)) return;
+  const b = $("btnPedir"); b.disabled = true; b.textContent = "Enviando tu pedido…";
+  const r = await api({accion:"pedir", fecha, hora:horaSel, cliente:n, telefono:t, metodo, pagina:PAGINA,
+    piezas: Object.entries(carrito).map(([pid,cant]) => ({pid, cant}))});
+  b.textContent = "Hacer pedido";
+  if(!r.ok){ mostrar(r.error); b.disabled = false; cargarTienda(true); return; }
+  carrito = {}; horaSel = "";
+  if(r.simulado){ pantallaPagoPrueba(r.pedido); ir("ok"); cargarTienda(true); return; }
+  if(r.mp_url){ $("ticket").innerHTML = `<h2>Te estamos llevando a Mercado Pago…</h2><p>Tu número de pedido es <b>${r.pedido.pedido}</b>.</p><p><a class="btn" href="${esc(r.mp_url)}">Ir a pagar</a></p>`; ir("ok"); location.href = r.mp_url; return; }
+  pintarTicket(r.pedido); ir("ok"); cargarTienda(true);
+};
+
+/* ================= Comprobante ================= */
+const nombreEnPedido = i => i.nombre || ((CAT && CAT.productos.find(x=>x.id===i.pid)) || {}).nombre || i.pid;
+function formFolio(o, origen){
+  return `<label class="campo"><span>Folio de operación de tu transferencia</span>
+    <input id="fo_${o.pedido}" placeholder="Viene en el comprobante de tu banco" autocomplete="off"></label>
+    <p class="ayuda">En algunos bancos aparece como clave de rastreo o número de referencia.</p>
+    <button class="btn btn-verde" style="width:100%;margin-top:8px" data-enviar="${o.pedido}" data-tel="${o.telefono}" data-origen="${origen}">Registrar mi pago</button>
+    <p id="msg_${o.pedido}" class="oculto" role="alert"></p>`;
+}
+function conectarForms(){
+  document.querySelectorAll("[data-enviar]").forEach(b => b.onclick = async () => {
+    const num = b.dataset.enviar, m = $("msg_"+num);
+    b.disabled = true; b.textContent = "Registrando…";
+    const r = await api({accion:"folio", pedido:num, telefono:b.dataset.tel, folio:$("fo_"+num).value});
+    b.disabled = false; b.textContent = "Registrar mi pago";
+    if(!r.ok){ m.className = "aviso error"; m.textContent = r.error; return; }
+    if(b.dataset.origen === "ticket") pintarTicket(r.pedido); else buscarPendientes();
+  });
+  document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = () => {
+    try{ navigator.clipboard.writeText(b.dataset.copiar).then(() => { b.textContent="Copiado"; setTimeout(()=>b.textContent="Copiar",1500); }); }catch(e){}
+  });
+}
+function pintarTicket(o, mpEstado){
+  const c = CAT.cobro, cuando = `${nomDia(o.fecha)} ${corta(o.fecha)} a las ${o.hora_recoger||"?"} h`;
+  let cabeza = "", cuerpo = "";
+  if(o.estado==="LOCAL") cabeza = `<h2>¡Tu pedido está apartado!</h2><p class="aviso">Pagas ${dinero(o.total)} en efectivo cuando lo recojas.</p>`;
+  if(o.estado==="PAGADO") cabeza = `<h2>¡Pago aprobado!</h2><p class="aviso bien">${String(o.folio_operacion).startsWith("PRUEBA")?"Pago de prueba registrado (no se cobró nada).":"Tu pago con Mercado Pago quedó registrado."}</p>`;
+  if(o.estado==="REVISAR") cabeza = `<h2>¡Recibimos tu folio de operación!</h2>
+    <p class="aviso bien">Folio de operación: <b class="clave">${esc(o.folio_operacion)}</b><br>Vamos a confirmar tu pago y te avisamos por WhatsApp.</p>`;
+  if(o.estado==="ESPERA_MP") cabeza = `<h2>Tu pago todavía no se completa</h2>
+    <p class="aviso">${mpEstado==="pending"||mpEstado==="in_process"?"Mercado Pago está procesando tu pago. En cuanto se apruebe, tu pedido queda confirmado.":"Si no terminaste de pagar, puedes intentarlo otra vez. Tu pedido sigue apartado."}</p>
+    <div class="acciones" style="justify-content:center">${CAT.mp && CAT.mp.prueba ? `<button class="btn" id="btnIrPrueba">Pagar (prueba)</button>` : `${o.mp_link?`<a class="btn" href="${esc(o.mp_link)}">Pagar con Mercado Pago</a>`:""}<button class="btn btn-sec" id="btnRevisarMP">Ya pagué, revisar</button>`}</div>`;
+  if(o.estado==="ESPERA"){
+    cabeza = `<h2>Tu pedido está apartado</h2><p>Para confirmarlo, haz tu transferencia y registra tu folio de operación.</p>`;
+    cuerpo = `<ol class="pasos">
+      <li><b>Transfiere el monto exacto</b> desde la app de tu banco. En el concepto escribe tu número de pedido.
+        <div class="datos-banco">
+          <div><span>Monto exacto</span><b>${dinero(o.total)}</b></div>
+          <div><span>Concepto</span><b>${o.pedido}<button class="copiar" data-copiar="${o.pedido}">Copiar</button></b></div>
+          <div><span>CLABE (${esc(c.banco)})</span><b>${esc(c.clabe)}<button class="copiar" data-copiar="${esc(c.clabe)}">Copiar</button></b></div>
+          <div><span>O por DiMo al celular</span><b>${esc(c.cel)}<button class="copiar" data-copiar="${esc(c.cel)}">Copiar</button></b></div>
+          <div><span>A nombre de</span><b>${esc(c.titular)}</b></div>
+        </div></li>
+      <li><b>Pega aquí el folio de operación</b> que te da tu banco al terminar.</li>
+    </ol>
+    ${formFolio(o,"ticket")}
+    <p class="aviso" style="font-size:.9rem">Sin el folio de operación tu pedido no queda confirmado. Si se cierra esta página, usa el botón <b>Ya transferí</b> con tu teléfono.</p>`;
+  }
+  const avisoWA = o.confirmar_wa==="SI" ? `<p class="aviso">📲 ${esc(CAT.aviso.texto)}</p>` : "";
+  $("ticket").innerHTML = `${cabeza}${avisoWA}
+    <p style="text-align:center;color:var(--tenue);margin:14px 0 0">Tu número de pedido</p>
+    <div class="pedido-grande">${o.pedido}</div>
+    <p style="text-align:center">Pasa por él el <b>${cuando}</b>.</p>
+    ${bloqueUbicacion()}
+    ${cuerpo}
+    <table class="ticket">${o.piezas.map(i => `<tr><td>${i.cant} × ${esc(nombreEnPedido(i))}</td><td>${dinero(i.cant*i.precio)}</td></tr>`).join("")}
+    <tr><td><b>Total</b></td><td><b>${dinero(o.total)}</b></td></tr></table>
+    <p class="ayuda" style="text-align:center">Los pedidos ya pagados que no se recojan a tiempo se guardan para el siguiente día que abrimos.</p>
+    <button class="btn btn-sec" style="width:100%;margin-top:10px" data-ir="tienda">Hacer otro pedido</button>`;
+  conectarNavegacion($("ticket")); conectarForms();
+  const ip = $("btnIrPrueba"); if(ip) ip.onclick = () => pantallaPagoPrueba(o);
+  const rv = $("btnRevisarMP");
+  if(rv) rv.onclick = async () => { rv.disabled = true; rv.textContent = "Revisando…"; const r = await api({accion:"verificarMP", pedido:o.pedido, telefono:o.telefono}); if(r.ok) pintarTicket(r.pedido, r.mpEstado); else { alert(r.error); rv.disabled = false; rv.textContent = "Ya pagué, revisar"; } };
+}
+
+/* Pantalla de pago simulada (modo prueba) */
+function pantallaPagoPrueba(o){
+  $("ticket").innerHTML = `<div class="pago-cabeza">Mercado Pago · MODO PRUEBA</div>
+    <p class="nota-sim">Esto es una prueba: no se cobra nada ni se piden datos de tarjeta. Cuando el negocio active el cobro real, aquí aparecerá la página oficial de Mercado Pago.</p>
+    <p>Pedido <b>${o.pedido}</b> para ${etiqueta(o.fecha, CAT.hoy)} a las ${o.hora_recoger} h</p>
+    <div class="total"><span>Total a pagar</span><span>${dinero(o.total)}</span></div>
+    <label class="metodo"><input type="radio" name="mpPrueba" checked> Tarjeta de débito</label>
+    <label class="metodo"><input type="radio" name="mpPrueba"> Tarjeta de crédito</label>
+    <label class="metodo"><input type="radio" name="mpPrueba"> Saldo en Mercado Pago</label>
+    <button class="btn" style="width:100%;background:var(--mp);margin-top:10px" id="btnPagarPrueba">Pagar (prueba)</button>
+    <p class="ayuda" style="text-align:center">Si no pagas, tu pedido queda apartado como pendiente de pago.</p>`;
+  $("btnPagarPrueba").onclick = async () => {
+    const b = $("btnPagarPrueba"); b.disabled = true; b.textContent = "Procesando…";
+    const r = await api({accion:"simularPagoMP", pedido:o.pedido, telefono:o.telefono});
+    if(!r.ok){ alert(r.error); b.disabled = false; b.textContent = "Pagar (prueba)"; return; }
+    pintarTicket(r.pedido);
+  };
+}
+
+/* Regreso desde Mercado Pago */
+async function revisarRegresoMP(){
+  const q = new URLSearchParams(location.search);
+  const pedido = q.get("pedido"), tel = q.get("tel");
+  if(!pedido || !tel) return false;
+  history.replaceState(null, "", location.pathname);
+  ir("ok"); $("ticket").innerHTML = `<div class="cargando">Revisando tu pago…</div>`;
+  if(!CAT) await cargarTienda(true);
+  const r = await api({accion:"verificarMP", pedido, telefono:tel, pago: q.get("payment_id") || q.get("collection_id")});
+  if(!r.ok){ $("ticket").innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return true; }
+  pintarTicket(r.pedido, r.mpEstado);
+  return true;
+}
+
+/* ================= Ya transferí ================= */
+async function buscarPendientes(){
+  const t = normalizaTel($("rTel").value), R = $("rRes");
+  if(!t){ R.innerHTML = `<p class="aviso error">Escribe tu teléfono de 10 dígitos.</p>`; return; }
+  R.innerHTML = `<div class="cargando">Buscando…</div>`;
+  if(!CAT) await cargarTienda(true);
+  const r = await api({accion:"pendientes", telefono:t});
+  if(!r.ok){ R.innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return; }
+  const pend = r.pedidos.filter(o => ["ESPERA","RECHAZADO"].includes(o.estado));
+  const enRev = r.pedidos.filter(o => o.estado==="REVISAR");
+  if(!r.pedidos.length){ R.innerHTML = `<p class="aviso">No hay pedidos por transferencia pendientes con ese teléfono.</p>`; return; }
+  R.innerHTML = (pend.length ? pend.map(o => `
+    <div class="tarjeta" style="margin-top:14px">
+      <h3>Pedido ${o.pedido} · ${dinero(o.total)}</h3>
+      <p style="margin:0">Para el ${etiqueta(o.fecha, CAT.hoy)} · ${o.piezas.map(i=>i.cant+" "+esc(nombreEnPedido(i))).join(", ")}</p>
+      ${o.estado==="RECHAZADO"?`<p class="aviso error">No encontramos tu pago con el folio anterior. Revisa el comprobante y escribe el folio de operación correcto.</p>`:""}
+      ${formFolio(o,"registrar")}
+    </div>`).join("") : `<p class="aviso">No tienes pagos pendientes de registrar.</p>`)
+    + (enRev.length ? `<p class="aviso bien">Ya recibimos el folio de operación de ${enRev.map(o=>o.pedido).join(", ")}. Lo estamos verificando.</p>` : "");
+  conectarForms();
+}
+$("btnBuscar").onclick = buscarPendientes;
+$("rTel").addEventListener("keydown", e => { if(e.key==="Enter") buscarPendientes(); });
+
+/* ================= Compartir y cartel ================= */
+function cartelHTML(){
+  return `<div class="cartel">
+      <h2>¡Haz tu pedido!</h2>
+      <p>Escanea con la cámara de tu celular, elige tus productos y paga como prefieras.</p>
+      <div class="qr">${QR_SVG}</div>
+      <p><b>${esc(TEXTOS.titulo)}</b>${TEXTOS.direccion?`<br>📍 ${esc(TEXTOS.direccion)}`:""}</p>
+      <p class="url">${PAGINA}</p>
+    </div>`;
+}
+function pintarCompartir(){
+  const textoCompartir = `¡Haz tu pedido en ${TEXTOS.titulo}! Elige tus productos y apártalos desde tu celular: ${PAGINA}`;
+  $("cartelPublico").innerHTML = `<div class="tarjeta">
+      <p class="no-imprimir" style="text-align:center">Comparte nuestra tienda con tu familia y amigos.</p>
+      ${cartelHTML()}
+      <div class="compartir-botones no-imprimir">
+        <button class="btn" id="btnCompartir">Compartir enlace</button>
+        <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(textoCompartir)}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+        <button class="btn btn-sec" id="btnCopiarLink">Copiar enlace</button>
+        <button class="btn btn-sec" id="btnImprimirCartel">Imprimir cartel</button>
+      </div>
+      ${bloqueUbicacion()}
+    </div>`;
+  $("btnCompartir").onclick = async () => {
+    if(navigator.share){ try{ await navigator.share({title:TEXTOS.titulo, text:textoCompartir, url:PAGINA}); }catch(e){} }
+    else $("btnCopiarLink").click();
+  };
+  $("btnCopiarLink").onclick = () => { try{ navigator.clipboard.writeText(PAGINA).then(() => aviso("Enlace copiado.")); }catch(e){ prompt("Copia este enlace:", PAGINA); } };
+  $("btnImprimirCartel").onclick = () => window.print();
+}
+
+/* ================= Navegación y sesión ================= */
+let SESION = null, vista = "tienda", tToast;
+function aviso(t){ const e=$("toast"); e.textContent=t; e.classList.add("ver"); clearTimeout(tToast); tToast=setTimeout(()=>e.classList.remove("ver"),5000); }
+function ir(v){
+  vista = v;
+  ["tienda","ok","registrar","compartir","login","panel","soporte"].forEach(x => $("v-"+x).classList.toggle("oculto", x!==v));
+  if(v==="tienda") cargarTienda(!!CAT);
+  if(v==="registrar") $("rRes").innerHTML = "";
+  if(v==="compartir") pintarCompartir();
+  if(v==="panel") cargarPanel();
+  if(v==="soporte") cargarChat($("chatSoporte"));
+  window.scrollTo(0,0);
+}
+function conectarNavegacion(raiz){ raiz.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => ir(b.dataset.ir)); }
+conectarNavegacion(document);
+$("btnPanel").onclick = () => ir(!SESION ? "login" : SESION.rol==="soporte" ? "soporte" : "panel");
+async function entrar(){
+  const usuario = $("usr").value.trim(), clave = $("pwd").value, e = $("errLogin");
+  $("btnEntrar").disabled = true; $("btnEntrar").textContent = "Entrando…";
+  const r = await api({accion:"login", usuario, clave});
+  $("btnEntrar").disabled = false; $("btnEntrar").textContent = "Entrar";
+  if(!r.ok){ e.textContent = r.error || "Usuario o contraseña incorrectos."; e.classList.remove("oculto"); return; }
+  e.classList.add("oculto"); SESION = {usuario, clave, rol:r.rol}; $("pwd").value = "";
+  ir(r.rol==="soporte" ? "soporte" : "panel");
+}
+$("btnEntrar").onclick = entrar;
+$("pwd").addEventListener("keydown", e => { if(e.key==="Enter") entrar(); });
+document.querySelectorAll("[data-salir]").forEach(b => b.onclick = () => { SESION = null; PANEL = null; ir("tienda"); });
+$("btnRecargar").onclick = () => cargarPanel();
+
+/* ================= Mensajes de soporte ================= */
+async function cargarChat(caja, enviar){
+  if(!SESION) return;
+  const yo = SESION.rol==="soporte" ? "SOPORTE" : "DUENO";
+  const borrador = $("chatTexto") ? $("chatTexto").value : "";
+  if(!caja.querySelector(".chat")) caja.innerHTML = `<div class="cargando">Cargando mensajes…</div>`;
+  const r = await api(Object.assign({usuario:SESION.usuario, clave:SESION.clave, accion: enviar ? "enviarMensaje" : "mensajes"}, enviar ? {texto:enviar} : {}));
+  if(!r.ok){ caja.innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return; }
+  const otro = yo==="SOPORTE" ? "Dueño" : "Soporte";
+  caja.innerHTML = `<h3>${yo==="SOPORTE"?"Conversación con el dueño":"Escríbele a soporte"}</h3>
+    <p style="color:var(--tenue);margin-top:0">${yo==="SOPORTE"?"Aquí ves y contestas los mensajes del dueño de la tienda.":"¿Algo no funciona o tienes una duda? Escribe aquí y te contestamos."}</p>
+    <div class="chat" id="chatLista">${r.mensajes.length ? r.mensajes.map(m => `<div class="burbuja ${m.de===yo?"mia":""}">${esc(m.texto)}<small>${m.de===yo?"Tú":otro} · ${new Date(m.creado).toLocaleString("es-MX",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</small></div>`).join("") : `<p class="vacio">Todavía no hay mensajes.</p>`}</div>
+    <label class="campo" style="margin-top:10px"><span>Tu mensaje</span><textarea id="chatTexto" rows="3" placeholder="Escribe aquí…"></textarea></label>
+    <button class="btn" id="chatEnviar">Enviar</button>`;
+  $("chatTexto").value = enviar ? "" : borrador;
+  const lista = $("chatLista"); lista.scrollTop = lista.scrollHeight;
+  $("chatEnviar").onclick = () => { const t = $("chatTexto").value.trim(); if(!t) return; $("chatEnviar").disabled = true; cargarChat(caja, t); };
+  if(yo==="DUENO"){ $("insSoporte").classList.add("oculto"); if(PANEL) PANEL.sinLeer = 0; }
+}
+
+/* ================= WhatsApp ================= */
+const wa = (o, t) => `https://wa.me/52${o.telefono}?text=${encodeURIComponent(t)}`;
+const cuandoDe = o => `${nomDia(o.fecha)} ${corta(o.fecha)} a las ${o.hora_recoger||"?"} h`;
+const msgListo = o => `Hola ${o.cliente}, tu pedido de ${TEXTOS.titulo} ya está listo. Pedido ${o.pedido}. Te esperamos el ${cuandoDe(o)}. ¡Gracias por tu compra!`;
+const msgConfirmar = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Recibimos tu pedido ${o.pedido} para el ${cuandoDe(o)}. Te confirmamos que sí lo tendremos listo. ¡Gracias!`;
+const msgFaltaFolio = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Tu pedido ${o.pedido} por ${dinero(o.total)} todavía no está confirmado porque no hemos recibido el folio de operación de tu transferencia.\n\nPor favor regístralo aquí: ${PAGINA}#ya-transferi\n\nTambién puedes responder a este mensaje con el folio o con una foto de tu comprobante. ¡Gracias!`;
+const msgNoEncontrado = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. No encontramos el pago de tu pedido ${o.pedido} por ${dinero(o.total)}.\n\nPor favor revisa tu comprobante y registra el folio de operación correcto aquí: ${PAGINA}#ya-transferi\n\nO respóndenos con una foto de tu comprobante. ¡Gracias!`;
+const msgPagoMP = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Vimos que tu pago con Mercado Pago del pedido ${o.pedido} por ${dinero(o.total)} no se completó. Puedes intentarlo aquí: ${o.mp_link}\n\nO si prefieres, pagas en efectivo al recoger. ¡Gracias!`;
+
+/* ================= Panel ================= */
+let PANEL = null, pest = "resumen", diaSel = null, filtro = "TODOS", ocupado = false;
+const adminApi = datos => api(Object.assign({usuario:SESION.usuario, clave:SESION.clave}, datos));
+async function cargarPanel(){
+  if(!SESION) return ir("login");
+  if(!PANEL) $("panel").innerHTML = `<div class="cargando">Cargando…</div>`;
+  const r = await adminApi({accion:"panel"});
+  if(!r.ok){ $("panel").innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return; }
+  PANEL = r; aplicarTextos(r.textos);
+  const ins = $("insSoporte"); ins.textContent = r.sinLeer; ins.classList.toggle("oculto", !r.sinLeer);
+  pintarPanel();
+}
+async function hacer(datos, exito){
+  if(ocupado) return; ocupado = true; document.body.style.cursor = "progress";
+  const r = await adminApi(datos);
+  ocupado = false; document.body.style.cursor = "";
+  if(!r.ok) alert(r.error); else if(exito) aviso(exito);
+  await cargarPanel();
+  return r;
+}
+document.querySelectorAll("#pest button").forEach(b => b.onclick = () => {
+  pest = b.dataset.p;
+  document.querySelectorAll("#pest button").forEach(x => x.setAttribute("aria-selected", x===b));
+  pintarPanel();
+});
+const nombrePan = id => { const p = (PANEL.todosProductos||PANEL.productos).find(x=>x.id===id); return p ? p.nombre : id; };
+const nombreItem = i => i.nombre || nombrePan(i.pid);
+const piezasDe = o => o.piezas.map(i => `${i.cant} ${esc(nombreItem(i))}`).join(", ");
+const etq = f => etiqueta(f, PANEL.hoy);
+const etiquetaEstado = e => `<span class="estado ${(ESTADOS[e]||["",""])[1]}">${(ESTADOS[e]||[e])[0]}</span>`;
+const inv = (f,pid) => { const d = diaDe(PANEL,f); return d && d.inv[pid] ? d.inv[pid] : {voy:0,mostrador:0,apartadas:0,quedan:0}; };
+const porHora = (a,b) => (a.hora_recoger||"99").localeCompare(b.hora_recoger||"99");
+
+function acciones(o){
+  const b = (acc, txt, clase="") => `<button class="btn btn-chico ${clase}" data-accion="${acc}" data-pedido="${o.pedido}">${txt}</button>`;
+  const l = (href, txt) => `<a class="btn btn-wa btn-chico" href="${href}" target="_blank" rel="noopener">${txt}</a>`;
+  let a = "";
+  if(o.confirmar_wa==="SI" && ACTIVOS.includes(o.estado) && o.estado!=="ENTREGADO")
+    a += l(wa(o,msgConfirmar(o)),"Confirmar por WhatsApp") + b("CONFIRMADO_WA","Ya lo confirmé","btn-sec");
+  switch(o.estado){
+    case "ESPERA": a += l(wa(o,msgFaltaFolio(o)),"Recordar por WhatsApp") + b("CAPTURAR","Capturar folio","btn-sec") + b("EFECTIVO","Pagó en efectivo","btn-verde") + b("CANCELADO","Cancelar","btn-gris"); break;
+    case "REVISAR": a += b("PAGADO","Sí llegó","btn-verde") + b("RECHAZADO","No llegó","btn-gris"); break;
+    case "ESPERA_MP": a += b("REVISARMP","Revisar pago","btn-verde") + (o.mp_link?l(wa(o,msgPagoMP(o)),"Avisar por WhatsApp"):"") + b("EFECTIVO","Pagó en efectivo") + b("CANCELADO","Cancelar","btn-gris"); break;
+    case "RECHAZADO": a += b("PAGADO","Sí llegó (corregir)","btn-verde") + l(wa(o,msgNoEncontrado(o)),"Avisar por WhatsApp") + b("CAPTURAR","Capturar otro folio","btn-sec") + b("EFECTIVO","Pagó en efectivo") + b("CANCELADO","Cancelar","btn-gris"); break;
+    case "PAGADO": a += l(wa(o,msgListo(o)),"Avisar que está listo") + b("ENTREGADO","Entregado") + b("MOVER","Pasar al siguiente día","btn-sec"); break;
+    case "LOCAL": a += l(wa(o,msgListo(o)),"Avisar que está listo") + b("ENTREGADO","Pagó y se entregó") + b("NO_PASO","No pasó","btn-gris"); break;
+    case "NO_PASO": case "CANCELADO": a += b("REACTIVAR","Reactivar","btn-sec"); break;
+  }
+  return `<div class="acciones">${a}</div>`;
+}
+function accion(num, acc){
+  const o = PANEL.pedidos.find(x => x.pedido===num);
+  if(acc==="CAPTURAR"){
+    const t = prompt(`Folio de operación que te mandó ${o.cliente} para el pedido ${num}:`);
+    if(t) hacer({accion:"capturar", pedido:num, folio:t}, "Folio registrado. Ahora verifícalo.");
+    return;
+  }
+  if(acc==="REVISARMP"){ hacer({accion:"revisarMP", pedido:num}).then(r => { if(r && r.ok) aviso(r.mpEstado==="approved" ? "¡Pago aprobado!" : r.mpEstado==="sin_pago" ? "Todavía no hay pago en Mercado Pago." : "Estado en Mercado Pago: " + r.mpEstado); }); return; }
+  const preguntas = {
+    EFECTIVO:`¿${o.cliente} pagó ${dinero(o.total)} en efectivo en el local?`,
+    CANCELADO:`¿Cancelar el pedido ${num}? Las piezas vuelven a quedar disponibles para vender.`,
+    NO_PASO:`¿Marcar que ${o.cliente} no pasó por el pedido ${num}? Las piezas vuelven a quedar disponibles para vender.`,
+    MOVER:`¿Pasar el pedido ${num} al siguiente día que abres?`
+  };
+  if(preguntas[acc] && !confirm(preguntas[acc])) return;
+  const hechos = {PAGADO:"Pago confirmado.", RECHAZADO:"Marcado como pago no encontrado.", EFECTIVO:"Marcado como pagado en efectivo.", ENTREGADO:"Pedido entregado.", CANCELADO:"Pedido cancelado.", NO_PASO:"Marcado como no pasó.", REACTIVAR:"Pedido reactivado.", MOVER:"Pedido pasado al siguiente día.", CONFIRMADO_WA:"Marcado como confirmado."};
+  hacer({accion:"estado", pedido:num, nuevo:acc}, hechos[acc]);
+}
+function tablaPedidos(lista, vacio){
+  if(!lista.length) return `<p class="vacio">${vacio}</p>`;
+  return `<div class="tabla-scroll"><table class="datos"><thead><tr>
+    <th>Pedido</th><th>Para</th><th>Hora</th><th>Cliente</th><th>Productos</th><th>Total</th><th>Pago</th><th>Folio</th><th>Estado</th><th>Acciones</th>
+  </tr></thead><tbody>${lista.map(o => `<tr>
+    <td><b>${o.pedido}</b><br><small>${hace(o.creado)}</small></td>
+    <td>${etq(o.fecha)}</td>
+    <td><b>${o.hora_recoger||"—"}</b>${o.confirmar_wa==="SI"?`<br><small>📲 Confirmar</small>`:""}</td>
+    <td>${esc(o.cliente)}<br><small>${o.telefono}</small></td>
+    <td>${piezasDe(o)}</td>
+    <td><b>${dinero(o.total)}</b></td>
+    <td>${METODOS[o.metodo]||o.metodo}${String(o.folio_operacion).startsWith("PRUEBA")?`<br><small>🧪 Pago de prueba</small>`:""}${o.metodo_original?`<br><small>Eligió ${(METODOS[o.metodo_original]||"").toLowerCase()}</small>`:""}</td>
+    <td>${o.folio_operacion?`<span class="clave">${esc(o.folio_operacion)}</span>`:"—"}</td>
+    <td>${etiquetaEstado(o.estado)}</td>
+    <td>${acciones(o)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function selectorDia(){
+  const abiertos = PANEL.dias.filter(d => d.abre).map(d => d.fecha);
+  if(!diaSel || !abiertos.includes(diaSel)) diaSel = abiertos[0];
+  return `<label class="campo" style="max-width:320px"><span>Día</span><select id="selDia">${abiertos.map(f=>`<option value="${f}" ${f===diaSel?"selected":""}>${etq(f)}</option>`).join("")}</select></label>`;
+}
+const ventaMostrador = f => PANEL.productos.reduce((s,p) => s + inv(f,p.id).mostrador*p.precio, 0);
+
+function pintarPanel(){
+  if(!PANEL) return;
+  const P = $("panel"), hoy = PANEL.hoy, man = (PANEL.dias[1]||{}).fecha;
+  const activos = PANEL.pedidos.filter(o => ACTIVOS.includes(o.estado));
+  const pz = l => l.reduce((s,o) => s + o.piezas.reduce((a,i)=>a+i.cant,0), 0);
+
+  if(pest==="resumen"){
+    const cobrado = PANEL.pedidos.filter(o => ["PAGADO","ENTREGADO"].includes(o.estado)).reduce((s,o)=>s+o.total,0);
+    const efectivo = PANEL.pedidos.filter(o => o.estado==="LOCAL").reduce((s,o)=>s+o.total,0);
+    const rev = PANEL.pedidos.filter(o => o.estado==="REVISAR").length;
+    const sin = PANEL.pedidos.filter(o => ["ESPERA","ESPERA_MP"].includes(o.estado)).length;
+    const conf = activos.filter(o => o.confirmar_wa==="SI" && o.estado!=="ENTREGADO").length;
+    const deHoy = activos.filter(o=>o.fecha===hoy), deMan = activos.filter(o=>o.fecha===man);
+    P.innerHTML = `
+      <div class="resumen">
+        <div class="cifra">Pedidos para hoy<b>${deHoy.length}</b>${pz(deHoy)} piezas</div>
+        <div class="cifra">Pedidos para mañana<b>${deMan.length}</b>${pz(deMan)} piezas</div>
+        <div class="cifra verde">Cobrado en línea<b>${dinero(cobrado)}</b>Pagos confirmados y entregas</div>
+        <div class="cifra verde">Mostrador hoy<b>${dinero(ventaMostrador(hoy))}</b>Se captura en Existencias</div>
+        <div class="cifra">Efectivo por cobrar<b>${dinero(efectivo)}</b>Pagan al recoger</div>
+        <div class="cifra alerta">Por verificar<b>${rev}</b>Ya mandaron su folio</div>
+        <div class="cifra alerta">Pagos pendientes<b>${sin}</b>Transferencia o Mercado Pago</div>
+        <div class="cifra alerta">Confirmar por WhatsApp<b>${conf}</b>Pedidos para hoy muy cerca de la hora</div>
+      </div>
+      <div class="tarjeta"><h3>Pedidos de hoy (por hora)</h3>${tablaPedidos(PANEL.pedidos.filter(o=>o.fecha===hoy && o.estado!=="CANCELADO").sort(porHora),"Todavía no hay pedidos para hoy.")}</div>
+      <div class="tarjeta"><h3>Al cerrar el día</h3>
+        <p>Si alguien de <b>efectivo al recoger</b> no pasó, márcalo con <b>No pasó</b> y esas piezas vuelven a estar disponibles. Si alguien que <b>ya pagó</b> no pasó, usa <b>Pasar al siguiente día</b> para guardarle su pedido.</p></div>`;
+  }
+
+  if(pest==="verificar"){
+    const rev = PANEL.pedidos.filter(o=>o.estado==="REVISAR");
+    const sin = PANEL.pedidos.filter(o=>o.estado==="ESPERA").sort((a,b)=>a.creado-b.creado);
+    const mp = PANEL.pedidos.filter(o=>o.estado==="ESPERA_MP");
+    const rech = PANEL.pedidos.filter(o=>o.estado==="RECHAZADO");
+    P.innerHTML = `
+      <div class="tarjeta"><h3>Por verificar (${rev.length})</h3>
+        <p>Busca el folio de operación en tu app del banco o en el sitio de comprobantes de Banxico (CEP). Revisa que el monto y el concepto coincidan.</p>
+        ${tablaPedidos(rev,"No hay transferencias por verificar.")}</div>
+      <div class="tarjeta"><h3>Sin folio de operación (${sin.length})</h3>
+        <p>Eligieron transferencia pero no han mandado su folio. Recuérdales por WhatsApp, captura el folio si te lo mandaron por mensaje, o marca que pagaron en efectivo si llegaron al local.</p>
+        ${tablaPedidos(sin,"No hay pedidos pendientes.")}</div>
+      <div class="tarjeta"><h3>Esperando Mercado Pago (${mp.length})</h3>
+        <p>Eligieron Mercado Pago y todavía no se confirma el pago. Con <b>Revisar pago</b> le preguntamos a Mercado Pago si ya se aprobó.</p>
+        ${tablaPedidos(mp,"No hay pagos pendientes de Mercado Pago.")}</div>
+      <div class="tarjeta"><h3>Pagos no encontrados (${rech.length})</h3>
+        <p>Marcaste que el dinero no llegó. Si después lo ves en tu banco, usa <b>Sí llegó (corregir)</b>. El folio anterior queda bloqueado para que nadie lo vuelva a usar.</p>
+        ${tablaPedidos(rech,"Ninguno.")}</div>`;
+  }
+
+  if(pest==="pedidos"){
+    const lista = [...PANEL.pedidos].reverse().filter(o => filtro==="TODOS" || o.estado===filtro);
+    P.innerHTML = `<div class="tarjeta"><h3>Todos los pedidos</h3>
+      <div class="fila-filtro"><label class="campo"><span>Mostrar</span><select id="selFiltro">
+        <option value="TODOS">Todos</option>${Object.keys(ESTADOS).map(k=>`<option value="${k}">${ESTADOS[k][0]}</option>`).join("")}
+      </select></label></div>
+      ${tablaPedidos(lista,"No hay pedidos con ese estado.")}</div>`;
+    $("selFiltro").value = filtro;
+    $("selFiltro").onchange = e => { filtro = e.target.value; pintarPanel(); };
+  }
+
+  if(pest==="producir"){
+    const dias = PANEL.dias.map(d=>d.fecha).filter(f => PANEL.pedidos.some(o => o.fecha===f && APARTAN.includes(o.estado)));
+    P.innerHTML = dias.length ? dias.map(f => {
+      const peds = PANEL.pedidos.filter(o => o.fecha===f && ACTIVOS.includes(o.estado)).sort(porHora);
+      return `<div class="tarjeta"><h3>${etq(f)}</h3>
+      <h4 style="margin:4px 0">Cuánto producir</h4>
+      <div class="tabla-scroll"><table class="datos" style="min-width:520px"><thead><tr><th>Producto</th><th>Apartadas en línea</th><th>Vendidas en mostrador</th><th>Voy a tener</th><th>Quedan</th></tr></thead><tbody>
+      ${PANEL.productos.map(p=>({p,i:inv(f,p.id)})).filter(x=>x.i.apartadas>0).map(x=>`<tr><td>${esc(x.p.nombre)}</td><td><b>${x.i.apartadas}</b></td><td>${x.i.mostrador}</td><td>${x.i.voy}</td><td>${x.i.quedan}</td></tr>`).join("")}
+      </tbody></table></div>
+      <h4 style="margin:14px 0 4px">Agenda de entregas (a qué hora pasan)</h4>
+      <div class="tabla-scroll"><table class="datos" style="min-width:560px"><thead><tr><th>Hora</th><th>Pedido</th><th>Cliente</th><th>Productos</th><th>Pago</th><th>Estado</th></tr></thead><tbody>
+      ${peds.map(o=>`<tr><td><b>${o.hora_recoger||"—"}</b></td><td>${o.pedido}</td><td>${esc(o.cliente)}<br><small>${o.telefono}</small></td><td>${piezasDe(o)}</td><td>${METODOS[o.metodo]||o.metodo} · ${dinero(o.total)}</td><td>${etiquetaEstado(o.estado)}</td></tr>`).join("")}
+      </tbody></table></div></div>`; }).join("")
+      : `<div class="tarjeta"><p>Todavía no hay pedidos. Cuando lleguen, aquí verás cuánto producir y a qué hora pasa cada cliente.</p></div>`;
+  }
+
+  if(pest==="existencias"){
+    P.innerHTML = `<div class="tarjeta"><h3>Existencias por día</h3>
+      <p>Cada día tiene sus propias piezas: lo que aparten para mañana nunca se descuenta de hoy. Escribe los números directo y da clic en <b>Guardar existencias</b>.<br>Voy a tener − apartadas en línea − vendidas en mostrador = quedan.</p>
+      ${selectorDia()}
+      ${diaSel?`<div class="tabla-scroll"><table class="datos" style="min-width:620px"><thead><tr><th>Producto</th><th>Voy a tener</th><th>Apartadas en línea</th><th>Vendidas en mostrador</th><th>Quedan</th></tr></thead><tbody>
+      ${PANEL.productos.map(p=>{ const i = inv(diaSel,p.id); return `<tr><td>${esc(p.nombre)}</td>
+        <td><input type="number" min="0" inputmode="numeric" data-voy="${p.id}" value="${i.voy}"></td>
+        <td data-ap="${p.id}">${i.apartadas}</td>
+        <td><input type="number" min="0" inputmode="numeric" data-mos="${p.id}" value="${i.mostrador}"></td>
+        <td><b data-quedan="${p.id}">${i.quedan}</b></td></tr>`; }).join("")}
+      </tbody></table></div>
+      <p style="margin-top:12px"><button class="btn" id="btnGuardarEx">Guardar existencias</button></p>`:`<p class="vacio">No hay días abiertos. Márcalos en Días que abro.</p>`}</div>`;
+    const recalcular = () => PANEL.productos.forEach(p => {
+      const v = +($(`panel`).querySelector(`[data-voy="${p.id}"]`)||{}).value||0, m = +($(`panel`).querySelector(`[data-mos="${p.id}"]`)||{}).value||0;
+      const q = v - inv(diaSel,p.id).apartadas - m, el = $("panel").querySelector(`[data-quedan="${p.id}"]`);
+      if(el){ el.textContent = q; el.style.color = q<0 ? "var(--alerta)" : ""; }
+    });
+    P.querySelectorAll("[data-voy],[data-mos]").forEach(i => i.oninput = recalcular);
+    const g = $("btnGuardarEx");
+    if(g) g.onclick = () => hacer({accion:"existencias", fecha:diaSel, filas: PANEL.productos.map(p => ({pid:p.id,
+      voy: P.querySelector(`[data-voy="${p.id}"]`).value, mostrador: P.querySelector(`[data-mos="${p.id}"]`).value}))}, "Existencias guardadas.");
+  }
+
+  if(pest==="productos"){
+    const lista = PANEL.todosProductos || [];
+    P.innerHTML = `<div class="tarjeta"><h3>Agregar un producto nuevo</h3>
+        <p>Empieza con 30 piezas por día; después ajústalas en Existencias.</p>
+        <div class="form-grid">
+          <label class="campo"><span>Nombre</span><input id="nNom" placeholder="Ej. Polvorón"></label>
+          <label class="campo"><span>Precio</span><input id="nPre" inputmode="decimal" placeholder="Ej. 10"></label>
+          <label class="campo ancho"><span>Descripción corta</span><textarea id="nDes" placeholder="Ej. Desmoronable, con azúcar."></textarea></label>
+          <div class="ancho"><button class="btn" id="btnNuevo">Agregar producto</button></div>
+        </div></div>
+      <div class="tarjeta"><h3>Mis productos</h3>
+        <p>Cambia nombre, precio o descripción y da clic en <b>Guardar cambios</b>. Para que deje de salir en la tienda por un tiempo, quítale la palomita de <b>Se vende</b>. Si ya no lo vas a hacer nunca, usa <b>Borrar</b>: tus pedidos viejos lo seguirán mostrando con su nombre.</p>
+        <div class="productos-lista">${lista.map(p => `<div class="prod ${p.activo?"":"apagado"}">
+          ${artePan(p)}
+          <label class="campo"><span>Nombre</span><input id="pn_${p.id}" value="${esc(p.nombre)}"></label>
+          <label class="campo"><span>Precio</span><input id="pp_${p.id}" inputmode="decimal" value="${p.precio}"></label>
+          <label class="campo"><span>Descripción</span><textarea id="pd_${p.id}">${esc(p.desc)}</textarea></label>
+          <label style="display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:800"><input type="checkbox" id="pa_${p.id}" ${p.activo?"checked":""}> Se vende</label>
+          <div class="acciones">
+            <button class="btn btn-chico" data-guardar="${p.id}">Guardar cambios</button>
+            <span class="btn btn-sec btn-chico foto-btn">${p.foto?"Cambiar foto":"Subir foto"}<input type="file" accept="image/*" data-foto="${p.id}" aria-label="Foto de ${esc(p.nombre)}"></span>
+            ${p.foto?`<button class="btn btn-gris btn-chico" data-quitarfoto="${p.id}">Quitar foto</button>`:""}
+            <button class="btn btn-gris btn-chico" data-borrar="${p.id}">Borrar</button>
+          </div></div>`).join("") || `<p class="vacio">No tienes productos. Agrega el primero arriba.</p>`}</div></div>`;
+    $("btnNuevo").onclick = () => {
+      const nombre = $("nNom").value.trim(), precio = $("nPre").value.trim();
+      if(!nombre || !(Number(precio.replace(",","."))>0)){ alert("Escribe el nombre y un precio mayor a cero."); return; }
+      hacer({accion:"producto", nombre, precio, desc:$("nDes").value.trim()}, `${nombre} agregado. Ya puedes subirle su foto.`);
+    };
+    P.querySelectorAll("[data-guardar]").forEach(b => b.onclick = () => {
+      const id = b.dataset.guardar;
+      hacer({accion:"producto", id, nombre:$("pn_"+id).value.trim(), precio:$("pp_"+id).value.trim(), desc:$("pd_"+id).value.trim(), activo:$("pa_"+id).checked}, "Cambios guardados.");
+    });
+    P.querySelectorAll("[data-borrar]").forEach(b => b.onclick = () => {
+      const p = lista.find(x => x.id===b.dataset.borrar);
+      if(confirm(`¿Borrar "${p.nombre}" para siempre? Si lo quieres de vuelta, tendrás que agregarlo de nuevo.`)) hacer({accion:"borrarProducto", pid:p.id}, `${p.nombre} borrado.`);
+    });
+    P.querySelectorAll("[data-foto]").forEach(inp => inp.onchange = async () => {
+      const archivo = inp.files[0]; if(!archivo) return;
+      inp.parentNode.firstChild.textContent = "Subiendo…";
+      try{ const datos = await reducirFoto(archivo); await hacer({accion:"foto", pid:inp.dataset.foto, datos}, "Foto guardada. Ya se ve en la tienda."); }
+      catch(e){ alert(e.message || "No se pudo leer esa foto. Prueba con otra."); pintarPanel(); }
+    });
+    P.querySelectorAll("[data-quitarfoto]").forEach(b => b.onclick = () => {
+      if(confirm("¿Quitar la foto de este producto? Volverá a salir el dibujito.")) hacer({accion:"quitarFoto", pid:b.dataset.quitarfoto}, "Foto quitada.");
+    });
+  }
+
+  if(pest==="calendario"){
+    P.innerHTML = `<div class="tarjeta"><h3>Días que abro</h3>
+      <p>Los días cerrados no aparecen en la tienda. Los clientes solo pueden elegir una hora para recoger dentro de este horario.</p>
+      <div class="tabla-scroll"><table class="datos" style="min-width:520px"><thead><tr><th>Día</th><th>¿Abro?</th><th>Abre</th><th>Cierra</th></tr></thead><tbody>
+      ${PANEL.dias.map(d => `<tr><td>${etq(d.fecha)}</td>
+        <td><label><input type="checkbox" data-abre="${d.fecha}" ${d.abre?"checked":""}> ${d.abre?"Abro":"No abro"}</label></td>
+        <td><input type="time" data-hap="${d.fecha}" value="${d.ap}" ${d.abre?"":"disabled"}></td>
+        <td><input type="time" data-hci="${d.fecha}" value="${d.ci}" ${d.abre?"":"disabled"}></td></tr>`).join("")}
+      </tbody></table></div></div>`;
+    P.querySelectorAll("[data-abre]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.abre, abre:i.checked}));
+    P.querySelectorAll("[data-hap]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.hap, ap:i.value}, "Horario guardado."));
+    P.querySelectorAll("[data-hci]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.hci, ci:i.value}, "Horario guardado."));
+  }
+
+  if(pest==="pagos"){
+    const c = PANEL.cobro, a = PANEL.ajustes;
+    P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Transferencia y DiMo</h3>
+      <p>Esto es lo que ven tus clientes cuando eligen transferencia.</p>
+      <label class="campo"><span>A nombre de</span><input id="cTit" value="${esc(c.titular)}"></label>
+      <label class="campo"><span>Banco</span><input id="cBan" value="${esc(c.banco)}"></label>
+      <label class="campo"><span>CLABE (18 dígitos)</span><input id="cCla" inputmode="numeric" value="${esc(c.clabe)}"></label>
+      <label class="campo"><span>Celular para DiMo</span><input id="cCel" inputmode="tel" value="${esc(c.cel)}"></label>
+      <button class="btn" id="btnCobro">Guardar datos de transferencia</button></div>
+
+      <div class="tarjeta" style="max-width:620px"><h3>Mercado Pago</h3>
+      <p>Mercado Pago cobra comisión por cada venta, por eso aquí decides desde qué monto se puede usar. En compras menores aparece apagado.</p>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:800;margin:8px 0"><input type="checkbox" id="mpAct" ${a.mpActivo?"checked":""}> Aceptar pagos con Mercado Pago</label>
+      <fieldset class="pagos"><legend>Modo</legend>
+        <label class="opcion"><input type="radio" name="mpModo" value="PRUEBA" ${a.mpModo!=="REAL"?"checked":""}><span><b>Modo prueba</b><small>Pantalla de pago simulada. No se cobra nada y no necesita Access Token.</small></span></label>
+        <label class="opcion"><input type="radio" name="mpModo" value="REAL" ${a.mpModo==="REAL"?"checked":""}><span><b>Cobro real</b><small>Cobra de verdad con tu cuenta de Mercado Pago. Necesita el Access Token.</small></span></label>
+      </fieldset>
+      <label class="campo"><span>Disponible en compras desde ($)</span><input id="mpMin" type="number" min="0" inputmode="numeric" value="${a.mpMinimo}"></label>
+      <label class="campo"><span>Access Token de Mercado Pago</span><input id="mpTok" type="password" autocomplete="off" placeholder="${a.tokenListo?"Ya está guardado. Escribe uno nuevo solo para cambiarlo.":"Pégalo aquí"}"></label>
+      <p class="ayuda">Lo sacas en Mercado Pago Developers → Tus integraciones → tu aplicación → Credenciales de producción. Nunca se muestra en la página.</p>
+      <p class="aviso ${a.tokenListo?"bien":""}">${a.tokenListo?"✅ Access Token guardado.":"Todavía no hay Access Token. Puedes usar el modo prueba mientras tanto."}</p>
+
+      <h3 style="margin-top:18px">Aviso para pedidos de hoy</h3>
+      <p>Si alguien pide para hoy con menos de estas horas antes de que abras, le aparece el aviso y en tu panel el botón para confirmarle por WhatsApp. Pon 0 para no mostrarlo nunca.</p>
+      <label class="campo"><span>Horas de anticipación</span><input id="avHoras" type="number" min="0" max="24" step="0.5" value="${a.horasAviso}"></label>
+      <label class="campo"><span>Texto del aviso</span><textarea id="avTexto" rows="3">${esc(a.textoAviso)}</textarea></label>
+      <button class="btn" id="btnAjustes">Guardar Mercado Pago y aviso</button>
+      ${a.tokenListo?`<button class="btn btn-gris" id="btnBorrarTok" style="margin-left:6px">Quitar Access Token</button>`:""}</div>`;
+    $("btnCobro").onclick = () => {
+      const clabe = soloDig($("cCla").value), cel = normalizaTel($("cCel").value);
+      if(clabe.length!==18 || !cel){ alert("La CLABE debe tener 18 dígitos y el celular 10."); return; }
+      hacer({accion:"cobro", titular:$("cTit").value.trim(), banco:$("cBan").value.trim(), clabe, cel}, "Datos de transferencia guardados.");
+    };
+    $("btnAjustes").onclick = () => hacer({accion:"ajustes", mpActivo:$("mpAct").checked, mpModo:document.querySelector('input[name="mpModo"]:checked').value, mpMinimo:$("mpMin").value, mpToken:$("mpTok").value.trim(), horasAviso:$("avHoras").value, textoAviso:$("avTexto").value}, "Ajustes guardados.");
+    const bt = $("btnBorrarTok"); if(bt) bt.onclick = () => { if(confirm("¿Quitar el Access Token? Mercado Pago dejará de estar disponible.")) hacer({accion:"ajustes", mpActivo:false, mpModo:"PRUEBA", mpMinimo:$("mpMin").value, borrarToken:true, horasAviso:$("avHoras").value, textoAviso:$("avTexto").value}, "Access Token quitado."); };
+  }
+
+  if(pest==="textos"){
+    const t = PANEL.textos;
+    P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Textos de la página</h3>
+      <p>Cambia los títulos que ven tus clientes. Si vendes más cosas que pan, aquí lo ajustas.</p>
+      <label class="campo"><span>Nombre del negocio</span><input id="xTit" value="${esc(t.titulo)}"></label>
+      <label class="campo"><span>Frase principal (eslogan)</span><input id="xEsl" value="${esc(t.eslogan)}"></label>
+      <label class="campo"><span>Texto debajo de la frase</span><textarea id="xSub" rows="2">${esc(t.subtitulo)}</textarea></label>
+      <label class="campo"><span>Título de la sección de productos</span><input id="xPro" value="${esc(t.tituloProductos)}" placeholder="Ej. Nuestra promoción"></label>
+      <h3 style="margin-top:18px">Ubicación</h3>
+      <p>Te recomiendo ponerla: así tus clientes saben a dónde ir por su pedido, y sale en el comprobante y en el cartel.</p>
+      <label class="campo"><span>Dirección</span><input id="xDir" value="${esc(t.direccion)}" placeholder="Ej. Calle Hidalgo 12, Centro, Pachuca"></label>
+      <label class="campo"><span>Link de Google Maps (opcional)</span><input id="xMap" value="${esc(t.mapa)}" placeholder="https://maps.app.goo.gl/..."></label>
+      <p class="ayuda">En Google Maps busca tu local, dale a Compartir y copia el enlace.</p>
+      <button class="btn" id="btnTextos">Guardar textos</button></div>`;
+    $("btnTextos").onclick = () => hacer({accion:"textos", titulo:$("xTit").value, eslogan:$("xEsl").value, subtitulo:$("xSub").value, tituloProductos:$("xPro").value, direccion:$("xDir").value, mapa:$("xMap").value}, "Textos guardados.");
+  }
+
+  if(pest==="reportes"){
+    P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Reportes en PDF</h3>
+      <p>Descarga un PDF con los pedidos (por hora de entrega), lo que hay que producir, las ventas de mostrador y los totales.</p>
+      <div class="acciones">
+        <button class="btn" data-pdf="hoy">Descargar PDF de hoy</button>
+        <button class="btn btn-sec" data-pdf="todo">Hoy y próximos días</button>
+      </div></div>`;
+    P.querySelectorAll("[data-pdf]").forEach(b => b.onclick = () => descargarPDF(b.dataset.pdf, b));
+  }
+
+  if(pest==="cartel"){
+    P.innerHTML = `<div class="tarjeta">
+      <p class="no-imprimir">Imprime este cartel y pégalo en tu local. Tus clientes también lo encuentran en el botón <b>Compartir</b> de la tienda.</p>
+      ${cartelHTML()}
+      <p style="text-align:center;margin-top:16px" class="no-imprimir"><button class="btn" id="btnImprimir">Imprimir cartel</button></p></div>`;
+    $("btnImprimir").onclick = () => window.print();
+  }
+
+  if(pest==="soporte"){
+    P.innerHTML = `<div class="tarjeta" id="chatDueno"></div>`;
+    cargarChat($("chatDueno"));
+  }
+
+  P.querySelectorAll("[data-accion]").forEach(b => b.onclick = () => accion(b.dataset.pedido, b.dataset.accion));
+  const sd = $("selDia"); if(sd) sd.onchange = () => { diaSel = sd.value; pintarPanel(); };
+}
+
+/* ================= Fotos ================= */
+function reducirFoto(archivo){
+  return new Promise((resolver, fallar) => {
+    const img = new Image(), url = URL.createObjectURL(archivo);
+    img.onload = () => {
+      const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); resolver(c.toDataURL("image/jpeg", 0.82).split(",")[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); fallar(new Error("No se pudo leer esa foto. Prueba con otra en formato JPG o PNG.")); };
+    img.src = url;
+  });
+}
+
+/* ================= Reportes PDF ================= */
+function cargarScript(src){ return new Promise((ok, mal) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); }); }
+async function descargarPDF(rango, boton){
+  const txt = boton.textContent; boton.disabled = true; boton.textContent = "Preparando PDF…";
+  try{
+    if(!window.jspdf){
+      await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+      await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js");
+    }
+    await cargarPanel();
+    const doc = new window.jspdf.jsPDF({unit:"pt", format:"letter"});
+    const hoy = PANEL.hoy, rosa = [214,51,108];
+    const dias = (rango==="hoy" ? [hoy] : PANEL.dias.map(d=>d.fecha))
+      .filter(f => f===hoy || PANEL.pedidos.some(o => o.fecha===f && ACTIVOS.includes(o.estado)));
+    doc.setFontSize(16); doc.text(`${TEXTOS.titulo} - Reporte de ventas y pedidos`, 40, 46);
+    doc.setFontSize(10); doc.text(`Generado: ${new Date().toLocaleString("es-MX")}`, 40, 62);
+    let y = 80;
+    dias.forEach(f => {
+      const peds = PANEL.pedidos.filter(o => o.fecha===f && ACTIVOS.includes(o.estado)).sort(porHora);
+      const cobrado = peds.filter(o => ["PAGADO","ENTREGADO"].includes(o.estado)).reduce((s,o)=>s+o.total,0);
+      const porCobrar = peds.filter(o => o.estado==="LOCAL").reduce((s,o)=>s+o.total,0);
+      const pendientes = peds.filter(o => ["ESPERA","REVISAR","ESPERA_MP"].includes(o.estado)).reduce((s,o)=>s+o.total,0);
+      const mostrador = ventaMostrador(f);
+      if(y > 640){ doc.addPage(); y = 50; }
+      doc.setFontSize(13); doc.setTextColor(...rosa); doc.text(etiqueta(f, hoy), 40, y); doc.setTextColor(0); y += 8;
+      doc.autoTable({ startY:y, head:[["Hora","Pedido","Cliente","Teléfono","Productos","Total","Pago","Estado"]],
+        body: peds.length ? peds.map(o => [o.hora_recoger||"-", o.pedido, o.cliente, o.telefono, o.piezas.map(i=>`${i.cant} ${nombreItem(i)}`).join(", "), dinero(o.total), METODOS[o.metodo]||o.metodo, (ESTADOS[o.estado]||[o.estado])[0]]) : [["-","Sin pedidos en línea","","","","","",""]],
+        styles:{fontSize:8, cellPadding:3}, headStyles:{fillColor:rosa}, margin:{left:40,right:40} });
+      y = doc.lastAutoTable.finalY + 10;
+      const filas = PANEL.productos.map(p => { const i = inv(f,p.id); return [p.nombre, i.apartadas, i.mostrador, i.voy, i.quedan]; }).filter(r => r[1] || r[2]);
+      if(filas.length){
+        doc.autoTable({ startY:y, head:[["Producto","Apartadas en línea","Vendidas en mostrador","Voy a tener","Quedan"]], body:filas,
+          styles:{fontSize:8, cellPadding:3}, headStyles:{fillColor:[91,58,41]}, margin:{left:40,right:40} });
+        y = doc.lastAutoTable.finalY + 10;
+      }
+      doc.setFontSize(10);
+      doc.text(`Cobrado: ${dinero(cobrado)}   Por cobrar en efectivo: ${dinero(porCobrar)}   Pagos por confirmar: ${dinero(pendientes)}   Mostrador: ${dinero(mostrador)}`, 40, y + 4);
+      doc.setFont(undefined, "bold"); doc.text(`Total del día (cobrado + mostrador): ${dinero(cobrado + mostrador)}`, 40, y + 18); doc.setFont(undefined, "normal");
+      y += 40;
+    });
+    doc.save(`reporte-${rango==="hoy"?hoy:hoy+"-y-proximos"}.pdf`);
+  }catch(e){ alert("No se pudo crear el PDF. Revisa tu internet e inténtalo de nuevo."); }
+  boton.disabled = false; boton.textContent = txt;
+}
+
+/* ================= Actualización automática ================= */
+setInterval(() => {
+  if(document.hidden) return;
+  const escribiendo = document.activeElement && ["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName);
+  if(vista==="tienda" && CAT && !escribiendo) cargarTienda(true);
+  if(vista==="panel" && SESION && !escribiendo && !ocupado && ["resumen","verificar","pedidos","producir"].includes(pest)) cargarPanel();
+  if(SESION && !escribiendo && ((vista==="panel" && pest==="soporte") || vista==="soporte")) cargarChat(vista==="soporte" ? $("chatSoporte") : $("chatDueno"));
+}, 30000);
+
+/* ================= Arranque ================= */
+(function papelPicado(){
+  const colores=["#D6336C","#F59F00","#1F8A7A","#7048E8","#F783AC"]; let g="";
+  for(let i=0;i<12;i++){
+    const x=i*50, col=colores[i%colores.length];
+    g+=`<path d="M${x} 0h50v34l-25 12-25-12z" fill="${col}"/><circle cx="${x+25}" cy="16" r="6" fill="var(--fondo)"/><path d="M${x+10} 8l4 4M${x+40} 8l-4 4M${x+12} 28l5-3M${x+38} 28l-5-3" stroke="var(--fondo)" stroke-width="3"/>`;
+  }
+  $("banderas").innerHTML = g + `<path d="M0 1h600" stroke="#5B3A29" stroke-width="2"/>`;
+})();
+$("arteGrande").innerHTML = SVG.P01;
+function porEnlace(){ if(location.hash==="#ya-transferi") ir("registrar"); if(location.hash==="#compartir") ir("compartir"); }
+window.addEventListener("hashchange", porEnlace);
+(async () => {
+  if(await revisarRegresoMP()) return;
+  await cargarTienda(false);
+  porEnlace();
+})();
+</script>
+</body>
+</html>
