@@ -177,7 +177,7 @@ footer{color:var(--tenue);text-align:center;font-size:.85rem;padding:20px 0 40px
 .opcion.apagada{opacity:.55;cursor:not-allowed;background:var(--gris)}
 .cargando{padding:30px;text-align:center;color:var(--tenue);font-weight:700}
 .pan-arte.con-foto{height:160px;padding:0;overflow:hidden}
-.pan-arte img{width:100%;height:100%;object-fit:cover;display:block}
+.pan-arte img,.pan-arte video{width:100%;height:100%;object-fit:cover;display:block;background:var(--rosa-suave)}
 .paso-num-t{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rosa);color:#fff;font-family:"Nunito",sans-serif;font-size:1rem;margin-right:8px;vertical-align:middle}
 .chip{min-width:120px;font-size:1.05rem}
 .chip small{font-size:.92rem}
@@ -195,9 +195,16 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
 .form-grid .ancho{grid-column:1/-1}
 @media (max-width:560px){.form-grid{grid-template-columns:1fr}}
 .chat{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;padding:10px;background:var(--fondo);border-radius:14px;border:2px solid var(--borde)}
-.burbuja{max-width:80%;padding:8px 12px;border-radius:14px;background:var(--papel);box-shadow:var(--sombra);white-space:pre-wrap;word-break:break-word}
+.burbuja{max-width:80%;padding:8px 12px;border-radius:14px;background:var(--papel);box-shadow:var(--sombra);word-break:break-word}
+.burbuja .txt{white-space:pre-wrap}
 .burbuja.mia{align-self:flex-end;background:var(--rosa);color:#fff}
-.burbuja small{display:block;opacity:.75;font-size:.75rem;margin-top:2px}
+.burbuja small{display:flex;justify-content:space-between;gap:10px;align-items:center;opacity:.8;font-size:.75rem;margin-top:4px}
+.burbuja .borrar{background:none;border:0;color:inherit;opacity:.8;cursor:pointer;font-size:.9rem;padding:0 2px}
+.burbuja .play{border:0;border-radius:999px;padding:6px 12px;font-weight:800;background:var(--rosa-suave);color:var(--rosa)}
+.burbuja.mia .play{background:#fff;color:var(--rosa)}
+.burbuja audio{display:block;width:230px;max-width:100%;margin-top:6px}
+.grabando{color:var(--alerta);font-weight:800}
+.chat-botones{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .compartir-botones{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .ubicacion{background:var(--papel);border-radius:14px;padding:12px 14px;box-shadow:var(--sombra);margin:10px 0}
 .insignia-roja{background:var(--rosa)}
@@ -223,7 +230,7 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
       </button>
       <div class="botones-barra">
         <button class="btn btn-sec btn-chico" data-ir="tienda">Hacer pedido</button>
-        <button class="btn btn-sec btn-chico" data-ir="registrar">Ya transferí</button>
+        <button class="btn btn-sec btn-chico" data-ir="registrar">Pagar mi pedido</button>
         <button class="btn btn-sec btn-chico" data-ir="compartir">Compartir</button>
         <a class="btn btn-sec btn-chico oculto" id="lnkUbicacion" target="_blank" rel="noopener">📍 Ubicación</a>
         <button class="btn btn-chico" id="btnPanel">Panel</button>
@@ -273,7 +280,7 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
           <p id="avisoHoy" class="aviso oculto"></p>
           <button class="btn" id="btnPedir" style="width:100%">Hacer pedido</button>
           <p id="err" class="aviso error oculto" role="alert"></p>
-          <p style="font-size:.9rem;margin-bottom:0">¿Ya hiciste tu transferencia y se cerró la página? <button class="enlace" data-ir="registrar">Registra tu pago aquí</button></p>
+          <p style="font-size:.9rem;margin-bottom:0">¿Ya tienes un pedido y quieres pagarlo o registrar tu transferencia? <button class="enlace" data-ir="registrar">Pagar mi pedido</button></p>
         </aside>
       </div>
       <div id="ubicacionTienda"></div>
@@ -286,8 +293,8 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
   <!-- YA TRANSFERÍ -->
   <main id="v-registrar" class="oculto">
     <div class="caja">
-      <h2>Ya transferí</h2>
-      <p>Escribe el teléfono con el que hiciste tu pedido. Te mostramos tus pedidos por transferencia que todavía no tienen su folio de operación.</p>
+      <h2>Pagar mi pedido</h2>
+      <p>Escribe el teléfono con el que hiciste tu pedido. Te mostramos tus pedidos pendientes de pago y cómo puedes pagarlos.</p>
       <label class="campo"><span>Teléfono</span><input id="rTel" inputmode="tel" placeholder="10 dígitos"></label>
       <button class="btn" id="btnBuscar" style="width:100%">Buscar mis pedidos</button>
       <div id="rRes"></div>
@@ -377,10 +384,11 @@ const ESTADOS = {
   PAGADO:["Pagado","e-pagado"], LOCAL:["Paga al recoger","e-local"],
   ENTREGADO:["Entregado","e-entregado"], RECHAZADO:["Pago no encontrado","e-rechazado"],
   NO_PASO:["No pasó","e-nopaso"], CANCELADO:["Cancelado","e-cancelado"],
+  POR_CONFIRMAR:["Por confirmar (encargo de más)","e-revisar"],
   REEMBOLSO_PENDIENTE:["Devolver dinero","e-espera"], REEMBOLSADO:["Dinero devuelto","e-cancelado"]
 };
-const APARTAN = ["ESPERA","REVISAR","PAGADO","LOCAL","ENTREGADO","RECHAZADO","ESPERA_MP"];
-const ACTIVOS = ["ESPERA","REVISAR","PAGADO","LOCAL","ENTREGADO","ESPERA_MP"];
+const APARTAN = ["ESPERA","REVISAR","PAGADO","LOCAL","ENTREGADO","RECHAZADO","ESPERA_MP","POR_CONFIRMAR"];
+const ACTIVOS = ["ESPERA","REVISAR","PAGADO","LOCAL","ENTREGADO","ESPERA_MP","POR_CONFIRMAR"];
 
 /* ================= Utilidades ================= */
 const $ = id => document.getElementById(id);
@@ -419,8 +427,71 @@ function etiqueta(f, hoy){
   return `${pre}${nomDia(f)} ${corta(f)}`;
 }
 function artePan(p){
+  if(p.video) return `<div class="pan-arte con-foto"><video muted playsinline loop preload="none" data-video="${p.id}" data-ver="${esc(p.video)}" ${p.foto?`poster="${esc(p.foto)}"`:""} aria-label="Video de ${esc(p.nombre)}"></video></div>`;
   if(p.foto) return `<div class="pan-arte con-foto"><img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" data-pid="${p.id}" onerror="fotoFallo(this)"></div>`;
   return `<div class="pan-arte" aria-hidden="true">${dibujo(p.id)}</div>`;
+}
+/* Videos: se cargan y reproducen solos cuando el producto aparece en pantalla */
+const VIDEOS = {};
+let OBS = null;
+const sinMovimiento = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function activarVideos(){
+  const vids = document.querySelectorAll("video[data-video]");
+  if(!("IntersectionObserver" in window)){ vids.forEach(v => cargarVideo(v)); return; }
+  if(!OBS) OBS = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) cargarVideo(e.target); else e.target.pause(); }), {threshold:0.5});
+  OBS.disconnect(); vids.forEach(v => OBS.observe(v));
+}
+function enPantalla(el){ const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && el.offsetParent !== null; }
+function reproducir(v){
+  if(sinMovimiento){ v.controls = true; return; }
+  const pr = v.play(); if(pr) pr.catch(() => { v.controls = true; });
+}
+async function cargarVideo(v){
+  const clave = v.dataset.video + "|" + v.dataset.ver;
+  if(VIDEOS[clave]){ if(v.src !== VIDEOS[clave]) v.src = VIDEOS[clave]; return reproducir(v); }
+  if(VIDEOS[clave] === null) return;   // ya se está cargando
+  VIDEOS[clave] = null;
+  const r = await api({accion:"video", pid:v.dataset.video});
+  if(!r.ok){ delete VIDEOS[clave]; return; }
+  const bytes = Uint8Array.from(atob(r.datos), c => c.charCodeAt(0));
+  VIDEOS[clave] = URL.createObjectURL(new Blob([bytes], {type:r.mime}));
+  document.querySelectorAll(`video[data-video="${v.dataset.video}"]`).forEach(x => { x.src = VIDEOS[clave]; if(enPantalla(x)) reproducir(x); });
+}
+/* Achica el video en el celular antes de subirlo (máximo 8 segundos, sin sonido) */
+function reducirVideo(archivo){
+  return new Promise((ok, falla) => {
+    const v = document.createElement("video"), url = URL.createObjectURL(archivo);
+    v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = url;
+    const leerArchivo = (b, mime) => { const fr = new FileReader(); fr.onload = () => ok({datos:String(fr.result).split(",")[1], mime}); fr.readAsDataURL(b); };
+    v.onerror = () => { URL.revokeObjectURL(url); falla(new Error("No se pudo leer ese video. Prueba con otro.")); };
+    v.onloadedmetadata = async () => {
+      if(v.duration > 8.6){ URL.revokeObjectURL(url); return falla(new Error(`Tu video dura ${Math.round(v.duration)} segundos. El máximo es 8 segundos; recórtalo en tu celular y vuelve a intentarlo.`)); }
+      const k = Math.min(1, 540 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
+      c.width = Math.max(2, Math.round(v.videoWidth*k/2)*2); c.height = Math.max(2, Math.round(v.videoHeight*k/2)*2);
+      const tipos = ["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+      const mime = window.MediaRecorder && MediaRecorder.isTypeSupported && tipos.find(t => MediaRecorder.isTypeSupported(t));
+      if(!mime || !c.captureStream){
+        URL.revokeObjectURL(url);
+        if(archivo.size > 3*1024*1024) return falla(new Error("Este navegador no puede achicar el video y pesa más de 3 MB. Grábalo en menor calidad o súbelo desde Chrome."));
+        return leerArchivo(archivo, archivo.type || "video/mp4");
+      }
+      const ctx = c.getContext("2d"), rec = new MediaRecorder(c.captureStream(24), {mimeType:mime, videoBitsPerSecond:900000}), partes = [];
+      let cuadro, listo = false;
+      const parar = () => { if(listo) return; listo = true; cancelAnimationFrame(cuadro); v.pause(); if(rec.state !== "inactive") rec.stop(); };
+      rec.ondataavailable = e => { if(e.data && e.data.size) partes.push(e.data); };
+      rec.onstop = () => {
+        URL.revokeObjectURL(url);
+        const b = new Blob(partes, {type:mime.split(";")[0]});
+        if(b.size > 3.3*1024*1024) return falla(new Error("El video quedó muy pesado. Prueba con uno más corto."));
+        leerArchivo(b, b.type);
+      };
+      const dibujar = () => { ctx.drawImage(v, 0, 0, c.width, c.height); if(!v.ended && !listo) cuadro = requestAnimationFrame(dibujar); };
+      v.onended = parar;
+      rec.start();
+      try{ await v.play(); }catch(e){ parar(); return falla(new Error("No se pudo procesar el video. Prueba con otro.")); }
+      dibujar(); setTimeout(parar, 8600);
+    };
+  });
 }
 function fotoFallo(img){ const caja = img.parentNode; caja.classList.remove("con-foto"); caja.innerHTML = dibujo(img.dataset.pid); }
 
@@ -471,9 +542,10 @@ function horariosDe(f){
 /* Encargos extra: pedir más de lo que puedo producir, según los días de anticipación */
 const RG = () => CAT.reglas || {extraActivo:false, extraDiasMin:1, extraMax:0, maxPiezas:0, maxPedidos:0};
 const diasAnticipacion = f => Math.round((deIso(f) - deIso(CAT.hoy)) / 86400000);
-const permiteExtra = f => RG().extraActivo && diasAnticipacion(f) >= RG().extraDiasMin;
+const permiteExtra = f => { const d = diaDe(CAT,f); if(!d || !d.extraOk) return false; return !(f===CAT.hoy && d.lim && CAT.ahora >= d.lim); };
 const extraDe = (f,pid) => { const d = diaDe(CAT,f); return d && d.inv[pid] ? (d.inv[pid].extra||0) : 0; };
 const maxPedir = id => quedan(fecha,id) + (permiteExtra(fecha) ? extraDe(fecha,id) : 0);
+const dSelLim = () => (diaDe(CAT, fecha) || {}).lim;
 const piezasCarrito = () => Object.values(carrito).reduce((a,b)=>a+b,0);
 const excede = () => fecha && Object.entries(carrito).some(([id,c]) => c > quedan(fecha,id));
 const siguienteAbierto = f => fechasVenta().find(x => x > f);
@@ -508,7 +580,9 @@ function pintarTienda(){
     return `<button class="chip" data-fecha="${f}" aria-pressed="${f===fecha}">${titulo}<small>${t.length>1?t[1]:corta(f)}</small></button>`;
   }).join("") || `<p class="vacio">No hay días abiertos en las próximas dos semanas.</p>`;
   document.querySelectorAll("[data-fecha]").forEach(b => b.onclick = () => { fecha = b.dataset.fecha; carrito = {}; horaSel = ""; pintarTienda(); });
-  $("horario").textContent = fecha ? `Recoges tu pedido el ${horarioTxt(CAT, fecha)}.` : "👆 Toca el día en que quieres recoger tu pedido.";
+  const dSel = fecha ? diaDe(CAT, fecha) : null;
+  $("horario").textContent = !fecha ? "👆 Toca el día en que quieres recoger tu pedido."
+    : `Recoges tu pedido el ${horarioTxt(CAT, fecha)}.` + (fecha===CAT.hoy && dSel.lim && RG().extraActivo ? (permiteExtra(fecha) ? ` Si necesitas más piezas de las que hay, pide antes de las ${hora12(dSel.lim)}.` : ` Ya pasó la hora para encargar más piezas de las que hay (${hora12(dSel.lim)}).`) : "");
 
   $("catalogo").innerHTML = CAT.productos.map(p => {
     const q = fecha ? quedan(fecha,p.id) : 0, c = carrito[p.id]||0, libres = q - c;
@@ -568,6 +642,7 @@ function pintarTienda(){
   else av.classList.add("oculto");
 
   $("btnPedir").disabled = !it.length;
+  activarVideos();
 }
 $("hora").onchange = e => { horaSel = e.target.value; };
 function mover(id,n){ if(!fecha) return; const c=(carrito[id]||0)+n; if(c<0 || c>maxPedir(id)) return;
@@ -586,11 +661,13 @@ $("btnPedir").onclick = async () => {
     const faltan = Object.entries(carrito).filter(([id,c]) => c > quedan(fecha,id))
       .map(([id,c]) => `${CAT.productos.find(p=>p.id===id).nombre}: hay ${quedan(fecha,id)}, pediste ${c}`);
     const sig = siguienteAbierto(fecha), botones = [{txt:"Pedir solo las que hay", valor:"ajustar"}];
-    if(permiteExtra(fecha)) botones.push({txt:"Mandar mi pedido completo y que me confirmen por WhatsApp", valor:"wa", clase:"btn-sec"});
+    if(permiteExtra(fecha)) botones.push({txt:"Mandar mi pedido completo y esperar confirmación por WhatsApp (aún no pagues)", valor:"wa", clase:"btn-sec"});
     if(sig) botones.push({txt:`Pasarlo al ${etiqueta(sig, CAT.hoy)}`, valor:"si", clase:"btn-sec"});
     botones.push({txt:"Cancelar", valor:"", clase:"btn-gris"});
     const r = await preguntar("Pediste más de lo que podemos asegurarte",
-      `Para el ${etiqueta(fecha, CAT.hoy)}: ${faltan.join("; ")}. ` + (permiteExtra(fecha) ? CAT.aviso.texto : "Puedes pedir menos piezas o elegir otro día."), botones);
+      `Para el ${etiqueta(fecha, CAT.hoy)}: ${faltan.join("; ")}. ` + (permiteExtra(fecha) ? CAT.aviso.texto
+        : fecha===CAT.hoy && dSelLim() ? `Para hoy ya pasó la hora límite para encargar de más (${hora12(dSelLim())}). Puedes pedir solo las que hay o elegir otro día.`
+        : "Puedes pedir solo las que hay o elegir otro día."), botones);
     if(!r) return;
     if(r==="ajustar" || r==="si"){
       if(r==="si"){ fecha = sig; horaSel = ""; }
@@ -602,10 +679,12 @@ $("btnPedir").onclick = async () => {
       return;
     }
     confirmarWA = true;
+    const mpSel = document.querySelector('input[value="MERCADOPAGO"]');
+    if(mpSel.checked){ document.querySelector('input[value="TRANSFERENCIA"]').checked = true; }
   }
   const metodo = document.querySelector('input[name="pago"]:checked').value;
   const pzs = Object.entries(carrito).map(([id,c]) => `${c} ${CAT.productos.find(p=>p.id===id).nombre}`).join(", ");
-  const extra = confirmarWA ? `\n\n${CAT.aviso.texto}` : "";
+  const extra = confirmarWA ? `\n\n⏳ Tu pedido queda en espera. ${CAT.aviso.texto}` : "";
   if(!confirm(`Revisa tu pedido:\n\n📅 Para: ${etiqueta(fecha, CAT.hoy)}\n🕔 Pasas a las ${hora12(horaSel)}\n🛍️ ${pzs}\n💰 Total: ${dinero(totalC())}\n💳 Pago: ${METODOS[metodo]}${extra}\n\n¿Es correcto?`)) return;
   const b = $("btnPedir"); b.disabled = true; b.textContent = "Enviando tu pedido…";
   const r = await api({accion:"pedir", fecha, hora:horaSel, cliente:n, telefono:t, metodo, pagina:PAGINA, confirmarWA,
@@ -643,6 +722,7 @@ function conectarForms(){
 function pintarTicket(o, mpEstado){
   const c = CAT.cobro, cuando = `${nomDia(o.fecha)} ${corta(o.fecha)} a las ${hora12(o.hora_recoger)}`;
   let cabeza = "", cuerpo = "";
+  if(o.estado==="POR_CONFIRMAR") cabeza = `<h2>Tu pedido está en espera</h2><p class="aviso">⏳ Pediste más de lo que teníamos disponible. Te avisaremos por WhatsApp si podemos tenerlo completo. <b>Aún no pagues</b>: cuando te confirmemos, te diremos cómo pagar.</p>`;
   if(o.estado==="LOCAL") cabeza = `<h2>¡Tu pedido está apartado!</h2><p class="aviso">Pagas ${dinero(o.total)} en efectivo cuando lo recojas.</p>`;
   if(o.estado==="PAGADO") cabeza = `<h2>¡Pago aprobado!</h2><p class="aviso bien">${String(o.folio_operacion).startsWith("PRUEBA")?"Pago de prueba registrado (no se cobró nada).":"Tu pago con Mercado Pago quedó registrado."}</p>`;
   if(o.estado==="REVISAR") cabeza = `<h2>¡Recibimos tu folio de operación!</h2>
@@ -664,9 +744,9 @@ function pintarTicket(o, mpEstado){
       <li><b>Pega aquí el folio de operación</b> que te da tu banco al terminar.</li>
     </ol>
     ${formFolio(o,"ticket")}
-    <p class="aviso" style="font-size:.9rem">Sin el folio de operación tu pedido no queda confirmado. Si se cierra esta página, usa el botón <b>Ya transferí</b> con tu teléfono.</p>`;
+    <p class="aviso" style="font-size:.9rem">Sin el folio de operación tu pedido no queda confirmado. Si se cierra esta página, usa el botón <b>Pagar mi pedido</b> con tu teléfono.</p>`;
   }
-  const avisoWA = o.confirmar_wa==="SI" ? `<p class="aviso">📲 ${esc(CAT.aviso.texto)}</p>` : "";
+  const avisoWA = o.confirmar_wa==="SI" && o.estado!=="POR_CONFIRMAR" ? `<p class="aviso">📲 ${esc(CAT.aviso.texto)}</p>` : "";
   $("ticket").innerHTML = `${cabeza}${avisoWA}
     <p style="text-align:center;color:var(--tenue);margin:14px 0 0">Tu número de pedido</p>
     <div class="pedido-grande">${o.pedido}</div>
@@ -675,7 +755,7 @@ function pintarTicket(o, mpEstado){
     ${cuerpo}
     <table class="ticket">${o.piezas.map(i => `<tr><td>${i.cant} × ${esc(nombreEnPedido(i))}</td><td>${dinero(i.cant*i.precio)}</td></tr>`).join("")}
     <tr><td><b>Total</b></td><td><b>${dinero(o.total)}</b></td></tr></table>
-    <p class="ayuda" style="text-align:center">Los pedidos ya pagados que no se recojan a tiempo se guardan para el siguiente día que abrimos.</p>
+    <p class="ayuda" style="text-align:center">Los pedidos ya pagados que no se recojan a tiempo se guardan para otro día que abramos.</p>
     <button class="btn btn-sec" style="width:100%;margin-top:10px" data-ir="tienda">Hacer otro pedido</button>`;
   conectarNavegacion($("ticket")); conectarForms();
   const ip = $("btnIrPrueba"); if(ip) ip.onclick = () => pantallaPagoPrueba(o);
@@ -724,18 +804,39 @@ async function buscarPendientes(){
   if(!CAT) await cargarTienda(true);
   const r = await api({accion:"pendientes", telefono:t});
   if(!r.ok){ R.innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return; }
-  const pend = r.pedidos.filter(o => ["ESPERA","RECHAZADO"].includes(o.estado));
-  const enRev = r.pedidos.filter(o => o.estado==="REVISAR");
-  if(!r.pedidos.length){ R.innerHTML = `<p class="aviso">No hay pedidos por transferencia pendientes con ese teléfono.</p>`; return; }
-  R.innerHTML = (pend.length ? pend.map(o => `
-    <div class="tarjeta" style="margin-top:14px">
-      <h3>Pedido ${o.pedido} · ${dinero(o.total)}</h3>
-      <p style="margin:0">Para el ${etiqueta(o.fecha, CAT.hoy)} · ${o.piezas.map(i=>i.cant+" "+esc(nombreEnPedido(i))).join(", ")}</p>
-      ${o.estado==="RECHAZADO"?`<p class="aviso error">No encontramos tu pago con el folio anterior. Revisa el comprobante y escribe el folio de operación correcto.</p>`:""}
+  if(!r.pedidos.length){ R.innerHTML = `<p class="aviso">No tienes pedidos pendientes de pago con ese teléfono.</p>`; return; }
+  const c = CAT.cobro, mp = CAT.mp || {};
+  R.innerHTML = r.pedidos.map(o => {
+    const cab = `<h3>Pedido ${o.pedido} · ${dinero(o.total)}</h3>
+      <p style="margin:0">Para el ${etiqueta(o.fecha, CAT.hoy)} a las ${hora12(o.hora_recoger)} · ${o.piezas.map(i=>i.cant+" "+esc(nombreEnPedido(i))).join(", ")}</p>`;
+    if(o.estado==="POR_CONFIRMAR") return `<div class="tarjeta" style="margin-top:14px">${cab}<p class="aviso">⏳ Tu pedido está en espera de confirmación. Te avisaremos por WhatsApp. <b>Aún no pagues.</b></p></div>`;
+    if(o.estado==="REVISAR") return `<div class="tarjeta" style="margin-top:14px">${cab}<p class="aviso bien">Ya recibimos tu folio de operación <b class="clave">${esc(o.folio_operacion)}</b>. Lo estamos verificando y te avisamos por WhatsApp.</p></div>`;
+    const mpOk = mp.activo && o.total >= mp.minimo;
+    return `<div class="tarjeta" style="margin-top:14px">${cab}
+      ${o.estado==="RECHAZADO"?`<p class="aviso error">No encontramos tu pago anterior. Revisa tu comprobante y vuelve a intentarlo.</p>`:""}
+      ${o.estado==="LOCAL"?`<p class="aviso">Puedes pagar en efectivo cuando pases por él, o si prefieres, pagarlo ahora:</p>`:""}
+      <h4 style="margin:12px 0 4px">Opción 1: Transferencia o DiMo</h4>
+      <div class="datos-banco">
+        <div><span>Monto exacto</span><b>${dinero(o.total)}</b></div>
+        <div><span>Concepto</span><b>${o.pedido}<button class="copiar" data-copiar="${o.pedido}">Copiar</button></b></div>
+        <div><span>CLABE (${esc(c.banco)})</span><b>${esc(c.clabe)}<button class="copiar" data-copiar="${esc(c.clabe)}">Copiar</button></b></div>
+        <div><span>O por DiMo al celular</span><b>${esc(c.cel)}<button class="copiar" data-copiar="${esc(c.cel)}">Copiar</button></b></div>
+        <div><span>A nombre de</span><b>${esc(c.titular)}</b></div>
+      </div>
       ${formFolio(o,"registrar")}
-    </div>`).join("") : `<p class="aviso">No tienes pagos pendientes de registrar.</p>`)
-    + (enRev.length ? `<p class="aviso bien">Ya recibimos el folio de operación de ${enRev.map(o=>o.pedido).join(", ")}. Lo estamos verificando.</p>` : "");
+      ${mp.activo ? `<h4 style="margin:16px 0 4px">Opción 2: Mercado Pago</h4>
+        ${mpOk ? `<button class="btn" style="width:100%;background:var(--mp)" data-pagarmp="${o.pedido}" data-tel="${o.telefono}">Pagar con Mercado Pago</button>${mp.prueba?`<p class="ayuda">Modo prueba: la pantalla de pago es simulada y no se cobra nada.</p>`:""}`
+               : `<p class="ayuda">Disponible en compras desde ${dinero(mp.minimo)}.</p>`}` : ""}
+    </div>`;
+  }).join("");
   conectarForms();
+  R.querySelectorAll("[data-pagarmp]").forEach(b => b.onclick = async () => {
+    b.disabled = true; b.textContent = "Preparando el pago…";
+    const x = await api({accion:"cambiarPago", pedido:b.dataset.pagarmp, telefono:b.dataset.tel, metodo:"MERCADOPAGO", pagina:PAGINA});
+    if(!x.ok){ alert(x.error); b.disabled = false; b.textContent = "Pagar con Mercado Pago"; return; }
+    if(x.simulado){ pantallaPagoPrueba(x.pedido); ir("ok"); return; }
+    location.href = x.mp_url;
+  });
 }
 $("btnBuscar").onclick = buscarPendientes;
 $("rTel").addEventListener("keydown", e => { if(e.key==="Enter") buscarPendientes(); });
@@ -793,50 +894,139 @@ async function entrar(){
   const r = await api({accion:"login", usuario, clave});
   $("btnEntrar").disabled = false; $("btnEntrar").textContent = "Entrar";
   if(!r.ok){ e.textContent = r.error || "Usuario o contraseña incorrectos."; e.classList.remove("oculto"); return; }
-  e.classList.add("oculto"); SESION = {usuario, clave, rol:r.rol}; $("pwd").value = "";
+  e.classList.add("oculto"); SESION = {usuario, clave, rol:r.rol, nombre:r.nombre}; $("pwd").value = "";
   ir(r.rol==="soporte" ? "soporte" : "panel");
 }
 $("btnEntrar").onclick = entrar;
 $("pwd").addEventListener("keydown", e => { if(e.key==="Enter") entrar(); });
-document.querySelectorAll("[data-salir]").forEach(b => b.onclick = () => { SESION = null; PANEL = null; ir("tienda"); });
+document.querySelectorAll("[data-salir]").forEach(b => b.onclick = () => { if(GRAB) detenerGrabacion(false); SESION = null; PANEL = null; ir("tienda"); });
 $("btnRecargar").onclick = () => cargarPanel();
 
 /* ================= Mensajes de soporte ================= */
-async function cargarChat(caja, enviar){
+let GRAB = null;            // grabación en curso
+const AUDIOS = {};          // audios ya descargados
+const chatApi = datos => api(Object.assign({usuario:SESION.usuario, clave:SESION.clave, claveSoporte:SESION.claveSoporte||""}, datos));
+function pedirClaveSoporte(caja, error){
+  caja.innerHTML = `<h3>Soporte</h3>
+    <p style="color:var(--tenue);margin-top:0">Por seguridad, escribe tu contraseña de soporte. Es distinta a la del panel.</p>
+    <label class="campo" style="max-width:320px"><span>Contraseña de soporte</span><input type="password" id="claveSop" autocomplete="off"></label>
+    <button class="btn" id="btnClaveSop">Entrar a soporte</button>
+    ${error?`<p class="aviso error" role="alert">${esc(error)}</p>`:""}`;
+  const entrar = () => { const v = $("claveSop").value; if(!v) return; SESION.claveSoporte = v; cargarChat(caja); };
+  $("btnClaveSop").onclick = entrar;
+  $("claveSop").addEventListener("keydown", e => { if(e.key==="Enter") entrar(); });
+  $("claveSop").focus();
+}
+const durTxt = s => `${Math.floor(s/60)}:${pad(Math.round(s%60))}`;
+async function cargarChat(caja, extra){
   if(!SESION) return;
+  if(GRAB && !extra) return;   // no refrescar mientras graba
   const yo = SESION.rol==="soporte" ? "SOPORTE" : "DUENO";
+  if(yo==="DUENO" && !SESION.claveSoporte){ pedirClaveSoporte(caja); return; }
   const borrador = $("chatTexto") ? $("chatTexto").value : "";
   if(!caja.querySelector(".chat")) caja.innerHTML = `<div class="cargando">Cargando mensajes…</div>`;
-  const r = await api(Object.assign({usuario:SESION.usuario, clave:SESION.clave, accion: enviar ? "enviarMensaje" : "mensajes"}, enviar ? {texto:enviar} : {}));
-  if(!r.ok){ caja.innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return; }
-  const otro = yo==="SOPORTE" ? "Dueño" : "Soporte";
-  caja.innerHTML = `<h3>${yo==="SOPORTE"?"Conversación con el dueño":"Escríbele a soporte"}</h3>
-    <p style="color:var(--tenue);margin-top:0">${yo==="SOPORTE"?"Aquí ves y contestas los mensajes del dueño de la tienda.":"¿Algo no funciona o tienes una duda? Escribe aquí y te contestamos."}</p>
-    <div class="chat" id="chatLista">${r.mensajes.length ? r.mensajes.map(m => `<div class="burbuja ${m.de===yo?"mia":""}">${esc(m.texto)}<small>${m.de===yo?"Tú":otro} · ${new Date(m.creado).toLocaleString("es-MX",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</small></div>`).join("") : `<p class="vacio">Todavía no hay mensajes.</p>`}</div>
+  const r = await chatApi(Object.assign({accion:"mensajes"}, extra||{}));
+  if(!r.ok && r.pideClave){ SESION.claveSoporte = ""; pedirClaveSoporte(caja, r.error); return; }
+  if(!r.ok){ alert(r.error); if(!caja.querySelector(".chat")) caja.innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return; }
+  caja.innerHTML = `${yo==="DUENO"?`<div style="display:flex;justify-content:flex-end;margin-bottom:-8px"><button class="btn btn-sec btn-chico" id="salirSoporte">🔒 Cerrar sesión de soporte</button></div>`:""}<h3>${yo==="SOPORTE"?`Conversación con el dueño <small style="font-weight:600;color:var(--tenue)">(entraste como ${esc(SESION.nombre||"Soporte")})</small>`:"Escríbele a soporte"}</h3>
+    <p style="color:var(--tenue);margin-top:0">${yo==="SOPORTE"?"Aquí ves y contestas los mensajes del dueño de la tienda.":"¿Algo no funciona o tienes una duda? Escribe o manda un mensaje de voz."} Lo que borres solo se borra de tu lado.</p>
+    <div class="chat" id="chatLista">${r.mensajes.length ? r.mensajes.map(m => `<div class="burbuja ${m.de===yo?"mia":""}">
+        ${m.tipo==="audio" ? `<button class="play" data-audio="${m.id}">▶ Mensaje de voz${m.duracion?` (${durTxt(m.duracion)})`:""}</button><div id="aud_${m.id}"></div>` : `<div class="txt">${esc(m.texto)}</div>`}
+        <small><span>${m.de===yo?"Tú":esc(m.autor)} · ${new Date(m.creado).toLocaleString("es-MX",{day:"2-digit",month:"2-digit",hour:"numeric",minute:"2-digit"})}</span><button class="borrar" data-borrar="${m.id}" title="Borrar para mí" aria-label="Borrar este mensaje para mí">🗑</button></small>
+      </div>`).join("") : `<p class="vacio">Todavía no hay mensajes.</p>`}</div>
     <label class="campo" style="margin-top:10px"><span>Tu mensaje</span><textarea id="chatTexto" rows="3" placeholder="Escribe aquí…"></textarea></label>
-    <button class="btn" id="chatEnviar">Enviar</button>`;
-  $("chatTexto").value = enviar ? "" : borrador;
+    <div class="chat-botones">
+      <button class="btn" id="chatEnviar">Enviar</button>
+      <button class="btn btn-sec" id="chatGrabar">🎤 Mensaje de voz</button>
+      <span id="chatEstado"></span>
+      ${r.mensajes.length?`<button class="enlace" id="chatVaciar" style="margin-left:auto">Vaciar conversación (solo para mí)</button>`:""}
+    </div>`;
+  $("chatTexto").value = extra && extra.accion==="enviarMensaje" && !extra.audio ? "" : borrador;
   const lista = $("chatLista"); lista.scrollTop = lista.scrollHeight;
-  $("chatEnviar").onclick = () => { const t = $("chatTexto").value.trim(); if(!t) return; $("chatEnviar").disabled = true; cargarChat(caja, t); };
-  if(yo==="DUENO"){ $("insSoporte").classList.add("oculto"); if(PANEL) PANEL.sinLeer = 0; }
+  const recargar = x => cargarChat(caja, x);
+  $("chatEnviar").onclick = () => { const t = $("chatTexto").value.trim(); if(!t) return; $("chatEnviar").disabled = true; recargar({accion:"enviarMensaje", texto:t}); };
+  lista.querySelectorAll("[data-borrar]").forEach(b => b.onclick = () => { if(confirm("¿Borrar este mensaje? Solo se borra de tu lado; la otra persona lo sigue viendo.")) recargar({accion:"borrarMensaje", id:b.dataset.borrar}); });
+  const vac = $("chatVaciar"); if(vac) vac.onclick = () => { if(confirm("¿Vaciar toda la conversación de tu lado? La otra persona la sigue viendo.")) recargar({accion:"vaciarMensajes"}); };
+  lista.querySelectorAll("[data-audio]").forEach(b => b.onclick = () => reproducirAudio(b.dataset.audio, b));
+  $("chatGrabar").onclick = () => GRAB ? detenerGrabacion(true, caja) : empezarGrabacion(caja);
+  if(yo==="DUENO"){
+    $("insSoporte").classList.add("oculto"); if(PANEL) PANEL.sinLeer = 0;
+    $("salirSoporte").onclick = () => { if(GRAB) detenerGrabacion(false); SESION.claveSoporte = ""; pedirClaveSoporte(caja); aviso("Saliste de soporte. Sigues en tu panel."); };
+  }
+}
+async function reproducirAudio(id, boton){
+  const lugar = $("aud_"+id);
+  if(!AUDIOS[id]){
+    boton.disabled = true; boton.textContent = "Cargando…";
+    const r = await chatApi({accion:"audioMensaje", id});
+    boton.disabled = false; boton.textContent = "▶ Mensaje de voz";
+    if(!r.ok){ alert(r.error); return; }
+    const bytes = Uint8Array.from(atob(r.datos), c => c.charCodeAt(0));
+    AUDIOS[id] = URL.createObjectURL(new Blob([bytes], {type:r.mime}));
+  }
+  lugar.innerHTML = `<audio controls autoplay src="${AUDIOS[id]}"></audio>`;
+  boton.remove();
+}
+async function empezarGrabacion(caja){
+  if(!navigator.mediaDevices || !window.MediaRecorder){ alert("Tu navegador no permite grabar audio. Prueba con Chrome o actualiza tu celular."); return; }
+  let flujo;
+  try{ flujo = await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(e){ alert("No se pudo usar el micrófono. Revisa que le diste permiso a esta página."); return; }
+  const tipos = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"];
+  const mime = tipos.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+  const rec = new MediaRecorder(flujo, mime ? {mimeType:mime, audioBitsPerSecond:32000} : undefined);
+  GRAB = {rec, flujo, partes:[], inicio:Date.now(), enviar:false, caja};
+  rec.ondataavailable = e => { if(e.data && e.data.size) GRAB.partes.push(e.data); };
+  rec.onstop = () => terminarGrabacion();
+  rec.start();
+  $("chatGrabar").textContent = "⏹ Detener y enviar";
+  $("chatEstado").innerHTML = `<span class="grabando">● Grabando 0:00</span> <button class="enlace" id="chatCancelar">Cancelar</button>`;
+  $("chatCancelar").onclick = () => detenerGrabacion(false);
+  GRAB.reloj = setInterval(() => {
+    const s = (Date.now() - GRAB.inicio)/1000, el = $("chatEstado").querySelector(".grabando");
+    if(el) el.textContent = `● Grabando ${durTxt(s)}`;
+    if(s >= 120) detenerGrabacion(true);   // máximo 2 minutos
+  }, 500);
+}
+function detenerGrabacion(enviar){
+  if(!GRAB) return;
+  GRAB.enviar = enviar; clearInterval(GRAB.reloj);
+  if(GRAB.rec.state !== "inactive") GRAB.rec.stop(); else terminarGrabacion();
+}
+async function terminarGrabacion(){
+  const g = GRAB; if(!g) return;
+  GRAB = null; g.flujo.getTracks().forEach(t => t.stop());
+  if(!g.enviar){ cargarChat(g.caja); return; }
+  const duracion = (Date.now() - g.inicio)/1000;
+  if(duracion < 1){ aviso("El mensaje de voz fue muy corto."); cargarChat(g.caja); return; }
+  const blob = new Blob(g.partes, {type: g.rec.mimeType || "audio/webm"});
+  $("chatEstado").textContent = "Enviando mensaje de voz…"; $("chatGrabar").disabled = true;
+  const datos = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1]); fr.readAsDataURL(blob); });
+  cargarChat(g.caja, {accion:"enviarMensaje", audio:{datos, mime:blob.type, duracion}});
 }
 
 /* ================= WhatsApp ================= */
 const wa = (o, t) => `https://wa.me/52${o.telefono}?text=${encodeURIComponent(t)}`;
 const cuandoDe = o => `${nomDia(o.fecha)} ${corta(o.fecha)} a las ${hora12(o.hora_recoger)}`;
-const msgListo = o => `Hola ${o.cliente}, tu pedido de ${TEXTOS.titulo} ya está listo. Pedido ${o.pedido}. Te esperamos el ${cuandoDe(o)}. ¡Gracias por tu compra!`;
+const msgListo = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. ${o.estado==="PAGADO"?"Tu pago quedó confirmado y tu":"Tu"} pedido ${o.pedido} ya está listo. Puedes pasar por él el ${cuandoDe(o)}. ¡Gracias por tu compra!`;
 const msgConfirmar = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Recibimos tu pedido ${o.pedido} para el ${cuandoDe(o)}. Te confirmamos que sí lo tendremos listo. ¡Gracias!`;
-const msgFaltaFolio = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Tu pedido ${o.pedido} por ${dinero(o.total)} todavía no está confirmado porque no hemos recibido el folio de operación de tu transferencia.\n\nPor favor regístralo aquí: ${PAGINA}#ya-transferi\n\nTambién puedes responder a este mensaje con el folio o con una foto de tu comprobante. ¡Gracias!`;
-const msgNoEncontrado = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. No encontramos el pago de tu pedido ${o.pedido} por ${dinero(o.total)}.\n\nPor favor revisa tu comprobante y registra el folio de operación correcto aquí: ${PAGINA}#ya-transferi\n\nO respóndenos con una foto de tu comprobante. ¡Gracias!`;
+const msgFaltaFolio = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Tu pedido ${o.pedido} por ${dinero(o.total)} todavía no está confirmado porque no hemos recibido el folio de operación de tu transferencia.\n\nPor favor regístralo aquí: ${PAGINA}#pagar\n\nTambién puedes responder a este mensaje con el folio o con una foto de tu comprobante. ¡Gracias!`;
+const msgNoEncontrado = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. No encontramos el pago de tu pedido ${o.pedido} por ${dinero(o.total)}.\n\nPor favor revisa tu comprobante y registra el folio de operación correcto aquí: ${PAGINA}#pagar\n\nO respóndenos con una foto de tu comprobante. ¡Gracias!`;
 const sigAbiertoPanel = f => (PANEL.dias.find(d => d.abre && d.fecha > f) || {}).fecha;
 const msgCierrePagado = o => { const s = sigAbiertoPanel(o.fecha); return `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Por motivos personales tuvimos que cerrar el ${nomDia(o.fecha)} ${corta(o.fecha)} y no será posible entregar tu pedido ${o.pedido}. Te pedimos una disculpa.\n\nTenemos dos opciones para ti:\n1) Pasamos tu pedido al ${s ? `${nomDia(s)} ${corta(s)}` : "siguiente día que abramos"}, sin costo extra.\n2) Te devolvemos tu pago de ${dinero(o.total)}. Si prefieres la devolución, respóndenos con tu CLABE, número de tarjeta o de cuenta y el nombre de tu banco.\n\nGracias por tu comprensión.`; };
 const msgCierreSinPago = o => { const s = sigAbiertoPanel(o.fecha); return `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Por motivos personales tuvimos que cerrar el ${nomDia(o.fecha)} ${corta(o.fecha)} y no será posible entregar tu pedido ${o.pedido}. Te pedimos una disculpa.\n\nSi quieres, lo pasamos al ${s ? `${nomDia(s)} ${corta(s)}` : "siguiente día que abramos"}; solo respóndenos para confirmarlo. Si no, tu pedido queda cancelado y no tienes nada que pagar.\n\nGracias por tu comprensión.`; };
 const msgReembolso = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Ya te devolvimos ${dinero(o.total)} de tu pedido ${o.pedido}. Gracias por tu comprensión y esperamos verte pronto.`;
 const pagado = o => ["PAGADO","ENTREGADO"].includes(o.estado);
+const msgConfirmado = o => { const c = PANEL.cobro;
+  const pago = o.metodo==="EFECTIVO"
+    ? `Puedes pagar ${dinero(o.total)} en efectivo cuando pases por él, o si prefieres pagarlo ahora por transferencia, DiMo o Mercado Pago, entra aquí con tu teléfono: ${PAGINA}#pagar`
+    : `Para confirmarlo, paga ${dinero(o.total)} aquí con tu teléfono, por transferencia, DiMo o Mercado Pago: ${PAGINA}#pagar\n\nSi prefieres transferir directo: CLABE ${c.clabe} (${c.banco}, a nombre de ${c.titular}) o DiMo al ${c.cel}, con el concepto ${o.pedido}, y luego registra tu folio de operación en ese mismo link.`;
+  return `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. ¡Buenas noticias! Sí podemos tener listo tu pedido ${o.pedido} (${o.piezas.map(i=>i.cant+" "+nombreItem(i)).join(", ")}) para el ${cuandoDe(o)}.\n\n${pago}\n\n¡Gracias por tu compra!`; };
+const msgNoSePuede = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Lo sentimos, no podremos tener completo tu pedido ${o.pedido} para el ${cuandoDe(o)}. Podemos darte solo lo que tenemos disponible o pasarlo a otro día. Respóndenos y te ayudamos. ¡Gracias por tu comprensión!`;
 const msgPagoMP = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Vimos que tu pago con Mercado Pago del pedido ${o.pedido} por ${dinero(o.total)} no se completó. Puedes intentarlo aquí: ${o.mp_link}\n\nO si prefieres, pagas en efectivo al recoger. ¡Gracias!`;
 
 /* ================= Panel ================= */
-let PANEL = null, pest = "resumen", diaSel = null, filtro = "TODOS", ocupado = false;
+let PANEL = null, pest = "resumen", diaSel = null, filtro = "TODOS", filtroFecha = "", DIA_CACHE = null, DIAS_VENTA = null, exDia = null, ocupado = false;
 const adminApi = datos => api(Object.assign({usuario:SESION.usuario, clave:SESION.clave}, datos));
 async function cargarPanel(){
   if(!SESION) return ir("login");
@@ -875,8 +1065,12 @@ function acciones(o){
   const l = (href, txt) => `<a class="btn btn-wa btn-chico" href="${href}" target="_blank" rel="noopener">${txt}</a>`;
   let a = "";
   if(o.estado==="REEMBOLSO_PENDIENTE") return `<div class="acciones">${l(wa(o,msgReembolso(o)),"Avisar que ya le devolví")}${b("REEMBOLSADO","Ya le devolví","btn-verde")}</div>`;
+  if(o.estado==="POR_CONFIRMAR"){
+    return `<div class="acciones">${b("CONFIRMAR_EXTRA","Sí se puede","btn-verde")}${l(wa(o,msgNoSePuede(o)),"Avisar que no se puede")}${b("MOVER","Cambiar de día","btn-sec")}${b("CANCELADO","Cancelar","btn-gris")}</div>`;
+  }
+  if(o.confirmar_wa==="OK" && ["LOCAL","ESPERA"].includes(o.estado)) a += l(wa(o,msgConfirmado(o)),"Enviar confirmación por WhatsApp");
   if(o.cierre==="SI"){
-    a += l(wa(o, pagado(o) ? msgCierrePagado(o) : msgCierreSinPago(o)), "Avisar del cierre") + b("MOVER","Pasar al siguiente día","btn-sec");
+    a += l(wa(o, pagado(o) ? msgCierrePagado(o) : msgCierreSinPago(o)), "Avisar del cierre") + b("MOVER","Cambiar de día","btn-sec");
     a += pagado(o) ? b("REEMBOLSO_PENDIENTE","Quiere su dinero","btn-gris") : b("CANCELADO","Cancelar","btn-gris");
     return `<div class="acciones">${a}</div>`;
   }
@@ -887,14 +1081,28 @@ function acciones(o){
     case "REVISAR": a += b("PAGADO","Sí llegó","btn-verde") + b("RECHAZADO","No llegó","btn-gris"); break;
     case "ESPERA_MP": a += b("REVISARMP","Revisar pago","btn-verde") + (o.mp_link?l(wa(o,msgPagoMP(o)),"Avisar por WhatsApp"):"") + b("EFECTIVO","Pagó en efectivo") + b("CANCELADO","Cancelar","btn-gris"); break;
     case "RECHAZADO": a += b("PAGADO","Sí llegó (corregir)","btn-verde") + l(wa(o,msgNoEncontrado(o)),"Avisar por WhatsApp") + b("CAPTURAR","Capturar otro folio","btn-sec") + b("EFECTIVO","Pagó en efectivo") + b("CANCELADO","Cancelar","btn-gris"); break;
-    case "PAGADO": a += l(wa(o,msgListo(o)),"Avisar que está listo") + b("ENTREGADO","Entregado") + b("MOVER","Pasar al siguiente día","btn-sec"); break;
+    case "PAGADO": a += l(wa(o,msgListo(o)),"Avisar que está listo") + b("ENTREGADO","Entregado") + b("MOVER","Cambiar de día","btn-sec"); break;
     case "LOCAL": a += l(wa(o,msgListo(o)),"Avisar que está listo") + b("ENTREGADO","Pagó y se entregó") + b("NO_PASO","No pasó","btn-gris"); break;
     case "NO_PASO": case "CANCELADO": a += b("REACTIVAR","Reactivar","btn-sec"); break;
   }
   return `<div class="acciones">${a}</div>`;
 }
+function elegirDia(o){
+  return new Promise(resolver => {
+    const dias = PANEL.dias.filter(d => d.abre && d.fecha >= PANEL.hoy && d.fecha !== o.fecha);
+    if(!dias.length){ alert("No tienes otro día abierto. Abre uno primero en Días que abro."); return resolver(null); }
+    $("modalTitulo").textContent = `Cambiar de día el pedido ${o.pedido}`;
+    $("modalTexto").innerHTML = `Ahora es para el <b>${etq(o.fecha)}</b>. ¿Para qué día lo pasamos?<label class="campo" style="margin-top:10px"><span>Nuevo día</span><select id="nuevoDia">${dias.map(d=>`<option value="${d.fecha}">${etq(d.fecha)}</option>`).join("")}</select></label>`;
+    $("modalBotones").innerHTML = `<button class="btn" id="mdOk">Cambiar de día</button><button class="btn btn-gris" id="mdNo">Cancelar</button>`;
+    $("modal").classList.remove("oculto");
+    $("mdOk").onclick = () => { const f = $("nuevoDia").value; $("modal").classList.add("oculto"); resolver(f); };
+    $("mdNo").onclick = () => { $("modal").classList.add("oculto"); resolver(null); };
+  });
+}
 function accion(num, acc){
-  const o = PANEL.pedidos.find(x => x.pedido===num);
+  const o = PANEL.pedidos.find(x => x.pedido===num) || (DIA_CACHE && DIA_CACHE.pedidos.find(x => x.pedido===num));
+  if(acc==="MOVER"){ elegirDia(o).then(f => { if(f) hacer({accion:"estado", pedido:num, nuevo:"MOVER", destino:f}, `Pedido pasado al ${etq(f)}.`); }); return; }
+  if(acc==="CONFIRMAR_EXTRA"){ hacer({accion:"estado", pedido:num, nuevo:"CONFIRMAR_EXTRA"}, "Confirmado. Ahora mándale la confirmación con el botón verde de WhatsApp."); return; }
   if(acc==="CAPTURAR"){
     const t = prompt(`Folio de operación que te mandó ${o.cliente} para el pedido ${num}:`);
     if(t) hacer({accion:"capturar", pedido:num, folio:t}, "Folio registrado. Ahora verifícalo.");
@@ -905,7 +1113,6 @@ function accion(num, acc){
     EFECTIVO:`¿${o.cliente} pagó ${dinero(o.total)} en efectivo en el local?`,
     CANCELADO:`¿Cancelar el pedido ${num}? Las piezas vuelven a quedar disponibles para vender.`,
     NO_PASO:`¿Marcar que ${o.cliente} no pasó por el pedido ${num}? Las piezas vuelven a quedar disponibles para vender.`,
-    MOVER:`¿Pasar el pedido ${num} al siguiente día que abres?`,
     REEMBOLSO_PENDIENTE:`¿${o.cliente} quiere que le devuelvas su dinero (${dinero(o.total)})? Queda en tu lista de devoluciones pendientes.`,
     REEMBOLSADO:`¿Ya le devolviste ${dinero(o.total)} a ${o.cliente}?`
   };
@@ -947,7 +1154,7 @@ function pintarPanel(){
     const efectivo = PANEL.pedidos.filter(o => o.estado==="LOCAL").reduce((s,o)=>s+o.total,0);
     const rev = PANEL.pedidos.filter(o => o.estado==="REVISAR").length;
     const sin = PANEL.pedidos.filter(o => ["ESPERA","ESPERA_MP"].includes(o.estado)).length;
-    const conf = activos.filter(o => o.confirmar_wa==="SI" && o.estado!=="ENTREGADO").length;
+    const conf = PANEL.pedidos.filter(o => o.estado==="POR_CONFIRMAR").length;
     const deHoy = activos.filter(o=>o.fecha===hoy), deMan = activos.filter(o=>o.fecha===man);
     P.innerHTML = `
       <div class="resumen">
@@ -958,12 +1165,12 @@ function pintarPanel(){
         <div class="cifra">Efectivo por cobrar<b>${dinero(efectivo)}</b>Pagan al recoger</div>
         <div class="cifra alerta">Por verificar<b>${rev}</b>Ya mandaron su folio</div>
         <div class="cifra alerta">Pagos pendientes<b>${sin}</b>Transferencia o Mercado Pago</div>
-        <div class="cifra alerta">Confirmar por WhatsApp<b>${conf}</b>Encargos de más</div>
+        <div class="cifra alerta">Encargos por confirmar<b>${conf}</b>Pidieron más de lo disponible</div>
         ${PANEL.pedidos.some(o=>o.estado==="REEMBOLSO_PENDIENTE")?`<div class="cifra alerta">Devoluciones pendientes<b>${dinero(PANEL.pedidos.filter(o=>o.estado==="REEMBOLSO_PENDIENTE").reduce((s,o)=>s+o.total,0))}</b>Ver en Cierre de emergencia</div>`:""}
       </div>
       <div class="tarjeta"><h3>Pedidos de hoy (por hora)</h3>${tablaPedidos(PANEL.pedidos.filter(o=>o.fecha===hoy && o.estado!=="CANCELADO").sort(porHora),"Todavía no hay pedidos para hoy.")}</div>
       <div class="tarjeta"><h3>Al cerrar el día</h3>
-        <p>Si alguien de <b>efectivo al recoger</b> no pasó, márcalo con <b>No pasó</b> y esas piezas vuelven a estar disponibles. Si alguien que <b>ya pagó</b> no pasó, usa <b>Pasar al siguiente día</b> para guardarle su pedido.</p></div>
+        <p>Si alguien de <b>efectivo al recoger</b> no pasó, márcalo con <b>No pasó</b> y esas piezas vuelven a estar disponibles. Si alguien que <b>ya pagó</b> no pasó, usa <b>Cambiar de día</b> y eliges a qué día se lo pasas.</p></div>
       <div class="tarjeta"><h3>Limpiar historial de la pantalla</h3>
         <p>Quita del panel los pedidos ya entregados, cancelados o de días pasados, para empezar limpio. Los pedidos pendientes de hoy en adelante se quedan. <b>No se borra nada de tu Google Sheets</b> y puedes seguir descargando el PDF de cualquier día en <b>Reportes PDF</b>.</p>
         <div class="acciones"><button class="btn btn-sec" id="btnLimpiar">Limpiar historial</button>
@@ -978,6 +1185,9 @@ function pintarPanel(){
     const mp = PANEL.pedidos.filter(o=>o.estado==="ESPERA_MP");
     const rech = PANEL.pedidos.filter(o=>o.estado==="RECHAZADO");
     P.innerHTML = `
+      <div class="tarjeta"><h3>Encargos de más por confirmar (${PANEL.pedidos.filter(o=>o.estado==="POR_CONFIRMAR").length})</h3>
+        <p>Pidieron más de lo que tenías disponible y todavía no pagan. Si sí puedes, da clic en <b>Sí se puede</b> y luego mándales la confirmación por WhatsApp: el mensaje ya incluye cómo pagar.</p>
+        ${tablaPedidos(PANEL.pedidos.filter(o=>o.estado==="POR_CONFIRMAR").sort(porHora),"No hay encargos por confirmar.")}</div>
       <div class="tarjeta"><h3>Por verificar (${rev.length})</h3>
         <p>Busca el folio de operación en tu app del banco o en el sitio de comprobantes de Banxico (CEP). Revisa que el monto y el concepto coincidan.</p>
         ${tablaPedidos(rev,"No hay transferencias por verificar.")}</div>
@@ -993,14 +1203,38 @@ function pintarPanel(){
   }
 
   if(pest==="pedidos"){
-    const lista = [...PANEL.pedidos].reverse().filter(o => filtro==="TODOS" || o.estado===filtro);
+    // Con un día elegido, se piden al servidor TODOS los pedidos de ese día (también los que limpiaste de la pantalla)
+    if(filtroFecha && !(DIA_CACHE && DIA_CACHE.fecha===filtroFecha && DIA_CACHE.panel===PANEL)){
+      P.innerHTML = `<div class="tarjeta"><div class="cargando">Buscando los pedidos del ${etq(filtroFecha)}…</div></div>`;
+      adminApi({accion:"reporte", fechas:[filtroFecha]}).then(r => {
+        DIA_CACHE = {fecha:filtroFecha, panel:PANEL, pedidos: r.ok && r.dias[0] ? r.dias[0].pedidos : []};
+        if(!r.ok) alert(r.error);
+        if(pest==="pedidos") pintarPanel();
+      });
+      return;
+    }
+    const base = filtroFecha ? DIA_CACHE.pedidos : PANEL.pedidos;
+    const lista = [...base].filter(o => filtro==="TODOS" || o.estado===filtro).sort(filtroFecha ? porHora : (a,b) => b.creado - a.creado);
+    const validos = lista.filter(o => !["CANCELADO","NO_PASO","REEMBOLSADO"].includes(o.estado));
+    const man = (PANEL.dias[1]||{}).fecha;
     P.innerHTML = `<div class="tarjeta"><h3>Todos los pedidos</h3>
-      <div class="fila-filtro"><label class="campo"><span>Mostrar</span><select id="selFiltro">
-        <option value="TODOS">Todos</option>${Object.keys(ESTADOS).map(k=>`<option value="${k}">${ESTADOS[k][0]}</option>`).join("")}
-      </select></label></div>
-      ${tablaPedidos(lista,"No hay pedidos con ese estado.")}</div>`;
+      <div class="fila-filtro">
+        <label class="campo"><span>Día</span><input type="date" id="selFecha" value="${filtroFecha}"></label>
+        <div class="acciones">
+          <button class="btn btn-chico ${filtroFecha===PANEL.hoy?"":"btn-sec"}" data-fdia="${PANEL.hoy}">Hoy</button>
+          ${man?`<button class="btn btn-chico ${filtroFecha===man?"":"btn-sec"}" data-fdia="${man}">Mañana</button>`:""}
+          <button class="btn btn-chico ${filtroFecha?"btn-sec":""}" data-fdia="">Todos los días</button>
+        </div>
+        <label class="campo"><span>Estado</span><select id="selFiltro">
+          <option value="TODOS">Todos</option>${Object.keys(ESTADOS).map(k=>`<option value="${k}">${ESTADOS[k][0]}</option>`).join("")}
+        </select></label>
+      </div>
+      ${filtroFecha?`<p class="aviso">📅 <b>${etq(filtroFecha)}</b>: ${validos.length} pedido(s), ${validos.reduce((s,o)=>s+o.piezas.reduce((a,i)=>a+i.cant,0),0)} piezas, total ${dinero(validos.reduce((s,o)=>s+o.total,0))} (sin contar cancelados). Ordenados por hora de entrega.</p>`:""}
+      ${tablaPedidos(lista, filtroFecha ? "No hay pedidos para ese día." : "No hay pedidos con ese estado.")}</div>`;
     $("selFiltro").value = filtro;
     $("selFiltro").onchange = e => { filtro = e.target.value; pintarPanel(); };
+    $("selFecha").onchange = e => { filtroFecha = e.target.value; pintarPanel(); };
+    P.querySelectorAll("[data-fdia]").forEach(b => b.onclick = () => { filtroFecha = b.dataset.fdia; pintarPanel(); });
   }
 
   if(pest==="producir"){
@@ -1067,7 +1301,7 @@ function pintarPanel(){
           <div class="ancho"><button class="btn" id="btnNuevo">Agregar producto</button></div>
         </div></div>
       <div class="tarjeta"><h3>Mis productos</h3>
-        <p>Cambia nombre, precio o descripción y da clic en <b>Guardar cambios</b>. Para que deje de salir en la tienda por un tiempo, quítale la palomita de <b>Se vende</b>. Si ya no lo vas a hacer nunca, usa <b>Borrar</b>: tus pedidos viejos lo seguirán mostrando con su nombre.</p>
+        <p>Cambia nombre, precio o descripción y da clic en <b>Guardar cambios</b>. Para que deje de salir en la tienda por un tiempo, quítale la palomita de <b>Se vende</b>. Si ya no lo vas a hacer nunca, usa <b>Borrar</b>: tus pedidos viejos lo seguirán mostrando con su nombre.<br>🎬 Puedes subir un <b>video corto de máximo 8 segundos</b>: en la tienda se reproduce solo y sin sonido cuando el cliente llega a ese producto. Si también tiene foto, la foto sale como portada.</p>
         <div class="productos-lista">${lista.map(p => `<div class="prod ${p.activo?"":"apagado"}">
           ${artePan(p)}
           <label class="campo"><span>Nombre</span><input id="pn_${p.id}" value="${esc(p.nombre)}"></label>
@@ -1078,6 +1312,8 @@ function pintarPanel(){
             <button class="btn btn-chico" data-guardar="${p.id}">Guardar cambios</button>
             <span class="btn btn-sec btn-chico foto-btn">${p.foto?"Cambiar foto":"Subir foto"}<input type="file" accept="image/*" data-foto="${p.id}" aria-label="Foto de ${esc(p.nombre)}"></span>
             ${p.foto?`<button class="btn btn-gris btn-chico" data-quitarfoto="${p.id}">Quitar foto</button>`:""}
+            <span class="btn btn-sec btn-chico foto-btn">${p.video?"Cambiar video":"Subir video (máx. 8 s)"}<input type="file" accept="video/*" data-videoin="${p.id}" aria-label="Video de ${esc(p.nombre)}"></span>
+            ${p.video?`<button class="btn btn-gris btn-chico" data-quitarvideo="${p.id}">Quitar video</button>`:""}
             <button class="btn btn-gris btn-chico" data-borrar="${p.id}">Borrar</button>
           </div></div>`).join("") || `<p class="vacio">No tienes productos. Agrega el primero arriba.</p>`}</div></div>`;
     $("btnNuevo").onclick = () => {
@@ -1099,6 +1335,19 @@ function pintarPanel(){
       try{ const datos = await reducirFoto(archivo); await hacer({accion:"foto", pid:inp.dataset.foto, datos}, "Foto guardada. Ya se ve en la tienda."); }
       catch(e){ alert(e.message || "No se pudo leer esa foto. Prueba con otra."); pintarPanel(); }
     });
+    P.querySelectorAll("[data-videoin]").forEach(inp => inp.onchange = async () => {
+      const archivo = inp.files[0]; if(!archivo) return;
+      inp.parentNode.firstChild.textContent = "Preparando video…";
+      try{
+        const v = await reducirVideo(archivo);
+        inp.parentNode.firstChild.textContent = "Subiendo…";
+        await hacer({accion:"subirVideo", pid:inp.dataset.videoin, datos:v.datos, mime:v.mime}, "Video guardado. Ya se ve en la tienda.");
+      }catch(e){ alert(e.message || "No se pudo subir el video."); pintarPanel(); }
+    });
+    P.querySelectorAll("[data-quitarvideo]").forEach(b => b.onclick = () => {
+      if(confirm("¿Quitar el video de este producto?")) hacer({accion:"quitarVideo", pid:b.dataset.quitarvideo}, "Video quitado.");
+    });
+    activarVideos();
     P.querySelectorAll("[data-quitarfoto]").forEach(b => b.onclick = () => {
       if(confirm("¿Quitar la foto de este producto? Volverá a salir el dibujito.")) hacer({accion:"quitarFoto", pid:b.dataset.quitarfoto}, "Foto quitada.");
     });
@@ -1106,16 +1355,18 @@ function pintarPanel(){
 
   if(pest==="calendario"){
     P.innerHTML = `<div class="tarjeta"><h3>Días que abro</h3>
-      <p>Los días cerrados no aparecen en la tienda. Los clientes solo pueden elegir una hora para recoger dentro de este horario.</p>
-      <div class="tabla-scroll"><table class="datos" style="min-width:520px"><thead><tr><th>Día</th><th>¿Abro?</th><th>Abre</th><th>Cierra</th></tr></thead><tbody>
+      <p>Los días cerrados no aparecen en la tienda. Los clientes solo pueden elegir una hora para recoger dentro de este horario. <b>Pedidos de más hasta</b>: si alguien pide para ese mismo día más de lo disponible, solo puede hacerlo antes de esa hora.</p>
+      <div class="tabla-scroll"><table class="datos" style="min-width:640px"><thead><tr><th>Día</th><th>¿Abro?</th><th>Abre</th><th>Cierra</th><th>Pedidos de más hasta</th></tr></thead><tbody>
       ${PANEL.dias.map(d => `<tr><td>${etq(d.fecha)}</td>
         <td><label><input type="checkbox" data-abre="${d.fecha}" ${d.abre?"checked":""}> ${d.abre?"Abro":"No abro"}</label></td>
         <td><input type="time" data-hap="${d.fecha}" value="${d.ap}" ${d.abre?"":"disabled"}></td>
-        <td><input type="time" data-hci="${d.fecha}" value="${d.ci}" ${d.abre?"":"disabled"}></td></tr>`).join("")}
+        <td><input type="time" data-hci="${d.fecha}" value="${d.ci}" ${d.abre?"":"disabled"}></td>
+        <td><input type="time" data-hlim="${d.fecha}" value="${d.lim||""}" ${d.abre?"":"disabled"}></td></tr>`).join("")}
       </tbody></table></div></div>`;
     P.querySelectorAll("[data-abre]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.abre, abre:i.checked}));
     P.querySelectorAll("[data-hap]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.hap, ap:i.value}, "Horario guardado."));
     P.querySelectorAll("[data-hci]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.hci, ci:i.value}, "Horario guardado."));
+    P.querySelectorAll("[data-hlim]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.hlim, lim:i.value}, "Hora límite guardada."));
   }
 
   if(pest==="cierre"){
@@ -1140,13 +1391,17 @@ function pintarPanel(){
         ${tablaPedidos(reemb, "No tienes devoluciones pendientes.")}</div>`;
     const bc = $("btnCerrarDia"); if(bc) bc.onclick = () => {
       const f = $("diaCierre").value, n = PANEL.pedidos.filter(o => o.fecha===f && ["ESPERA","REVISAR","ESPERA_MP","LOCAL","PAGADO","RECHAZADO"].includes(o.estado)).length;
-      if(confirm(`¿Cerrar el ${etq(f)}? Se quita de la tienda${n?` y ${n} pedido(s) quedarán marcados para avisarles`:""}.`)) hacer({accion:"cerrarDia", fecha:f}, "Día cerrado. Avisa a tus clientes desde esta pantalla.");
+      const otros = PANEL.dias.filter(d => d.abre && d.fecha > f).length;
+      if(confirm(`¿Cerrar el ${etq(f)}? Se quita de la tienda${n?` y ${n} pedido(s) quedarán marcados para avisarles`:""}.${otros?"":"\n\nOjo: no tienes otro día abierto después. Para pasar pedidos a otro día, primero abre uno en Días que abro."}`)) hacer({accion:"cerrarDia", fecha:f}, "Día cerrado. Avisa a tus clientes desde esta pantalla.");
     };
     P.querySelectorAll("[data-reabrir]").forEach(b => b.onclick = () => { if(confirm(`¿Reabrir el ${etq(b.dataset.reabrir)}? Los pedidos que sigan pendientes vuelven a la normalidad.`)) hacer({accion:"cerrarDia", fecha:b.dataset.reabrir, reabrir:true}, "Día reabierto."); });
   }
 
   if(pest==="pagos"){
     const c = PANEL.cobro, a = PANEL.ajustes, r = a.reglas || {};
+    const abiertos = PANEL.dias.filter(d => d.abre);
+    if(!exDia || !abiertos.some(d => d.fecha===exDia)) exDia = (abiertos[0]||{}).fecha;
+    const dEx = abiertos.find(d => d.fecha===exDia);
     P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Transferencia y DiMo</h3>
       <p>Esto es lo que ven tus clientes cuando eligen transferencia.</p>
       <label class="campo"><span>A nombre de</span><input id="cTit" value="${esc(c.titular)}"></label>
@@ -1156,30 +1411,47 @@ function pintarPanel(){
       <button class="btn" id="btnCobro">Guardar datos de transferencia</button></div>
 
       <div class="tarjeta" style="max-width:620px"><h3>Reglas de pago</h3>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:800;margin:8px 0"><input type="checkbox" id="mpAct" ${a.mpActivo?"checked":""}> Activar pagos con Mercado Pago</label>
+      <p class="ayuda">${a.mpActivo?"✅ Activo (por ahora en modo prueba: la pantalla de pago es simulada y no cobra).":"Apagado: tus clientes ven “Próximamente”."}</p>
       <label class="campo"><span>Mercado Pago disponible en compras desde ($)</span><input id="mpMin" type="number" min="0" inputmode="numeric" value="${a.mpMinimo}"></label>
       <p class="ayuda">En compras menores aparece apagado. La comisión la absorbes tú: el cliente siempre paga el precio normal.</p>
       <label class="campo"><span>Pedidos para otro día: efectivo solo en compras menores a ($)</span><input id="efMax" type="number" min="0" inputmode="numeric" value="${a.efectivoMax}"></label>
-      <p class="ayuda">Arriba de esta cantidad, los pedidos para mañana u otro día se pagan por adelantado. Pon 0 para permitir efectivo siempre. Para hoy, el efectivo siempre está permitido.</p></div>
+      <p class="ayuda">Arriba de esta cantidad, los pedidos para mañana u otro día se pagan por adelantado. Pon 0 para permitir efectivo siempre. Para hoy, el efectivo siempre está permitido.</p>
+      <button class="btn" id="btnReglasPago">Guardar reglas de pago</button></div>
 
-      <div class="tarjeta" style="max-width:620px"><h3>Pedidos de más y límites</h3>
-      <p>Lo normal: cada cliente puede apartar hasta lo que pusiste en <b>Puedo producir</b> para ese día. Aquí decides si aceptas encargos por encima de eso, que tú confirmas por WhatsApp.</p>
+      <div class="tarjeta" style="max-width:620px"><h3>Encargos de más</h3>
+      <p>Lo normal: cada cliente puede apartar hasta lo que pusiste en <b>Puedo producir</b> para ese día. Aquí decides, día por día, cuántas piezas de más aceptas por producto. Esos pedidos quedan en espera y tú los confirmas por WhatsApp.</p>
       <label style="display:flex;gap:8px;align-items:center;font-weight:800;margin:8px 0"><input type="checkbox" id="exAct" ${r.extraActivo?"checked":""}> Aceptar encargos de más (se confirman por WhatsApp)</label>
-      <label class="campo"><span>A partir de cuántos días de anticipación</span><select id="exDias">
-        ${[0,1,2,3,4,5,7].map(n=>`<option value="${n}" ${n===r.extraDiasMin?"selected":""}>${n===0?"Desde hoy":n===1?"Desde mañana (1 día antes)":n===2?"Desde pasado mañana (2 días antes)":`Con ${n} días de anticipación`}</option>`).join("")}
-      </select></label>
-      <p class="ayuda">Mientras más días de anticipación, más tiempo tienes para conseguir ingredientes.</p>
-      <label class="campo"><span>Piezas extra que aceptas por producto, por día</span><input id="exMax" type="number" min="0" inputmode="numeric" value="${r.extraMax}"></label>
-      <label class="campo"><span>Máximo de piezas por cliente (0 = sin límite)</span><input id="maxPz" type="number" min="0" inputmode="numeric" value="${r.maxPiezas}"></label>
-      <label class="campo"><span>Máximo de clientes (pedidos) por día (0 = sin límite)</span><input id="maxPed" type="number" min="0" inputmode="numeric" value="${r.maxPedidos}"></label>
-      <p class="ayuda">Cuando un día llega al máximo de pedidos, desaparece de la tienda.</p>
-      <label class="campo"><span>Mensaje que ve el cliente cuando pide de más</span><textarea id="avTexto" rows="3">${esc(a.textoAviso)}</textarea></label>
-      <button class="btn" id="btnAjustes">Guardar reglas</button></div>`;
+      ${abiertos.length ? `
+      <label class="campo" style="max-width:320px"><span>Fecha</span><select id="exFecha">${abiertos.map(d=>`<option value="${d.fecha}" ${d.fecha===exDia?"selected":""}>${etq(d.fecha)}</option>`).join("")}</select></label>
+      <label class="campo" style="max-width:320px"><span>Hora límite para pedir de más ese mismo día</span><input type="time" id="exLim" value="${dEx.lim||""}"></label>
+      <p class="ayuda">${dEx.lim?`El ${etq(exDia)} se aceptan encargos de más hasta las <b>${hora12(dEx.lim)}</b>. Antes de ese día se aceptan a cualquier hora.`:"Si la dejas vacía, se usa 3 horas antes de abrir."} Ese día abres de ${hora12(dEx.ap)} a ${hora12(dEx.ci)}.</p>
+      <div class="tabla-scroll"><table class="datos" style="min-width:420px"><thead><tr><th>Producto</th><th>Puedo producir</th><th>Piezas de más ese día</th></tr></thead><tbody>
+        ${PANEL.productos.map(p=>{ const i = inv(exDia,p.id); return `<tr><td>${esc(p.nombre)}</td><td>${i.voy}</td><td><input type="number" min="0" inputmode="numeric" data-exp="${p.id}" value="${i.tope||0}"></td></tr>`; }).join("")}
+      </tbody></table></div>
+      <p class="ayuda">Pon 0 si de ese producto no aceptas piezas de más ese día.</p>
+      <div class="acciones" style="margin-top:8px">
+        <button class="btn" id="btnExDia">Guardar este día</button>
+        <button class="btn btn-sec" id="btnExCopiar">Usar en los próximos días que abro</button>
+      </div>` : `<p class="vacio">No tienes días abiertos. Ábrelos en Días que abro.</p>`}
+      <label class="campo" style="margin-top:14px"><span>Mensaje que ve el cliente cuando pide de más</span><textarea id="avTexto" rows="3">${esc(a.textoAviso)}</textarea></label>
+      <button class="btn btn-sec" id="btnExGeneral">Guardar casilla y mensaje</button></div>`;
     $("btnCobro").onclick = () => {
       const clabe = soloDig($("cCla").value), cel = normalizaTel($("cCel").value);
       if(clabe.length!==18 || !cel){ alert("La CLABE debe tener 18 dígitos y el celular 10."); return; }
       hacer({accion:"cobro", titular:$("cTit").value.trim(), banco:$("cBan").value.trim(), clabe, cel}, "Datos de transferencia guardados.");
     };
-    $("btnAjustes").onclick = () => hacer({accion:"ajustes", mpMinimo:$("mpMin").value, efectivoMax:$("efMax").value, extraActivo:$("exAct").checked, extraDiasMin:$("exDias").value, extraMax:$("exMax").value, maxPiezas:$("maxPz").value, maxPedidos:$("maxPed").value, textoAviso:$("avTexto").value}, "Reglas guardadas.");
+    $("btnReglasPago").onclick = () => hacer({accion:"ajustes", mpActivo:$("mpAct").checked, mpMinimo:$("mpMin").value, efectivoMax:$("efMax").value}, "Reglas de pago guardadas.");
+    $("btnExGeneral").onclick = () => hacer({accion:"ajustes", extraActivo:$("exAct").checked, textoAviso:$("avTexto").value}, "Guardado.");
+    const fx = $("exFecha"); if(fx) fx.onchange = () => { exDia = fx.value; pintarPanel(); };
+    const extrasForm = () => Object.fromEntries([...P.querySelectorAll("[data-exp]")].map(i => [i.dataset.exp, i.value]));
+    const bd = $("btnExDia"); if(bd) bd.onclick = () => hacer({accion:"extrasDia", fecha:exDia, lim:$("exLim").value, extras:extrasForm()}, `Encargos de más del ${etq(exDia)} guardados.`);
+    const bc = $("btnExCopiar"); if(bc) bc.onclick = () => {
+      const copiar = abiertos.map(d => d.fecha).filter(f => f > exDia);
+      if(!copiar.length){ alert("No hay más días abiertos después de este."); return; }
+      if(confirm(`¿Usar esta hora límite y estas piezas de más en el ${etq(exDia)} y en los próximos ${copiar.length} días que abres?`))
+        hacer({accion:"extrasDia", fecha:exDia, copiar, lim:$("exLim").value, extras:extrasForm()}, "Encargos de más copiados a los próximos días.");
+    };
   }
 
   if(pest==="textos"){
@@ -1200,11 +1472,19 @@ function pintarPanel(){
   }
 
   if(pest==="reportes"){
+    if(!(DIAS_VENTA && DIAS_VENTA.panel===PANEL)){
+      P.innerHTML = `<div class="tarjeta" style="max-width:620px"><div class="cargando">Buscando los días con ventas…</div></div>`;
+      adminApi({accion:"diasConVentas"}).then(r => { DIAS_VENTA = {panel:PANEL, dias: r.ok ? r.dias : []}; if(!r.ok) alert(r.error); if(pest==="reportes") pintarPanel(); });
+      return;
+    }
+    const dias = DIAS_VENTA.dias;
     P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Reportes en PDF</h3>
       <p>Descarga un PDF con todos los pedidos del día (por hora de entrega), la producción, las ventas de mostrador y los totales. Incluye también lo que ya limpiaste de la pantalla.</p>
-      <label class="campo" style="max-width:260px"><span>Elige el día</span><input type="date" id="fechaPDF" value="${PANEL.hoy}"></label>
+      ${dias.length ? `<label class="campo"><span>Días con ventas</span><select id="fechaPDF">${dias.map(d => `<option value="${d.fecha}">${etq(d.fecha)} · ${d.pedidos} pedido${d.pedidos===1?"":"s"} · ${dinero(d.total + d.mostrador)}</option>`).join("")}</select></label>
+      <p class="ayuda">Solo aparecen los días que tuvieron pedidos o ventas de mostrador.</p>`
+      : `<p class="aviso">Todavía no hay días con ventas.</p>`}
       <div class="acciones" style="margin-top:10px">
-        <button class="btn" data-pdf="dia">Descargar PDF de ese día</button>
+        ${dias.length?`<button class="btn" data-pdf="dia">Descargar PDF de ese día</button>`:""}
         <button class="btn btn-sec" data-pdf="todo">Hoy y próximos días</button>
       </div></div>`;
     P.querySelectorAll("[data-pdf]").forEach(b => b.onclick = () => descargarPDF(b.dataset.pdf, b));
@@ -1302,7 +1582,7 @@ setInterval(() => {
   const escribiendo = document.activeElement && ["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName);
   if(vista==="tienda" && CAT && !escribiendo) cargarTienda(true);
   if(vista==="panel" && SESION && !escribiendo && !ocupado && ["resumen","verificar","pedidos","producir"].includes(pest)) cargarPanel();
-  if(SESION && !escribiendo && ((vista==="panel" && pest==="soporte") || vista==="soporte")) cargarChat(vista==="soporte" ? $("chatSoporte") : $("chatDueno"));
+  if(SESION && !escribiendo && !GRAB && ((vista==="panel" && pest==="soporte" && SESION.claveSoporte) || vista==="soporte")) cargarChat(vista==="soporte" ? $("chatSoporte") : $("chatDueno"));
 }, 30000);
 
 /* ================= Arranque ================= */
@@ -1315,7 +1595,7 @@ setInterval(() => {
   $("banderas").innerHTML = g + `<path d="M0 1h600" stroke="#5B3A29" stroke-width="2"/>`;
 })();
 $("arteGrande").innerHTML = SVG.P01;
-function porEnlace(){ if(location.hash==="#ya-transferi") ir("registrar"); if(location.hash==="#compartir") ir("compartir"); }
+function porEnlace(){ if(location.hash==="#ya-transferi" || location.hash==="#pagar") ir("registrar"); if(location.hash==="#compartir") ir("compartir"); }
 window.addEventListener("hashchange", porEnlace);
 (async () => {
   if(await revisarRegresoMP()) return;
