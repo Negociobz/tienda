@@ -327,6 +327,7 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
       <button class="pestaña" role="tab" data-p="existencias" aria-selected="false">Producción y existencias</button>
       <button class="pestaña" role="tab" data-p="productos" aria-selected="false">Productos</button>
       <button class="pestaña" role="tab" data-p="calendario" aria-selected="false">Días que abro</button>
+      <button class="pestaña" role="tab" data-p="cierre" aria-selected="false">Cierre de emergencia<span id="insCierre" class="insignia insignia-roja oculto">0</span></button>
       <button class="pestaña" role="tab" data-p="pagos" aria-selected="false">Pagos y avisos</button>
       <button class="pestaña" role="tab" data-p="textos" aria-selected="false">Textos de la página</button>
       <button class="pestaña" role="tab" data-p="reportes" aria-selected="false">Reportes PDF</button>
@@ -375,7 +376,8 @@ const ESTADOS = {
   ESPERA_MP:["Esperando Mercado Pago","e-espera"],
   PAGADO:["Pagado","e-pagado"], LOCAL:["Paga al recoger","e-local"],
   ENTREGADO:["Entregado","e-entregado"], RECHAZADO:["Pago no encontrado","e-rechazado"],
-  NO_PASO:["No pasó","e-nopaso"], CANCELADO:["Cancelado","e-cancelado"]
+  NO_PASO:["No pasó","e-nopaso"], CANCELADO:["Cancelado","e-cancelado"],
+  REEMBOLSO_PENDIENTE:["Devolver dinero","e-espera"], REEMBOLSADO:["Dinero devuelto","e-cancelado"]
 };
 const APARTAN = ["ESPERA","REVISAR","PAGADO","LOCAL","ENTREGADO","RECHAZADO","ESPERA_MP"];
 const ACTIVOS = ["ESPERA","REVISAR","PAGADO","LOCAL","ENTREGADO","ESPERA_MP"];
@@ -454,7 +456,7 @@ function bloqueUbicacion(){
 let CAT = null, fecha = null, carrito = {}, horaSel = "";
 const diaDe = (datos, f) => datos.dias.find(d => d.fecha === f);
 const horarioTxt = (datos, f) => { const d = diaDe(datos, f) || {}; return `${nomDia(f)} ${corta(f)} de ${hora12(d.ap)} a ${hora12(d.ci)}`; };
-const fechasVenta = () => CAT.dias.filter(d => d.abre && !(d.fecha===CAT.hoy && CAT.ahora >= d.ci)).map(d => d.fecha);
+const fechasVenta = () => CAT.dias.filter(d => d.abre && !d.lleno && !(d.fecha===CAT.hoy && CAT.ahora >= d.ci)).map(d => d.fecha);
 const quedan = (f,pid) => { const d = diaDe(CAT,f); return d && d.inv[pid] ? d.inv[pid].quedan : 0; };
 const totalC = () => Object.entries(carrito).reduce((s,[id,c]) => { const p = CAT.productos.find(x=>x.id===id); return s + (p ? c*p.precio : 0); }, 0);
 function horariosDe(f){
@@ -466,12 +468,13 @@ function horariosDe(f){
   for(; m <= fin; m += 15) r.push(hhmm(m));
   return r;
 }
-/* Hoy y ya cerca de abrir: puede pedir más de lo que queda, pero se confirma por WhatsApp */
-function ventanaHoy(f){
-  if(!CAT.aviso || !(CAT.aviso.horas > 0) || f !== CAT.hoy) return false;
-  const d = diaDe(CAT, f); return minutos(d.ap) - minutos(CAT.ahora) < CAT.aviso.horas*60;
-}
-const maxPedir = id => ventanaHoy(fecha) ? quedan(fecha,id) + 50 : quedan(fecha,id);
+/* Encargos extra: pedir más de lo que puedo producir, según los días de anticipación */
+const RG = () => CAT.reglas || {extraActivo:false, extraDiasMin:1, extraMax:0, maxPiezas:0, maxPedidos:0};
+const diasAnticipacion = f => Math.round((deIso(f) - deIso(CAT.hoy)) / 86400000);
+const permiteExtra = f => RG().extraActivo && diasAnticipacion(f) >= RG().extraDiasMin;
+const extraDe = (f,pid) => { const d = diaDe(CAT,f); return d && d.inv[pid] ? (d.inv[pid].extra||0) : 0; };
+const maxPedir = id => quedan(fecha,id) + (permiteExtra(fecha) ? extraDe(fecha,id) : 0);
+const piezasCarrito = () => Object.values(carrito).reduce((a,b)=>a+b,0);
 const excede = () => fecha && Object.entries(carrito).some(([id,c]) => c > quedan(fecha,id));
 const siguienteAbierto = f => fechasVenta().find(x => x > f);
 function preguntar(titulo, texto, botones){
@@ -513,7 +516,7 @@ function pintarTienda(){
       ${artePan(p)}
       <h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
       <div class="pan-pie"><span class="precio">${dinero(p.precio)}</span>
-        <span class="quedan ${libres<=5?"pocas":""}">${!fecha?"Elige un día":libres<=0&&ventanaHoy(fecha)?"Sobre pedido":q===0?"Agotado":"Quedan "+libres}</span></div>
+        <span class="quedan ${libres<=5?"pocas":""}">${!fecha?"Elige un día":libres<=0&&c<maxPedir(p.id)?"Sobre pedido":q===0?"Agotado":"Quedan "+libres}</span></div>
       <div class="contador">
         <button aria-label="Quitar ${esc(p.nombre)}" data-menos="${p.id}" ${c===0?"disabled":""}>−</button>
         <span>${c}</span>
@@ -561,13 +564,14 @@ function pintarTienda(){
 
   // Pidió más de lo que queda para hoy
   const av = $("avisoHoy");
-  if(excede()){ av.textContent = "📲 Pediste más de lo que tenemos para hoy. " + CAT.aviso.texto; av.classList.remove("oculto"); }
+  if(excede()){ av.textContent = "📲 Pediste más de lo que podemos asegurarte para ese día. " + CAT.aviso.texto; av.classList.remove("oculto"); }
   else av.classList.add("oculto");
 
   $("btnPedir").disabled = !it.length;
 }
 $("hora").onchange = e => { horaSel = e.target.value; };
-function mover(id,n){ if(!fecha) return; const c=(carrito[id]||0)+n; if(c<0 || c>maxPedir(id)) return; if(c) carrito[id]=c; else delete carrito[id]; pintarTienda(); }
+function mover(id,n){ if(!fecha) return; const c=(carrito[id]||0)+n; if(c<0 || c>maxPedir(id)) return;
+  if(n>0 && RG().maxPiezas>0 && piezasCarrito() >= RG().maxPiezas){ aviso(`Puedes pedir hasta ${RG().maxPiezas} piezas por pedido.`); return; } if(c) carrito[id]=c; else delete carrito[id]; pintarTienda(); }
 
 $("btnPedir").onclick = async () => {
   const err = $("err"), mostrar = (t, tipo="error") => { err.className = "aviso " + tipo; err.textContent = t; };
@@ -579,18 +583,22 @@ $("btnPedir").onclick = async () => {
   err.classList.add("oculto"); $("tel").value = t;
   let confirmarWA = false;
   if(excede()){
-    if(!ventanaHoy(fecha)){ mostrar("Ya no alcanzan algunas piezas. Revisa tu pedido."); return; }
-    const sig = siguienteAbierto(fecha), botones = [];
-    if(sig) botones.push({txt:`Sí, pásalo al ${etiqueta(sig, CAT.hoy)}`, valor:"si"});
-    botones.push({txt:"No, mantenerlo para hoy", valor:"no", clase:"btn-sec"}, {txt:"Cancelar", valor:"", clase:"btn-gris"});
-    const r = await preguntar("Pediste más de lo que tenemos para hoy",
-      CAT.aviso.texto + (sig ? ` De lo contrario, podemos tenerlo listo el ${etiqueta(sig, CAT.hoy)}. ¿Lo pasamos a ese día?` : ""), botones);
+    const faltan = Object.entries(carrito).filter(([id,c]) => c > quedan(fecha,id))
+      .map(([id,c]) => `${CAT.productos.find(p=>p.id===id).nombre}: hay ${quedan(fecha,id)}, pediste ${c}`);
+    const sig = siguienteAbierto(fecha), botones = [{txt:"Pedir solo las que hay", valor:"ajustar"}];
+    if(permiteExtra(fecha)) botones.push({txt:"Mandar mi pedido completo y que me confirmen por WhatsApp", valor:"wa", clase:"btn-sec"});
+    if(sig) botones.push({txt:`Pasarlo al ${etiqueta(sig, CAT.hoy)}`, valor:"si", clase:"btn-sec"});
+    botones.push({txt:"Cancelar", valor:"", clase:"btn-gris"});
+    const r = await preguntar("Pediste más de lo que podemos asegurarte",
+      `Para el ${etiqueta(fecha, CAT.hoy)}: ${faltan.join("; ")}. ` + (permiteExtra(fecha) ? CAT.aviso.texto : "Puedes pedir menos piezas o elegir otro día."), botones);
     if(!r) return;
-    if(r==="si"){
-      fecha = sig; horaSel = ""; const ajustados = [];
+    if(r==="ajustar" || r==="si"){
+      if(r==="si"){ fecha = sig; horaSel = ""; }
+      const ajustados = [];
       Object.keys(carrito).forEach(id => { const q = quedan(fecha,id); if(carrito[id] > q){ ajustados.push(CAT.productos.find(p=>p.id===id).nombre); if(q>0) carrito[id]=q; else delete carrito[id]; } });
       pintarTienda();
-      mostrar(`Listo, tu pedido ahora es para el ${etiqueta(fecha, CAT.hoy)}.${ajustados.length?` Ajustamos ${ajustados.join(", ")} a lo que podemos producir ese día.`:""} Elige la hora, revisa la forma de pago y da clic en Hacer pedido.`, "bien");
+      mostrar((r==="si" ? `Listo, tu pedido ahora es para el ${etiqueta(fecha, CAT.hoy)}.` : "Listo, ajustamos tu pedido a lo que hay.") +
+        (ajustados.length ? ` Ajustamos ${ajustados.join(", ")}.` : "") + (Object.keys(carrito).length ? " Revisa la hora y la forma de pago, y da clic en Hacer pedido." : " Ya no quedaron productos; elige otro día."), "bien");
       return;
     }
     confirmarWA = true;
@@ -820,6 +828,11 @@ const msgListo = o => `Hola ${o.cliente}, tu pedido de ${TEXTOS.titulo} ya está
 const msgConfirmar = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Recibimos tu pedido ${o.pedido} para el ${cuandoDe(o)}. Te confirmamos que sí lo tendremos listo. ¡Gracias!`;
 const msgFaltaFolio = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Tu pedido ${o.pedido} por ${dinero(o.total)} todavía no está confirmado porque no hemos recibido el folio de operación de tu transferencia.\n\nPor favor regístralo aquí: ${PAGINA}#ya-transferi\n\nTambién puedes responder a este mensaje con el folio o con una foto de tu comprobante. ¡Gracias!`;
 const msgNoEncontrado = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. No encontramos el pago de tu pedido ${o.pedido} por ${dinero(o.total)}.\n\nPor favor revisa tu comprobante y registra el folio de operación correcto aquí: ${PAGINA}#ya-transferi\n\nO respóndenos con una foto de tu comprobante. ¡Gracias!`;
+const sigAbiertoPanel = f => (PANEL.dias.find(d => d.abre && d.fecha > f) || {}).fecha;
+const msgCierrePagado = o => { const s = sigAbiertoPanel(o.fecha); return `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Por motivos personales tuvimos que cerrar el ${nomDia(o.fecha)} ${corta(o.fecha)} y no será posible entregar tu pedido ${o.pedido}. Te pedimos una disculpa.\n\nTenemos dos opciones para ti:\n1) Pasamos tu pedido al ${s ? `${nomDia(s)} ${corta(s)}` : "siguiente día que abramos"}, sin costo extra.\n2) Te devolvemos tu pago de ${dinero(o.total)}. Si prefieres la devolución, respóndenos con tu CLABE, número de tarjeta o de cuenta y el nombre de tu banco.\n\nGracias por tu comprensión.`; };
+const msgCierreSinPago = o => { const s = sigAbiertoPanel(o.fecha); return `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Por motivos personales tuvimos que cerrar el ${nomDia(o.fecha)} ${corta(o.fecha)} y no será posible entregar tu pedido ${o.pedido}. Te pedimos una disculpa.\n\nSi quieres, lo pasamos al ${s ? `${nomDia(s)} ${corta(s)}` : "siguiente día que abramos"}; solo respóndenos para confirmarlo. Si no, tu pedido queda cancelado y no tienes nada que pagar.\n\nGracias por tu comprensión.`; };
+const msgReembolso = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Ya te devolvimos ${dinero(o.total)} de tu pedido ${o.pedido}. Gracias por tu comprensión y esperamos verte pronto.`;
+const pagado = o => ["PAGADO","ENTREGADO"].includes(o.estado);
 const msgPagoMP = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Vimos que tu pago con Mercado Pago del pedido ${o.pedido} por ${dinero(o.total)} no se completó. Puedes intentarlo aquí: ${o.mp_link}\n\nO si prefieres, pagas en efectivo al recoger. ¡Gracias!`;
 
 /* ================= Panel ================= */
@@ -832,6 +845,8 @@ async function cargarPanel(){
   if(!r.ok){ $("panel").innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return; }
   PANEL = r; aplicarTextos(r.textos);
   const ins = $("insSoporte"); ins.textContent = r.sinLeer; ins.classList.toggle("oculto", !r.sinLeer);
+  const nc = r.pedidos.filter(o => o.cierre==="SI" || o.estado==="REEMBOLSO_PENDIENTE").length, ic = $("insCierre");
+  ic.textContent = nc; ic.classList.toggle("oculto", !nc);
   pintarPanel();
 }
 async function hacer(datos, exito){
@@ -859,6 +874,12 @@ function acciones(o){
   const b = (acc, txt, clase="") => `<button class="btn btn-chico ${clase}" data-accion="${acc}" data-pedido="${o.pedido}">${txt}</button>`;
   const l = (href, txt) => `<a class="btn btn-wa btn-chico" href="${href}" target="_blank" rel="noopener">${txt}</a>`;
   let a = "";
+  if(o.estado==="REEMBOLSO_PENDIENTE") return `<div class="acciones">${l(wa(o,msgReembolso(o)),"Avisar que ya le devolví")}${b("REEMBOLSADO","Ya le devolví","btn-verde")}</div>`;
+  if(o.cierre==="SI"){
+    a += l(wa(o, pagado(o) ? msgCierrePagado(o) : msgCierreSinPago(o)), "Avisar del cierre") + b("MOVER","Pasar al siguiente día","btn-sec");
+    a += pagado(o) ? b("REEMBOLSO_PENDIENTE","Quiere su dinero","btn-gris") : b("CANCELADO","Cancelar","btn-gris");
+    return `<div class="acciones">${a}</div>`;
+  }
   if(o.confirmar_wa==="SI" && ACTIVOS.includes(o.estado) && o.estado!=="ENTREGADO")
     a += l(wa(o,msgConfirmar(o)),"Confirmar por WhatsApp") + b("CONFIRMADO_WA","Ya lo confirmé","btn-sec");
   switch(o.estado){
@@ -884,10 +905,12 @@ function accion(num, acc){
     EFECTIVO:`¿${o.cliente} pagó ${dinero(o.total)} en efectivo en el local?`,
     CANCELADO:`¿Cancelar el pedido ${num}? Las piezas vuelven a quedar disponibles para vender.`,
     NO_PASO:`¿Marcar que ${o.cliente} no pasó por el pedido ${num}? Las piezas vuelven a quedar disponibles para vender.`,
-    MOVER:`¿Pasar el pedido ${num} al siguiente día que abres?`
+    MOVER:`¿Pasar el pedido ${num} al siguiente día que abres?`,
+    REEMBOLSO_PENDIENTE:`¿${o.cliente} quiere que le devuelvas su dinero (${dinero(o.total)})? Queda en tu lista de devoluciones pendientes.`,
+    REEMBOLSADO:`¿Ya le devolviste ${dinero(o.total)} a ${o.cliente}?`
   };
   if(preguntas[acc] && !confirm(preguntas[acc])) return;
-  const hechos = {PAGADO:"Pago confirmado.", RECHAZADO:"Marcado como pago no encontrado.", EFECTIVO:"Marcado como pagado en efectivo.", ENTREGADO:"Pedido entregado.", CANCELADO:"Pedido cancelado.", NO_PASO:"Marcado como no pasó.", REACTIVAR:"Pedido reactivado.", MOVER:"Pedido pasado al siguiente día.", CONFIRMADO_WA:"Marcado como confirmado."};
+  const hechos = {PAGADO:"Pago confirmado.", RECHAZADO:"Marcado como pago no encontrado.", EFECTIVO:"Marcado como pagado en efectivo.", ENTREGADO:"Pedido entregado.", CANCELADO:"Pedido cancelado.", NO_PASO:"Marcado como no pasó.", REACTIVAR:"Pedido reactivado.", MOVER:"Pedido pasado al siguiente día.", CONFIRMADO_WA:"Marcado como confirmado.", REEMBOLSO_PENDIENTE:"Anotado: devolver dinero.", REEMBOLSADO:"Devolución registrada."};
   hacer({accion:"estado", pedido:num, nuevo:acc}, hechos[acc]);
 }
 function tablaPedidos(lista, vacio){
@@ -935,11 +958,18 @@ function pintarPanel(){
         <div class="cifra">Efectivo por cobrar<b>${dinero(efectivo)}</b>Pagan al recoger</div>
         <div class="cifra alerta">Por verificar<b>${rev}</b>Ya mandaron su folio</div>
         <div class="cifra alerta">Pagos pendientes<b>${sin}</b>Transferencia o Mercado Pago</div>
-        <div class="cifra alerta">Confirmar por WhatsApp<b>${conf}</b>Pidieron más de lo que había para hoy</div>
+        <div class="cifra alerta">Confirmar por WhatsApp<b>${conf}</b>Encargos de más</div>
+        ${PANEL.pedidos.some(o=>o.estado==="REEMBOLSO_PENDIENTE")?`<div class="cifra alerta">Devoluciones pendientes<b>${dinero(PANEL.pedidos.filter(o=>o.estado==="REEMBOLSO_PENDIENTE").reduce((s,o)=>s+o.total,0))}</b>Ver en Cierre de emergencia</div>`:""}
       </div>
       <div class="tarjeta"><h3>Pedidos de hoy (por hora)</h3>${tablaPedidos(PANEL.pedidos.filter(o=>o.fecha===hoy && o.estado!=="CANCELADO").sort(porHora),"Todavía no hay pedidos para hoy.")}</div>
       <div class="tarjeta"><h3>Al cerrar el día</h3>
-        <p>Si alguien de <b>efectivo al recoger</b> no pasó, márcalo con <b>No pasó</b> y esas piezas vuelven a estar disponibles. Si alguien que <b>ya pagó</b> no pasó, usa <b>Pasar al siguiente día</b> para guardarle su pedido.</p></div>`;
+        <p>Si alguien de <b>efectivo al recoger</b> no pasó, márcalo con <b>No pasó</b> y esas piezas vuelven a estar disponibles. Si alguien que <b>ya pagó</b> no pasó, usa <b>Pasar al siguiente día</b> para guardarle su pedido.</p></div>
+      <div class="tarjeta"><h3>Limpiar historial de la pantalla</h3>
+        <p>Quita del panel los pedidos ya entregados, cancelados o de días pasados, para empezar limpio. Los pedidos pendientes de hoy en adelante se quedan. <b>No se borra nada de tu Google Sheets</b> y puedes seguir descargando el PDF de cualquier día en <b>Reportes PDF</b>.</p>
+        <div class="acciones"><button class="btn btn-sec" id="btnLimpiar">Limpiar historial</button>
+        ${PANEL.archivados?`<button class="btn btn-gris" id="btnMostrarTodo">Mostrar todo otra vez (${PANEL.archivados} ocultos)</button>`:""}</div></div>`;
+    $("btnLimpiar").onclick = () => { if(confirm("¿Limpiar el historial de la pantalla? Los pedidos terminados y de días pasados se ocultan del panel, pero se quedan guardados en tu Google Sheets y en los reportes PDF.")) hacer({accion:"archivar"}, "Historial limpio. Todo sigue guardado en tu Google Sheets."); };
+    const mt = $("btnMostrarTodo"); if(mt) mt.onclick = () => hacer({accion:"archivar", deshacer:true}, "Se muestra todo el historial otra vez.");
   }
 
   if(pest==="verificar"){
@@ -1088,8 +1118,35 @@ function pintarPanel(){
     P.querySelectorAll("[data-hci]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.hci, ci:i.value}, "Horario guardado."));
   }
 
+  if(pest==="cierre"){
+    const cierre = PANEL.pedidos.filter(o => o.cierre==="SI");
+    const pag = cierre.filter(pagado), sinPag = cierre.filter(o => !pagado(o));
+    const reemb = PANEL.pedidos.filter(o => o.estado==="REEMBOLSO_PENDIENTE");
+    const diasCerrados = [...new Set(cierre.map(o => o.fecha))];
+    const abiertos = PANEL.dias.filter(d => d.abre).map(d => d.fecha);
+    P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Cerrar un día por emergencia</h3>
+      <p>Si tienes que cerrar por algo personal o una emergencia, elige el día. Se quita de la tienda y abajo te aparecen todos los pedidos de ese día para avisarles, separando a los que ya pagaron.</p>
+      <label class="campo" style="max-width:320px"><span>Día que vas a cerrar</span><select id="diaCierre">${abiertos.map(f=>`<option value="${f}">${etq(f)}</option>`).join("")}</select></label>
+      <button class="btn" id="btnCerrarDia" ${abiertos.length?"":"disabled"}>Cerrar ese día</button>
+      ${diasCerrados.length?`<p style="margin-top:12px">Días cerrados con pedidos pendientes: ${diasCerrados.map(f=>`<b>${etq(f)}</b> <button class="enlace" data-reabrir="${f}">Reabrir</button>`).join(" · ")}</p>`:""}</div>
+      <div class="tarjeta"><h3>Ya pagaron (${pag.length})</h3>
+        <p>Mándales el aviso con <b>Avisar del cierre</b>: les ofrece pasar su pedido al siguiente día o devolverles su dinero. Cuando te contesten, marca lo que eligieron.</p>
+        ${tablaPedidos(pag, "Ninguno.")}</div>
+      <div class="tarjeta"><h3>No han pagado (${sinPag.length})</h3>
+        <p>Avísales y, según lo que te digan, pásalos al siguiente día o cancélalos.</p>
+        ${tablaPedidos(sinPag, "Ninguno.")}</div>
+      <div class="tarjeta"><h3>Devoluciones pendientes (${reemb.length})</h3>
+        <p>Clientes a los que les tienes que regresar su dinero. Cuando les transfieras, márcalo con <b>Ya le devolví</b>.</p>
+        ${tablaPedidos(reemb, "No tienes devoluciones pendientes.")}</div>`;
+    const bc = $("btnCerrarDia"); if(bc) bc.onclick = () => {
+      const f = $("diaCierre").value, n = PANEL.pedidos.filter(o => o.fecha===f && ["ESPERA","REVISAR","ESPERA_MP","LOCAL","PAGADO","RECHAZADO"].includes(o.estado)).length;
+      if(confirm(`¿Cerrar el ${etq(f)}? Se quita de la tienda${n?` y ${n} pedido(s) quedarán marcados para avisarles`:""}.`)) hacer({accion:"cerrarDia", fecha:f}, "Día cerrado. Avisa a tus clientes desde esta pantalla.");
+    };
+    P.querySelectorAll("[data-reabrir]").forEach(b => b.onclick = () => { if(confirm(`¿Reabrir el ${etq(b.dataset.reabrir)}? Los pedidos que sigan pendientes vuelven a la normalidad.`)) hacer({accion:"cerrarDia", fecha:b.dataset.reabrir, reabrir:true}, "Día reabierto."); });
+  }
+
   if(pest==="pagos"){
-    const c = PANEL.cobro, a = PANEL.ajustes;
+    const c = PANEL.cobro, a = PANEL.ajustes, r = a.reglas || {};
     P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Transferencia y DiMo</h3>
       <p>Esto es lo que ven tus clientes cuando eligen transferencia.</p>
       <label class="campo"><span>A nombre de</span><input id="cTit" value="${esc(c.titular)}"></label>
@@ -1102,19 +1159,27 @@ function pintarPanel(){
       <label class="campo"><span>Mercado Pago disponible en compras desde ($)</span><input id="mpMin" type="number" min="0" inputmode="numeric" value="${a.mpMinimo}"></label>
       <p class="ayuda">En compras menores aparece apagado. La comisión la absorbes tú: el cliente siempre paga el precio normal.</p>
       <label class="campo"><span>Pedidos para otro día: efectivo solo en compras menores a ($)</span><input id="efMax" type="number" min="0" inputmode="numeric" value="${a.efectivoMax}"></label>
-      <p class="ayuda">Arriba de esta cantidad, los pedidos para mañana u otro día se pagan por adelantado (transferencia, DiMo o Mercado Pago). Pon 0 para permitir efectivo siempre. Para hoy, el efectivo siempre está permitido.</p>
+      <p class="ayuda">Arriba de esta cantidad, los pedidos para mañana u otro día se pagan por adelantado. Pon 0 para permitir efectivo siempre. Para hoy, el efectivo siempre está permitido.</p></div>
 
-      <h3 style="margin-top:18px">Pedidos para hoy</h3>
-      <label class="campo"><span>Horas de anticipación</span><input id="avHoras" type="number" min="0" max="24" step="0.5" value="${a.horasAviso}"></label>
-      <p class="ayuda">Antes de estas horas, el cliente pide para hoy hasta lo que puedes producir. Ya dentro de estas horas, si pide más de lo que queda, le preguntamos si lo pasamos al siguiente día que abres o si lo deja para hoy y tú se lo confirmas por WhatsApp. Pon 0 para no permitir pedir de más.</p>
-      <label class="campo"><span>Mensaje que ve el cliente</span><textarea id="avTexto" rows="3">${esc(a.textoAviso)}</textarea></label>
-      <button class="btn" id="btnAjustes">Guardar reglas de pago</button></div>`;
+      <div class="tarjeta" style="max-width:620px"><h3>Pedidos de más y límites</h3>
+      <p>Lo normal: cada cliente puede apartar hasta lo que pusiste en <b>Puedo producir</b> para ese día. Aquí decides si aceptas encargos por encima de eso, que tú confirmas por WhatsApp.</p>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:800;margin:8px 0"><input type="checkbox" id="exAct" ${r.extraActivo?"checked":""}> Aceptar encargos de más (se confirman por WhatsApp)</label>
+      <label class="campo"><span>A partir de cuántos días de anticipación</span><select id="exDias">
+        ${[0,1,2,3,4,5,7].map(n=>`<option value="${n}" ${n===r.extraDiasMin?"selected":""}>${n===0?"Desde hoy":n===1?"Desde mañana (1 día antes)":n===2?"Desde pasado mañana (2 días antes)":`Con ${n} días de anticipación`}</option>`).join("")}
+      </select></label>
+      <p class="ayuda">Mientras más días de anticipación, más tiempo tienes para conseguir ingredientes.</p>
+      <label class="campo"><span>Piezas extra que aceptas por producto, por día</span><input id="exMax" type="number" min="0" inputmode="numeric" value="${r.extraMax}"></label>
+      <label class="campo"><span>Máximo de piezas por cliente (0 = sin límite)</span><input id="maxPz" type="number" min="0" inputmode="numeric" value="${r.maxPiezas}"></label>
+      <label class="campo"><span>Máximo de clientes (pedidos) por día (0 = sin límite)</span><input id="maxPed" type="number" min="0" inputmode="numeric" value="${r.maxPedidos}"></label>
+      <p class="ayuda">Cuando un día llega al máximo de pedidos, desaparece de la tienda.</p>
+      <label class="campo"><span>Mensaje que ve el cliente cuando pide de más</span><textarea id="avTexto" rows="3">${esc(a.textoAviso)}</textarea></label>
+      <button class="btn" id="btnAjustes">Guardar reglas</button></div>`;
     $("btnCobro").onclick = () => {
       const clabe = soloDig($("cCla").value), cel = normalizaTel($("cCel").value);
       if(clabe.length!==18 || !cel){ alert("La CLABE debe tener 18 dígitos y el celular 10."); return; }
       hacer({accion:"cobro", titular:$("cTit").value.trim(), banco:$("cBan").value.trim(), clabe, cel}, "Datos de transferencia guardados.");
     };
-    $("btnAjustes").onclick = () => hacer({accion:"ajustes", mpMinimo:$("mpMin").value, efectivoMax:$("efMax").value, horasAviso:$("avHoras").value, textoAviso:$("avTexto").value}, "Reglas guardadas.");
+    $("btnAjustes").onclick = () => hacer({accion:"ajustes", mpMinimo:$("mpMin").value, efectivoMax:$("efMax").value, extraActivo:$("exAct").checked, extraDiasMin:$("exDias").value, extraMax:$("exMax").value, maxPiezas:$("maxPz").value, maxPedidos:$("maxPed").value, textoAviso:$("avTexto").value}, "Reglas guardadas.");
   }
 
   if(pest==="textos"){
@@ -1136,9 +1201,10 @@ function pintarPanel(){
 
   if(pest==="reportes"){
     P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Reportes en PDF</h3>
-      <p>Descarga un PDF con los pedidos (por hora de entrega), lo que hay que producir, las ventas de mostrador y los totales.</p>
-      <div class="acciones">
-        <button class="btn" data-pdf="hoy">Descargar PDF de hoy</button>
+      <p>Descarga un PDF con todos los pedidos del día (por hora de entrega), la producción, las ventas de mostrador y los totales. Incluye también lo que ya limpiaste de la pantalla.</p>
+      <label class="campo" style="max-width:260px"><span>Elige el día</span><input type="date" id="fechaPDF" value="${PANEL.hoy}"></label>
+      <div class="acciones" style="margin-top:10px">
+        <button class="btn" data-pdf="dia">Descargar PDF de ese día</button>
         <button class="btn btn-sec" data-pdf="todo">Hoy y próximos días</button>
       </div></div>`;
     P.querySelectorAll("[data-pdf]").forEach(b => b.onclick = () => descargarPDF(b.dataset.pdf, b));
@@ -1181,31 +1247,38 @@ function cargarScript(src){ return new Promise((ok, mal) => { const s = document
 async function descargarPDF(rango, boton){
   const txt = boton.textContent; boton.disabled = true; boton.textContent = "Preparando PDF…";
   try{
+    let fechas;
+    if(rango==="dia"){
+      const f = $("fechaPDF").value;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(f)){ alert("Elige un día."); throw 0; }
+      fechas = [f];
+    } else fechas = [PANEL.hoy, ...PANEL.dias.filter(d => d.abre && d.fecha > PANEL.hoy).map(d => d.fecha)];
+    const r = await adminApi({accion:"reporte", fechas});
+    if(!r.ok){ alert(r.error); throw 0; }
     if(!window.jspdf){
       await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
       await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js");
     }
-    await cargarPanel();
-    const doc = new window.jspdf.jsPDF({unit:"pt", format:"letter"});
-    const hoy = PANEL.hoy, rosa = [214,51,108];
-    const dias = (rango==="hoy" ? [hoy] : PANEL.dias.map(d=>d.fecha))
-      .filter(f => f===hoy || PANEL.pedidos.some(o => o.fecha===f && ACTIVOS.includes(o.estado)));
+    const nombreDe = i => i.nombre || ((r.productos.find(p=>p.id===i.pid))||{}).nombre || i.pid;
+    const dias = r.dias.filter(d => rango==="dia" || d.fecha===r.hoy || d.pedidos.some(o => ACTIVOS.includes(o.estado)));
+    const doc = new window.jspdf.jsPDF({unit:"pt", format:"letter"}), rosa = [214,51,108];
     doc.setFontSize(16); doc.text(`${TEXTOS.titulo} - Reporte de ventas y pedidos`, 40, 46);
     doc.setFontSize(10); doc.text(`Generado: ${new Date().toLocaleString("es-MX")}`, 40, 62);
     let y = 80;
-    dias.forEach(f => {
-      const peds = PANEL.pedidos.filter(o => o.fecha===f && ACTIVOS.includes(o.estado)).sort(porHora);
+    dias.forEach(d => {
+      const f = d.fecha, peds = d.pedidos.filter(o => ACTIVOS.includes(o.estado)).sort(porHora);
+      const canc = d.pedidos.filter(o => ["CANCELADO","NO_PASO"].includes(o.estado));
       const cobrado = peds.filter(o => ["PAGADO","ENTREGADO"].includes(o.estado)).reduce((s,o)=>s+o.total,0);
       const porCobrar = peds.filter(o => o.estado==="LOCAL").reduce((s,o)=>s+o.total,0);
       const pendientes = peds.filter(o => ["ESPERA","REVISAR","ESPERA_MP"].includes(o.estado)).reduce((s,o)=>s+o.total,0);
-      const mostrador = ventaMostrador(f);
+      const mostrador = r.productos.reduce((s,p) => s + ((d.inv[p.id]||{}).mostrador||0)*p.precio, 0);
       if(y > 640){ doc.addPage(); y = 50; }
-      doc.setFontSize(13); doc.setTextColor(...rosa); doc.text(etiqueta(f, hoy), 40, y); doc.setTextColor(0); y += 8;
+      doc.setFontSize(13); doc.setTextColor(...rosa); doc.text(etiqueta(f, r.hoy), 40, y); doc.setTextColor(0); y += 8;
       doc.autoTable({ startY:y, head:[["Hora","Pedido","Cliente","Teléfono","Productos","Total","Pago","Estado"]],
-        body: peds.length ? peds.map(o => [hora12(o.hora_recoger), o.pedido, o.cliente, o.telefono, o.piezas.map(i=>`${i.cant} ${nombreItem(i)}`).join(", "), dinero(o.total), METODOS[o.metodo]||o.metodo, (ESTADOS[o.estado]||[o.estado])[0]]) : [["-","Sin pedidos en línea","","","","","",""]],
+        body: peds.length ? peds.map(o => [hora12(o.hora_recoger), o.pedido, o.cliente, o.telefono, o.piezas.map(i=>`${i.cant} ${nombreDe(i)}`).join(", "), dinero(o.total), METODOS[o.metodo]||o.metodo, (ESTADOS[o.estado]||[o.estado])[0]]) : [["-","Sin pedidos en línea","","","","","",""]],
         styles:{fontSize:8, cellPadding:3}, headStyles:{fillColor:rosa}, margin:{left:40,right:40} });
       y = doc.lastAutoTable.finalY + 10;
-      const filas = PANEL.productos.map(p => { const i = inv(f,p.id); return [p.nombre, i.apartadas, i.mostrador, i.voy, i.quedan]; }).filter(r => r[1] || r[2]);
+      const filas = r.productos.map(p => { const i = d.inv[p.id]; return i ? [p.nombre, i.apartadas, i.mostrador, i.voy, i.quedan] : null; }).filter(x => x && (x[1] || x[2]));
       if(filas.length){
         doc.autoTable({ startY:y, head:[["Producto","Pedidos en línea","Vendidas en mostrador","Puedo producir","Quedan"]], body:filas,
           styles:{fontSize:8, cellPadding:3}, headStyles:{fillColor:[91,58,41]}, margin:{left:40,right:40} });
@@ -1214,10 +1287,12 @@ async function descargarPDF(rango, boton){
       doc.setFontSize(10);
       doc.text(`Cobrado: ${dinero(cobrado)}   Por cobrar en efectivo: ${dinero(porCobrar)}   Pagos por confirmar: ${dinero(pendientes)}   Mostrador: ${dinero(mostrador)}`, 40, y + 4);
       doc.setFont(undefined, "bold"); doc.text(`Total del día (cobrado + mostrador): ${dinero(cobrado + mostrador)}`, 40, y + 18); doc.setFont(undefined, "normal");
-      y += 40;
+      y += 30;
+      if(canc.length){ doc.setFontSize(9); doc.text(`Cancelados o no pasaron: ${canc.map(o=>o.pedido).join(", ")}`, 40, y); y += 14; }
+      y += 12;
     });
-    doc.save(`reporte-${rango==="hoy"?hoy:hoy+"-y-proximos"}.pdf`);
-  }catch(e){ alert("No se pudo crear el PDF. Revisa tu internet e inténtalo de nuevo."); }
+    doc.save(rango==="dia" ? `reporte-${fechas[0]}.pdf` : `reporte-${r.hoy}-y-proximos.pdf`);
+  }catch(e){ if(e!==0) alert("No se pudo crear el PDF. Revisa tu internet e inténtalo de nuevo."); }
   boton.disabled = false; boton.textContent = txt;
 }
 
