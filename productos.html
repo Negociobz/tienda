@@ -439,9 +439,11 @@ const quedan = (f,pid) => { const d = diaDe(CAT,f); return d && d.inv[pid] ? d.i
 const totalC = () => Object.entries(carrito).reduce((s,[id,c]) => { const p = CAT.productos.find(x=>x.id===id); return s + (p ? c*p.precio : 0); }, 0);
 function horariosDe(f){
   const d = diaDe(CAT, f); if(!d) return [];
-  const r = []; let m = Math.ceil(minutos(d.ap)/30)*30;
-  const fin = minutos(d.ci) - 30, ahora = minutos(CAT.ahora);
-  for(; m <= fin; m += 30) if(f !== CAT.hoy || m > ahora) r.push(hhmm(m));
+  // Cada 15 minutos, desde que abre hasta la hora de cierre. Si es hoy, desde la siguiente hora disponible.
+  const r = [], fin = minutos(d.ci);
+  let m = Math.ceil(minutos(d.ap)/15)*15;
+  if(f === CAT.hoy) m = Math.max(m, Math.ceil((minutos(CAT.ahora)+1)/15)*15);
+  for(; m <= fin; m += 15) r.push(hhmm(m));
   return r;
 }
 function necesitaAviso(f){
@@ -530,6 +532,7 @@ $("btnPedir").onclick = async () => {
   const err = $("err"), mostrar = t => { err.textContent = t; err.classList.remove("oculto"); };
   const n = $("nombre").value.trim(), t = normalizaTel($("tel").value);
   if(!fecha){ mostrar("Elige el día en que quieres recoger tu pedido (paso 1)."); $("chips").scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  if(!Object.keys(carrito).length || totalC() <= 0){ mostrar("Agrega al menos un producto con el botón + (paso 2)."); $("catalogo").scrollIntoView({behavior:"smooth", block:"start"}); return; }
   if(!horaSel){ mostrar("Elige a qué hora pasas por tu pedido."); $("hora").focus(); return; }
   if(!n || !t){ mostrar("Escribe tu nombre y un teléfono de 10 dígitos para avisarte cuando tu pedido esté listo."); return; }
   err.classList.add("oculto"); $("tel").value = t;
