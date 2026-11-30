@@ -446,6 +446,7 @@ header.cabeza{padding:14px 0 18px}
         <button class="pestaña" role="tab" data-p="pagos" aria-selected="false">Reglas de venta</button>
       </div>
       <div class="grupo"><span class="grupo-t">Administración</span>
+        <button class="pestaña" role="tab" data-p="clientes" aria-selected="false">Clientes</button>
         <button class="pestaña" role="tab" data-p="reportes" aria-selected="false">Reportes</button>
         <button class="pestaña" role="tab" data-p="cierre" aria-selected="false">Cierres y devoluciones<span id="insCierre" class="insignia insignia-roja oculto">0</span></button>
         <button class="pestaña" role="tab" data-p="mantenimiento" aria-selected="false">Mantenimiento</button>
@@ -720,16 +721,19 @@ function bloqueUbicacion(){
 /* La melodía de piano incluida se genera aquí mismo (original, sin derechos de autor).
    Los navegadores solo dejan sonar música después de que la persona toca la pantalla. */
 const MUS = {cfg:null, sonando:false, ctx:null, master:null, timer:null, audio:null, url:null, bajada:false};
-const prefMusica = () => { try{ return localStorage.getItem("musicaApagada") === "1"; }catch(e){ return false; } };
-const guardarPref = apagada => { try{ localStorage.setItem("musicaApagada", apagada ? "1" : "0"); }catch(e){} };
+const prefMusica = () => { try{ return sessionStorage.getItem("musicaApagada") === "1"; }catch(e){ return false; } };
+const guardarPref = apagada => { try{ sessionStorage.setItem("musicaApagada", apagada ? "1" : "0"); }catch(e){} };
 function configurarMusica(cfg){
-  const cambio = !MUS.cfg || MUS.cfg.ver !== cfg.ver || MUS.cfg.propia !== cfg.propia;
+  const primera = !MUS.cfg;
+  const cambio = !MUS.cfg || MUS.cfg.ver !== cfg.ver || MUS.cfg.propia !== cfg.propia || MUS.cfg.estilo !== cfg.estilo;
   MUS.cfg = cfg;
   if(cambio && MUS.sonando){ detenerMusica(); }
   $("btnMusica").classList.toggle("oculto", !cfg.activa);
   if(!cfg.activa && MUS.sonando) detenerMusica();
   volumenMusica(cfg.volumen);
   pintarBotonMusica();
+  // Intenta sonar sola al abrir la tienda; si el navegador la bloquea, arranca con el primer toque
+  if(cfg.activa && !prefMusica() && !MUS.sonando && (primera || cambio) && vista !== "panel" && vista !== "soporte") iniciarMusica();
 }
 function pintarBotonMusica(){ const b = $("btnMusica"); b.textContent = MUS.sonando ? "🎵 Pausar música" : "🎵 Música"; b.setAttribute("aria-pressed", MUS.sonando); }
 function volumenMusica(v){
@@ -750,10 +754,10 @@ async function iniciarMusica(cfg){
     }
     if(!MUS.sonando) return;
     MUS.audio = new Audio(MUS.url); MUS.audio.loop = true; volumenMusica(cfg.volumen);
-    MUS.audio.play().catch(() => { MUS.sonando = false; pintarBotonMusica(); });
+    MUS.audio.play().catch(() => {});   // si está bloqueada, la reanuda el primer toque
     return;
   }
-  pianoIniciar(cfg.volumen);
+  pianoIniciar(cfg.volumen, cfg.estilo || "vals");
 }
 function detenerMusica(){
   MUS.sonando = false;
@@ -762,7 +766,7 @@ function detenerMusica(){
   if(MUS.ctx){ MUS.ctx.close().catch(()=>{}); MUS.ctx = null; MUS.master = null; }
   pintarBotonMusica();
 }
-function pianoIniciar(vol){
+function pianoIniciar(vol, estilo){
   const AC = window.AudioContext || window.webkitAudioContext; if(!AC){ MUS.sonando = false; return; }
   const ctx = new AC(); MUS.ctx = ctx;
   const master = ctx.createGain(); master.gain.value = 0; MUS.master = master;
@@ -778,6 +782,7 @@ function pianoIniciar(vol){
       o.connect(g); g.connect(filtro); o.start(t); o.stop(t + dur + 0.05);
     });
   };
+  if(estilo !== "tranquila"){ valsIniciar(ctx, nota); return; }
   // Progresión suave: Do - La menor - Fa - Sol (16 compases con melodía tranquila)
   const acordes = [[48,55,60,64,67,72],[45,52,57,60,64,69],[41,48,53,57,60,65],[43,50,55,59,62,67]];
   const melodia = [76,74,72,74, 72,71,69,67, 69,72,74,77, 76,74,71,74, 79,77,76,74, 72,74,76,72, 74,72,69,71, 72,null,67,null];
@@ -793,12 +798,42 @@ function pianoIniciar(vol){
     }
   }, 120);
 }
-$("btnMusica").onclick = e => { e.stopPropagation(); if(MUS.sonando){ detenerMusica(); guardarPref(true); } else { guardarPref(false); iniciarMusica(); } };
-document.addEventListener("pointerdown", function primerToque(e){
-  if(e.target.closest("#btnMusica")) return;
-  document.removeEventListener("pointerdown", primerToque);
-  if(MUS.cfg && MUS.cfg.activa && !prefMusica() && vista !== "panel" && vista !== "soporte") iniciarMusica();
-});
+/* Vals de XV años: vals de piano en 3/4, original (compuesto para esta tienda) */
+function valsIniciar(ctx, nota){
+  const D = {b:50, c:[62,66,69]}, A7 = {b:45, c:[61,64,67]}, G = {b:43, c:[62,67,71]}, Bm = {b:47, c:[62,66,71]}, Em = {b:40, c:[64,67,71]};
+  // [acorde, melodía como pares [nota, tiempos]]
+  const compases = [
+    [D,[[74,1],[78,1],[81,1]]], [D,[[86,2],[81,1]]], [A7,[[85,1],[83,1],[81,1]]], [A7,[[79,2],[76,1]]],
+    [A7,[[73,1],[76,1],[79,1]]], [A7,[[85,2],[83,1]]], [D,[[81,1],[78,1],[74,1]]], [D,[[78,3]]],
+    [D,[[74,1],[78,1],[81,1]]], [Bm,[[86,2],[88,1]]], [G,[[86,1],[83,1],[79,1]]], [G,[[83,2],[81,1]]],
+    [Em,[[79,1],[83,1],[88,1]]], [A7,[[85,1],[83,1],[76,1]]], [D,[[74,2],[78,1]]], [D,[[74,3]]]
+  ];
+  const beat = 60 / 138;
+  let compas = 0, sig = ctx.currentTime + 0.15;
+  MUS.timer = setInterval(() => {
+    while(sig < ctx.currentTime + 1.2){
+      const [ac, mel] = compases[compas % compases.length];
+      nota(ac.b, sig, beat * 2.6, 0.13);                                    // bajo en el tiempo 1
+      [1, 2].forEach(t => ac.c.forEach(m => nota(m, sig + t*beat, beat * 0.9, 0.045)));   // acorde en 2 y 3
+      let t = 0; mel.forEach(([m, d]) => { nota(m, sig + t*beat, beat * d * 1.6, 0.15); t += d; });
+      compas++; sig += beat * 3;
+    }
+  }, 150);
+}
+$("btnMusica").onclick = e => {
+  e.stopPropagation();
+  const bloqueada = MUS.sonando && ((MUS.ctx && MUS.ctx.state === "suspended") || (MUS.audio && MUS.audio.paused));
+  if(bloqueada){ if(MUS.ctx) MUS.ctx.resume().catch(()=>{}); if(MUS.audio) MUS.audio.play().catch(()=>{}); return; }   // estaba esperando el primer toque
+  if(MUS.sonando){ detenerMusica(); guardarPref(true); } else { guardarPref(false); iniciarMusica(); }
+};
+/* Desbloqueo: con cualquier toque, clic o tecla, la música bloqueada empieza a sonar */
+function desbloquearMusica(e){
+  if(e && e.target && e.target.closest && e.target.closest("#btnMusica")) return;
+  if(MUS.ctx && MUS.ctx.state === "suspended") MUS.ctx.resume().catch(()=>{});
+  if(MUS.audio && MUS.audio.paused && MUS.sonando) MUS.audio.play().catch(()=>{});
+  if(!MUS.sonando && MUS.cfg && MUS.cfg.activa && !prefMusica() && vista !== "panel" && vista !== "soporte") iniciarMusica();
+}
+["pointerdown","touchend","click","keydown"].forEach(ev => document.addEventListener(ev, desbloquearMusica, {passive:true}));
 
 /* ================= Tienda ================= */
 let CAT = null, fecha = null, carrito = {}, horaSel = "";
@@ -966,11 +1001,11 @@ $("btnPedir").onclick = async () => {
   // Efectivo arriba del monto: avisar y dejar elegir
   let confirmarWA = false;
   if(efectivoPorConfirmar()){
-    const botones = [{txt:"Seguir con efectivo (te confirmamos por WhatsApp)", valor:"ef"}, {txt:"Pagar por transferencia o DiMo", valor:"tr", clase:"btn-sec"}];
+    const botones = [{txt:"Pagar por transferencia o DiMo", valor:"tr"}];
     const mpOk = CAT.mp && CAT.mp.activo && totalC() >= CAT.mp.minimo;
-    if(mpOk) botones.push({txt:"Pagar con Mercado Pago", valor:"mp", clase:"btn-sec"});
-    botones.push({txt:"Cancelar", valor:"", clase:"btn-gris"});
-    const r = await preguntar("Tu pago en efectivo se confirma por WhatsApp", CAT.aviso.texto, botones);
+    if(mpOk) botones.push({txt:"Pagar con Mercado Pago", valor:"mp"});
+    botones.push({txt:"Prefiero efectivo (me confirman por WhatsApp)", valor:"ef", clase:"btn-sec"}, {txt:"Cancelar", valor:"", clase:"btn-gris"});
+    const r = await preguntar("Te recomendamos pagar en línea", CAT.aviso.texto, botones);
     if(!r) return;
     if(r==="tr") document.querySelector('input[value="TRANSFERENCIA"]').checked = true;
     else if(r==="mp") document.querySelector('input[value="MERCADOPAGO"]').checked = true;
@@ -979,7 +1014,7 @@ $("btnPedir").onclick = async () => {
   }
   const metodo = document.querySelector('input[name="pago"]:checked').value;
   const pzs = Object.entries(carrito).map(([id,c]) => `${c} ${CAT.productos.find(p=>p.id===id).nombre}`).join(", ");
-  const extra = confirmarWA ? `\n\n⏳ Tu pedido queda en espera: te confirmamos por WhatsApp si aceptamos el pago en efectivo. Aún no pagues.` : "";
+  const extra = confirmarWA ? `\n\n⏳ Revisaremos tu pedido y te confirmaremos por WhatsApp en un momento. Por ahora no tienes que pagar nada.` : "";
   if(!confirm(`Revisa tu pedido:\n\n📅 Para: ${etiqueta(fecha, CAT.hoy)}\n🕔 Pasas a las ${hora12(horaSel)}\n🛍️ ${pzs}\n💰 Total: ${dinero(totalC())}\n💳 Pago: ${METODOS[metodo]}${extra}\n\n¿Es correcto?`)) return;
   const b = $("btnPedir"); b.disabled = true; b.textContent = "Enviando tu pedido…";
   const r = await api({accion:"pedir", fecha, hora:horaSel, cliente:n, telefono:t, metodo, pagina:PAGINA, confirmarWA,
@@ -1017,8 +1052,8 @@ function conectarForms(){
 function pintarTicket(o, mpEstado){
   const c = CAT.cobro, cuando = `${nomDia(o.fecha)} ${corta(o.fecha)} a las ${hora12(o.hora_recoger)}`;
   let cabeza = "", cuerpo = "";
-  if(o.estado==="POR_CONFIRMAR") cabeza = `<h2>Tu pedido está apartado</h2><p class="aviso">⏳ Por el monto, te confirmamos por WhatsApp si aceptamos el pago en efectivo. <b>Aún no pagues.</b> Si prefieres que quede confirmado ya, puedes pagarlo por transferencia, DiMo o Mercado Pago en <b>Pagar mi pedido</b>.</p>`;
-  if(o.estado==="LOCAL") cabeza = `<h2>¡Tu pedido está apartado!</h2><p class="aviso">Pagas ${dinero(o.total)} en efectivo cuando lo recojas.</p>`;
+  if(o.estado==="POR_CONFIRMAR") cabeza = `<h2>¡Gracias! Recibimos tu pedido</h2><p class="aviso">⏳ Lo estamos revisando y te confirmaremos por WhatsApp en un momento. <b>Por ahora no tienes que pagar nada.</b> Si prefieres dejarlo confirmado de una vez, puedes pagarlo por transferencia, DiMo o Mercado Pago en <b>Pagar mi pedido</b>.</p>`;
+  if(o.estado==="LOCAL") cabeza = `<h2>¡Listo! Tu pedido quedó apartado</h2><p class="aviso">Pagas ${dinero(o.total)} en efectivo al recogerlo.</p>`;
   if(o.estado==="PAGADO") cabeza = `<h2>¡Pago aprobado!</h2><p class="aviso bien">${String(o.folio_operacion).startsWith("PRUEBA")?"Pago de prueba registrado (no se cobró nada).":"Tu pago con Mercado Pago quedó registrado."}</p>`;
   if(o.estado==="REVISAR") cabeza = `<h2>¡Recibimos tu folio de operación!</h2>
     <p class="aviso bien">Folio de operación: <b class="clave">${esc(o.folio_operacion)}</b><br>Vamos a confirmar tu pago y te avisamos por WhatsApp.</p>`;
@@ -1041,7 +1076,7 @@ function pintarTicket(o, mpEstado){
     ${formFolio(o,"ticket")}
     <p class="aviso" style="font-size:.9rem">Sin el folio de operación tu pedido no queda confirmado. Si se cierra esta página, usa el botón <b>Pagar mi pedido</b> con tu teléfono.</p>`;
   }
-  const avisoWA = o.confirmar_wa==="SI" && o.estado!=="POR_CONFIRMAR" ? `<p class="aviso">📲 ${esc(CAT.aviso.texto)}</p>` : "";
+  const avisoWA = `<p class="aviso bien" style="text-align:center">📲 Te escribiremos por WhatsApp al <b>${esc(o.telefono)}</b> para confirmarte y avisarte cuando tu pedido esté listo.</p>`;
   $("ticket").innerHTML = `${cabeza}${avisoWA}
     <p style="text-align:center;color:var(--tenue);margin:14px 0 0">Tu número de pedido</p>
     <div class="pedido-grande">${o.pedido}</div>
@@ -1304,7 +1339,13 @@ async function terminarGrabacion(){
 /* ================= WhatsApp ================= */
 const wa = (o, t) => `https://wa.me/52${o.telefono}?text=${encodeURIComponent(t)}`;
 const cuandoDe = o => `${nomDia(o.fecha)} ${corta(o.fecha)} a las ${hora12(o.hora_recoger)}`;
-const msgListo = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. ${o.estado==="PAGADO"?"Tu pago quedó confirmado y tu":"Tu"} pedido ${o.pedido} ya está listo. Puedes pasar por él el ${cuandoDe(o)}. ¡Gracias por tu compra!`;
+const metodoTxt = o => o.metodo==="EFECTIVO" ? `Pagas ${dinero(o.total)} en efectivo al recogerlo.`
+  : o.metodo==="MERCADOPAGO" ? (["PAGADO","ENTREGADO"].includes(o.estado) ? `Tu pago con Mercado Pago por ${dinero(o.total)} quedó registrado.` : `En cuanto se acredite tu pago con Mercado Pago (${dinero(o.total)}), queda confirmado.`)
+  : (["PAGADO","ENTREGADO"].includes(o.estado) ? `Tu transferencia por ${dinero(o.total)} ya quedó confirmada.` : o.estado==="REVISAR" ? `Recibimos tu folio de operación y estamos verificando tu transferencia por ${dinero(o.total)}.` : `Para confirmarlo, transfiere ${dinero(o.total)} con el concepto ${o.pedido} y registra tu folio aquí: ${PAGINA}#pagar`);
+const msgRecibido = o => `¡Hola ${o.cliente}! 😊 Te escribimos de ${TEXTOS.titulo}. Recibimos tu pedido ${o.pedido} (${o.piezas.map(i=>i.cant+" "+nombreItem(i)).join(", ")}) para el ${cuandoDe(o)}.\n\n${metodoTxt(o)}\n\nTe avisamos por aquí cuando esté listo. ¡Gracias por tu compra!`;
+const msgNoHaPasado = o => `¡Hola ${o.cliente}! Te escribimos de ${TEXTOS.titulo}. Tu pedido ${o.pedido} ya está listo desde las ${hora12(o.hora_recoger)}${o.fecha!==PANEL.hoy?` del ${nomDia(o.fecha)} ${corta(o.fecha)}`:""}. ¿Podrás pasar por él? Por favor confírmanos respondiendo este mensaje.\n\n` +
+  (pagado(o) ? `Como ya está pagado, si hoy no puedes venir, con gusto te lo guardamos para otro día; solo dinos cuándo.` : `Si no tenemos respuesta en 1 hora, tendremos que liberar tu pedido. ¡Gracias por tu comprensión!`);
+const msgListo = o => `¡Hola ${o.cliente}! Te escribimos de ${TEXTOS.titulo}. ${o.estado==="PAGADO"?"Tu pago quedó confirmado y tu":"Tu"} pedido ${o.pedido} ya está listo 🎉. Te esperamos el ${cuandoDe(o)}.${o.estado==="LOCAL"?` Recuerda que pagas ${dinero(o.total)} en efectivo.`:""} ¡Gracias por tu compra!`;
 const msgConfirmar = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Recibimos tu pedido ${o.pedido} para el ${cuandoDe(o)}. Te confirmamos que sí lo tendremos listo. ¡Gracias!`;
 const msgFaltaFolio = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Tu pedido ${o.pedido} por ${dinero(o.total)} todavía no está confirmado porque no hemos recibido el folio de operación de tu transferencia.\n\nPor favor regístralo aquí: ${PAGINA}#pagar\n\nTambién puedes responder a este mensaje con el folio o con una foto de tu comprobante. ¡Gracias!`;
 const msgNoEncontrado = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. No encontramos el pago de tu pedido ${o.pedido} por ${dinero(o.total)}.\n\nPor favor revisa tu comprobante y registra el folio de operación correcto aquí: ${PAGINA}#pagar\n\nO respóndenos con una foto de tu comprobante. ¡Gracias!`;
@@ -1323,7 +1364,7 @@ const msgNoSePuede = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}.
 const msgPagoMP = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Vimos que tu pago con Mercado Pago del pedido ${o.pedido} por ${dinero(o.total)} no se completó. Puedes intentarlo aquí: ${o.mp_link}\n\nO si prefieres, pagas en efectivo al recoger. ¡Gracias!`;
 
 /* ================= Panel ================= */
-let PANEL = null, pest = "resumen", diaSel = null, filtro = "TODOS", filtroFecha = "", DIA_CACHE = null, DIAS_VENTA = null, exDia = null, ocupado = false;
+let PANEL = null, pest = "resumen", diaSel = null, filtro = "TODOS", filtroFecha = "", DIA_CACHE = null, DIAS_VENTA = null, CLIENTES = null, buscaCliente = "", cliAbierto = "", exDia = null, ocupado = false;
 const adminApi = datos => api(Object.assign({usuario:SESION.usuario, clave:SESION.clave}, datos));
 async function cargarPanel(){
   if(!SESION) return ir("login");
@@ -1372,8 +1413,17 @@ function acciones(o){
     a += pagado(o) ? b("REEMBOLSO_PENDIENTE","Quiere su dinero","btn-gris") : b("CANCELADO","Cancelar","btn-gris");
     return `<div class="acciones">${a}</div>`;
   }
-  if(o.confirmar_wa==="SI" && ACTIVOS.includes(o.estado) && o.estado!=="ENTREGADO")
-    a += l(wa(o,msgConfirmar(o)),"Confirmar por WhatsApp") + b("CONFIRMADO_WA","Ya lo confirmé","btn-sec");
+  // Ya pasó su hora y no ha recogido
+  if(yaPasoSuHora(o)){
+    if(o.recordado_el){
+      const min = Math.round((Date.now() - Number(o.recordado_el)) / 60000), falta = Math.max(0, 60 - min);
+      a += `<small style="width:100%;color:var(--alerta);font-weight:700">⏰ Le recordaste hace ${min} min. ${pagado(o) ? (falta ? "Ya pagó: si no contesta, cámbialo de día o devuélvele su dinero." : "Pasó 1 hora sin respuesta: cámbialo de día o devuélvele su dinero.") : (falta ? `Si no contesta, se marca "No pasó" en ${falta} min.` : "Se marcará como No pasó en un momento.")}</small>`;
+      a += b("VAPASAR","Sí va a pasar","btn-verde");
+      if(pagado(o)) a += b("REEMBOLSO_PENDIENTE","Quiere su dinero","btn-gris");
+    } else {
+      a += `<a class="btn btn-wa btn-chico" href="${wa(o,msgNoHaPasado(o))}" target="_blank" rel="noopener" data-recordar="${o.pedido}">⏰ Recordar que no ha pasado</a>`;
+    }
+  } else if(["LOCAL","ESPERA","REVISAR","PAGADO","ESPERA_MP"].includes(o.estado)) a += l(wa(o,msgRecibido(o)),"📩 Confirmar recepción");
   switch(o.estado){
     case "ESPERA": a += l(wa(o,msgFaltaFolio(o)),"Recordar por WhatsApp") + b("CAPTURAR","Capturar folio","btn-sec") + b("EFECTIVO","Pagó en efectivo","btn-verde") + b("CANCELADO","Cancelar","btn-gris"); break;
     case "REVISAR": a += b("PAGADO","Sí llegó","btn-verde") + b("RECHAZADO","No llegó","btn-gris"); break;
@@ -1385,6 +1435,16 @@ function acciones(o){
   }
   return `<div class="acciones">${a}</div>`;
 }
+/* ¿Ya pasó la hora en que dijo que recogería y no se ha entregado? */
+function yaPasoSuHora(o){
+  if(!["LOCAL","ESPERA","PAGADO","POR_CONFIRMAR","ESPERA_MP","REVISAR","RECHAZADO"].includes(o.estado) || o.cierre==="SI" || !o.hora_recoger) return false;
+  const ahora = new Date(), hoyLocal = isoDe(ahora), hora = `${pad(ahora.getHours())}:${pad(ahora.getMinutes())}`;
+  return o.fecha < hoyLocal || (o.fecha === hoyLocal && o.hora_recoger < hora);
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-recordar]"); if(!a || !SESION) return;
+  adminApi({accion:"recordar", pedido:a.dataset.recordar}).then(() => cargarPanel());   // el enlace abre WhatsApp y aquí se anota la hora
+});
 function elegirDia(o){
   return new Promise(resolver => {
     const dias = PANEL.dias.filter(d => d.abre && d.fecha >= PANEL.hoy && d.fecha !== o.fecha);
@@ -1400,6 +1460,7 @@ function elegirDia(o){
 function accion(num, acc){
   const o = PANEL.pedidos.find(x => x.pedido===num) || (DIA_CACHE && DIA_CACHE.pedidos.find(x => x.pedido===num));
   if(acc==="MOVER"){ elegirDia(o).then(f => { if(f) hacer({accion:"estado", pedido:num, nuevo:"MOVER", destino:f}, `Pedido pasado al ${etq(f)}.`); }); return; }
+  if(acc==="VAPASAR"){ hacer({accion:"vaPasar", pedido:num}, "Listo: ya no se marcará como No pasó."); return; }
   if(acc==="CONFIRMAR_EXTRA"){ hacer({accion:"estado", pedido:num, nuevo:"CONFIRMAR_EXTRA"}, "Aceptaste el efectivo. Ahora mándale la confirmación con el botón verde de WhatsApp."); return; }
   if(acc==="CAPTURAR"){
     const t = prompt(`Folio de operación que te mandó ${o.cliente} para el pedido ${num}:`);
@@ -1418,6 +1479,13 @@ function accion(num, acc){
   const hechos = {PAGADO:"Pago confirmado.", RECHAZADO:"Marcado como pago no encontrado.", EFECTIVO:"Marcado como pagado en efectivo.", ENTREGADO:"Pedido entregado.", CANCELADO:"Pedido cancelado.", NO_PASO:"Marcado como no pasó.", REACTIVAR:"Pedido reactivado.", MOVER:"Pedido pasado al siguiente día.", CONFIRMADO_WA:"Marcado como confirmado.", REEMBOLSO_PENDIENTE:"Anotado: devolver dinero.", REEMBOLSADO:"Devolución registrada."};
   hacer({accion:"estado", pedido:num, nuevo:acc}, hechos[acc]);
 }
+function alertaCliente(tel){
+  const s = PANEL && PANEL.statsClientes && PANEL.statsClientes[tel];
+  if(!s) return "";
+  if(s.noPaso) return `<br><small style="color:var(--alerta);font-weight:800">⚠️ No pasó ${s.noPaso} ${s.noPaso===1?"vez":"veces"}</small>`;
+  if(s.entregados >= 3) return `<br><small style="color:var(--menta);font-weight:800">⭐ Cliente frecuente</small>`;
+  return "";
+}
 function tablaPedidos(lista, vacio){
   if(!lista.length) return `<p class="vacio">${vacio}</p>`;
   return `<div class="tabla-scroll"><table class="datos"><thead><tr>
@@ -1426,7 +1494,7 @@ function tablaPedidos(lista, vacio){
     <td><b>${o.pedido}</b><br><small>${hace(o.creado)}</small></td>
     <td>${etq(o.fecha)}</td>
     <td><b>${hora12(o.hora_recoger)}</b>${o.confirmar_wa==="SI"?`<br><small>📲 Confirmar</small>`:""}</td>
-    <td>${esc(o.cliente)}<br><small>${o.telefono}</small></td>
+    <td>${esc(o.cliente)}<br><small>${o.telefono}</small>${alertaCliente(o.telefono)}</td>
     <td>${piezasDe(o)}</td>
     <td><b>${dinero(o.total)}</b></td>
     <td>${METODOS[o.metodo]||o.metodo}${String(o.folio_operacion).startsWith("PRUEBA")?`<br><small>🧪 Pago de prueba</small>`:""}${o.metodo_original?`<br><small>Eligió ${(METODOS[o.metodo_original]||"").toLowerCase()}</small>`:""}</td>
@@ -1464,11 +1532,12 @@ function pintarPanel(){
         <div class="cifra alerta">Por verificar<b>${rev}</b>Ya mandaron su folio</div>
         <div class="cifra alerta">Pagos pendientes<b>${sin}</b>Transferencia o Mercado Pago</div>
         <div class="cifra alerta">Efectivo por confirmar<b>${conf}</b>Pedidos arriba de tu monto</div>
+        <div class="cifra alerta">No han pasado<b>${PANEL.pedidos.filter(yaPasoSuHora).length}</b>Ya pasó su hora de recoger</div>
         ${PANEL.pedidos.some(o=>o.estado==="REEMBOLSO_PENDIENTE")?`<div class="cifra alerta">Devoluciones pendientes<b>${dinero(PANEL.pedidos.filter(o=>o.estado==="REEMBOLSO_PENDIENTE").reduce((s,o)=>s+o.total,0))}</b>Ver en Cierres y devoluciones</div>`:""}
       </div>
       <div class="tarjeta"><h3>Pedidos de hoy (por hora)</h3>${tablaPedidos(PANEL.pedidos.filter(o=>o.fecha===hoy && o.estado!=="CANCELADO").sort(porHora),"Todavía no hay pedidos para hoy.")}</div>
       <div class="tarjeta"><h3>Al cerrar el día</h3>
-        <p>Si alguien de <b>efectivo al recoger</b> no pasó, márcalo con <b>No pasó</b> y esas piezas vuelven a estar disponibles. Si alguien que <b>ya pagó</b> no pasó, usa <b>Cambiar de día</b> y eliges a qué día se lo pasas.</p></div>
+        <p>Cuando a un cliente ya se le pasó su hora, aparece <b>⏰ Recordar que no ha pasado</b>: le escribe por WhatsApp para preguntarle si podrá venir. Si no ha pagado y no contesta en 1 hora, se marca solo como <b>No pasó</b> y sus piezas vuelven a estar disponibles. Si te responde, da clic en <b>Sí va a pasar</b>. Si ya pagó, nunca se cancela solo: cámbialo de día o devuélvele su dinero.</p></div>
       <div class="tarjeta"><h3>Limpiar historial de la pantalla</h3>
         <p>Quita del panel los pedidos ya entregados, cancelados o de días pasados, para empezar limpio. Los pedidos pendientes de hoy en adelante se quedan. <b>No se borra nada de tu Google Sheets</b> y puedes seguir descargando el PDF de cualquier día en <b>Reportes</b>.</p>
         <div class="acciones"><button class="btn btn-sec" id="btnLimpiar">Limpiar historial</button>
@@ -1790,10 +1859,13 @@ function pintarPanel(){
       <button class="btn" id="btnTextos">Guardar configuración</button></div>
 
       <div class="tarjeta" style="max-width:620px"><h3>Música de fondo</h3>
-      <p>Una música suave para tus clientes mientras ven la tienda. Empieza cuando tocan la pantalla por primera vez, y la pueden pausar con el botón 🎵.</p>
+      <p>Música para tus clientes mientras ven la tienda. Intenta sonar sola al abrir la página; si el navegador del cliente lo bloquea, empieza con su primer toque. Pueden pausarla con el botón 🎵 (solo durante esa visita).</p>
       <label style="display:flex;gap:8px;align-items:center;font-weight:800;margin:8px 0"><input type="checkbox" id="mAct" ${m.activa?"checked":""}> Activar música de fondo</label>
       <label class="campo"><span>Volumen: <b id="mVolTxt">${m.volumen}%</b></span><input type="range" min="0" max="100" step="5" id="mVol" value="${m.volumen}"></label>
-      <p class="aviso">${m.propia?`🎶 Sonando: <b>${esc(m.nombre||"Tu canción")}</b>`:"🎹 Sonando: <b>melodía de piano incluida</b> (original, sin derechos de autor)."}</p>
+      ${m.propia?`<p class="aviso">🎶 Sonando: <b>${esc(m.nombre||"Tu canción")}</b></p>`:`<label class="campo"><span>Melodía incluida (original, sin derechos de autor)</span><select id="mEstilo">
+        <option value="vals" ${m.estilo!=="tranquila"?"selected":""}>🎹 Vals de XV años (elegante)</option>
+        <option value="tranquila" ${m.estilo==="tranquila"?"selected":""}>🎹 Piano tranquilo</option>
+      </select></label>`}
       <div class="acciones">
         <button class="btn btn-sec btn-chico" id="mProbar">${MUS.sonando?"⏸ Pausar":"▶ Escuchar"}</button>
         <span class="btn btn-sec btn-chico foto-btn">Subir mi canción (MP3)<input type="file" accept="audio/*" id="mArchivo" aria-label="Subir canción"></span>
@@ -1809,10 +1881,11 @@ function pintarPanel(){
     const qp = $("xQuitarPortada"); if(qp) qp.onclick = () => { if(confirm("¿Quitar la imagen principal? Vuelve a salir el dibujo.")) hacer({accion:"quitarPortada"}, "Imagen quitada."); };
     $("mVol").oninput = e => { $("mVolTxt").textContent = e.target.value + "%"; if(MUS.cfg) volumenMusica(+e.target.value); };
     $("mProbar").onclick = () => {
-      if(MUS.sonando){ detenerMusica(); } else { iniciarMusica(Object.assign({}, m, {volumen:+$("mVol").value})); }
+      if(MUS.sonando){ detenerMusica(); } else { iniciarMusica(Object.assign({}, m, {volumen:+$("mVol").value, estilo: $("mEstilo") ? $("mEstilo").value : m.estilo})); }
       setTimeout(() => { const b = $("mProbar"); if(b) b.textContent = MUS.sonando ? "⏸ Pausar" : "▶ Escuchar"; }, 300);
     };
-    $("mGuardar").onclick = () => hacer({accion:"musicaConfig", activa:$("mAct").checked, volumen:$("mVol").value}, "Música guardada.");
+    const me = $("mEstilo"); if(me) me.onchange = () => { if(MUS.sonando){ detenerMusica(); iniciarMusica(Object.assign({}, m, {volumen:+$("mVol").value, estilo:me.value})); } };
+    $("mGuardar").onclick = () => hacer({accion:"musicaConfig", activa:$("mAct").checked, volumen:$("mVol").value, estilo: me ? me.value : undefined}, "Música guardada.");
     $("mArchivo").onchange = e => {
       const f = e.target.files[0]; if(!f) return;
       if(f.size > 8*1024*1024){ alert("La canción pesa más de 8 MB. Usa una más corta o en menor calidad."); return; }
@@ -1843,29 +1916,40 @@ function pintarPanel(){
     P.querySelectorAll("[data-pdf]").forEach(b => b.onclick = () => descargarPDF(b.dataset.pdf, b));
   }
 
-  if(pest==="mantenimiento"){
-    const tiene = PANEL.ajustes && PANEL.ajustes.tieneClaveReset;
-    P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Contraseña de reinicio</h3>
-      <p>Por seguridad, para reiniciar la tienda se pide una contraseña aparte. Debe ser distinta a la del panel y tener al menos 6 caracteres.</p>
-      ${tiene?`<label class="campo"><span>Contraseña de reinicio actual</span><input type="password" id="rkActual" autocomplete="off"></label>`:`<p class="aviso">Todavía no tienes contraseña de reinicio. Establécela para poder reiniciar la tienda.</p>`}
-      <label class="campo"><span>Nueva contraseña de reinicio</span><input type="password" id="rkNueva" autocomplete="new-password"></label>
-      <label class="campo"><span>Repite la nueva contraseña</span><input type="password" id="rkRepite" autocomplete="new-password"></label>
-      <button class="btn" id="rkGuardar">${tiene?"Cambiar contraseña de reinicio":"Establecer contraseña de reinicio"}</button></div>
+  if(pest==="clientes"){
+    if(!(CLIENTES && CLIENTES.panel===PANEL)){
+      P.innerHTML = `<div class="tarjeta"><div class="cargando">Cargando clientes…</div></div>`;
+      adminApi({accion:"clientes"}).then(r => { CLIENTES = {panel:PANEL, lista: r.ok ? r.clientes : []}; if(!r.ok) alert(r.error); if(pest==="clientes") pintarPanel(); });
+      return;
+    }
+    const conf = c => c.noPaso >= 2 ? ["⚠️ Poco confiable","e-espera"] : c.noPaso === 1 ? ["Ojo: 1 vez no pasó","e-revisar"] : c.entregados >= 3 ? ["⭐ Frecuente","e-pagado"] : c.entregados >= 1 ? ["Confiable","e-pagado"] : ["Nuevo","e-local"];
+    const q = buscaCliente.toLowerCase(), lista = CLIENTES.lista.filter(c => !q || c.telefono.includes(q) || c.nombres.join(" ").toLowerCase().includes(q));
+    P.innerHTML = `<div class="tarjeta"><h3>Clientes</h3>
+      <p>Historial de cada cliente por su teléfono: cuántas veces ha comprado, cuántas pasó por su pedido y cuántas no, y cuánto te ha comprado. Incluye lo archivado al reiniciar la tienda.</p>
+      <label class="campo" style="max-width:340px"><span>Buscar por nombre o teléfono</span><input id="buscaCli" value="${esc(buscaCliente)}" placeholder="Ej. María o 7721…"></label>
+      ${lista.length ? `<div class="tabla-scroll"><table class="datos"><thead><tr><th>Cliente</th><th>Pedidos</th><th>Sí pasó</th><th>No pasó</th><th>Total comprado</th><th>Primera / última compra</th><th>Confianza</th><th></th></tr></thead><tbody>
+      ${lista.map(c => `<tr><td><b>${esc(c.nombres.join(" / "))}</b><br><small>${c.telefono}</small></td><td>${c.pedidos}</td><td>${c.entregados}</td>
+        <td>${c.noPaso?`<b style="color:var(--alerta)">${c.noPaso}</b>`:"0"}</td><td><b>${dinero(c.total)}</b></td>
+        <td><small>${corta(c.primera)} / ${corta(c.ultima)}</small></td><td><span class="estado ${conf(c)[1]}">${conf(c)[0]}</span></td>
+        <td><button class="btn btn-sec btn-chico" data-histo="${c.telefono}">${cliAbierto===c.telefono?"Ocultar":"Ver historial"}</button></td></tr>
+        ${cliAbierto===c.telefono?`<tr><td colspan="8"><div class="tabla-scroll"><table class="datos" style="min-width:560px"><thead><tr><th>Fecha</th><th>Hora</th><th>Pedido</th><th>Productos</th><th>Total</th><th>Pago</th><th>Estado</th></tr></thead><tbody>
+          ${c.historial.map(x => `<tr><td>${nomDia(x.fecha)} ${corta(x.fecha)}</td><td>${hora12(x.hora)}</td><td>${x.pedido}</td><td>${x.piezas.map(i=>i.cant+" "+esc(i.nombre||nombrePan(i.pid))).join(", ")}</td><td>${dinero(x.total)}</td><td>${METODOS[x.metodo]||x.metodo}</td><td>${etiquetaEstado(x.estado)}${x.auto?`<br><small>Sin respuesta al recordatorio</small>`:""}</td></tr>`).join("")}
+        </tbody></table></div></td></tr>`:""}`).join("")}
+      </tbody></table></div>` : `<p class="vacio">${CLIENTES.lista.length?"No hay clientes con esa búsqueda.":"Todavía no hay clientes."}</p>`}</div>`;
+    const bc = $("buscaCli"); bc.oninput = () => { buscaCliente = bc.value; clearTimeout(bc._t); bc._t = setTimeout(() => { pintarPanel(); const n = $("buscaCli"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 350); };
+    P.querySelectorAll("[data-histo]").forEach(b => b.onclick = () => { cliAbierto = cliAbierto===b.dataset.histo ? "" : b.dataset.histo; pintarPanel(); });
+  }
 
-      <div class="tarjeta peligro" style="max-width:620px"><h3>Reiniciar la tienda (empezar de cero)</h3>
+  if(pest==="mantenimiento"){
+    P.innerHTML = `<div class="tarjeta peligro" style="max-width:620px"><h3>Reiniciar la tienda (empezar de cero)</h3>
       <p><b>Se borra de la pantalla:</b> todos los pedidos, apartados, pagos pendientes, devoluciones y las ventas de mostrador.<br>
       <b>Se conserva:</b> tus <b>reportes</b> (todo se guarda en un archivo dentro de tu Google Sheets), productos, fotos, videos, calendario, lo que puedes producir, reglas de venta, configuración y mensajes de soporte.</p>
       <label style="display:flex;gap:8px;align-items:center;font-weight:700;margin:8px 0"><input type="checkbox" id="rsNum"> Volver a empezar la numeración en PED-0001</label>
-      <label class="campo"><span>Contraseña de reinicio</span><input type="password" id="rsClave" autocomplete="off" ${tiene?"":"disabled"}></label>
-      <label class="campo"><span>Escribe BORRAR para confirmar</span><input id="rsConfirma" autocomplete="off" ${tiene?"":"disabled"}></label>
-      <button class="btn btn-peligro" id="rsBoton" ${tiene?"":"disabled"}>Reiniciar tienda</button></div>`;
-    $("rkGuardar").onclick = () => {
-      const n = $("rkNueva").value, r2 = $("rkRepite").value;
-      if(n.length < 6){ alert("La contraseña debe tener al menos 6 caracteres."); return; }
-      if(n !== r2){ alert("Las contraseñas no coinciden."); return; }
-      hacer({accion:"claveReset", actual: tiene ? $("rkActual").value : "", nueva:n}, "Contraseña de reinicio guardada. Anótala en un lugar seguro.");
-    };
+      <label class="campo"><span>Contraseña de soporte (la misma con la que abres Soporte técnico)</span><input type="password" id="rsClave" autocomplete="off"></label>
+      <label class="campo"><span>Escribe BORRAR para confirmar</span><input id="rsConfirma" autocomplete="off"></label>
+      <button class="btn btn-peligro" id="rsBoton">Reiniciar tienda</button></div>`;
     $("rsBoton").onclick = async () => {
+      if(!$("rsClave").value){ alert("Escribe tu contraseña de soporte."); return; }
       if($("rsConfirma").value.trim().toUpperCase() !== "BORRAR"){ alert("Escribe BORRAR para confirmar."); return; }
       if(!confirm("¿Seguro que quieres reiniciar la tienda? Los pedidos y ventas se quitan de la pantalla (tus reportes se conservan).")) return;
       const r = await hacer({accion:"resetear", claveReset:$("rsClave").value, reiniciarNumeracion:$("rsNum").checked});
