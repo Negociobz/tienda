@@ -208,6 +208,92 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
 .compartir-botones{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .ubicacion{background:var(--papel);border-radius:14px;padding:12px 14px;box-shadow:var(--sombra);margin:10px 0}
 .insignia-roja{background:var(--rosa)}
+.menu-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0 18px}
+.menu-panel .grupo{background:var(--papel);border-radius:16px;padding:10px;box-shadow:var(--sombra);display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.menu-panel .grupo-t{width:100%;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tenue);padding:0 4px 2px}
+.menu-panel .pestaña{padding:6px 12px;font-size:.9rem}
+.pan-arte{position:relative}
+.sonido{position:absolute;right:8px;bottom:8px;border:0;border-radius:999px;width:36px;height:36px;background:rgba(0,0,0,.55);color:#fff;font-size:1rem;z-index:2}
+.musica-btn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;border:0;border-radius:999px;padding:10px 14px;font-weight:800;background:var(--cacao);color:var(--fondo);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.peligro{border:2px solid var(--alerta)}
+.btn-peligro{background:var(--alerta)}
+
+/* ============ Diseño festivo "dulces navideños" ============ */
+:root{ --c-rojo:#E23D4B; --c-verde:#2FA36B; --c-dorado:#F2A93B; --c-morado:#7B5CE6; --c-azul:#3A86FF; --c-crema:#FFF8F1; }
+@media (prefers-color-scheme: dark){ :root{ --c-rojo:#FF6B77; --c-verde:#4CD08F; --c-dorado:#FFC566; --c-morado:#A48CFF; --c-azul:#73A8FF; --c-crema:#2E1F25; } }
+body{
+  background-color:var(--fondo);
+  background-image:
+    radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--c-rojo) 14%, transparent) 0 3px, transparent 4px),
+    radial-gradient(circle at 72% 8%, color-mix(in srgb, var(--c-verde) 16%, transparent) 0 3px, transparent 4px),
+    radial-gradient(circle at 40% 62%, color-mix(in srgb, var(--c-dorado) 18%, transparent) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 88% 74%, color-mix(in srgb, var(--rosa) 16%, transparent) 0 3px, transparent 4px);
+  background-size:180px 180px, 230px 230px, 160px 160px, 210px 210px;
+}
+.franja-dulce{height:10px;background:repeating-linear-gradient(-45deg,var(--c-rojo) 0 14px,#fff 14px 28px,var(--c-verde) 28px 42px,#fff 42px 56px);opacity:.9}
+footer{padding-top:14px}
+header.cabeza{padding:14px 0 18px}
+.logo{font-size:1.45rem}
+.botones-barra .btn-sec{background:var(--papel)}
+
+.portada{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--papel) 0%,var(--c-crema) 100%);border-radius:32px;padding:30px;box-shadow:0 18px 40px rgba(214,51,108,.16);margin-top:4px}
+.portada::before{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:repeating-linear-gradient(180deg,var(--c-rojo) 0 16px,#fff 16px 24px,var(--c-verde) 24px 40px,#fff 40px 48px)}
+.portada-texto{position:relative;z-index:1;padding-left:8px}
+.portada h1{font-size:clamp(2.1rem,5.4vw,3.6rem);letter-spacing:-.01em}
+.portada h1::after{content:"";display:block;width:120px;height:8px;margin-top:12px;border-radius:999px;background:linear-gradient(90deg,var(--rosa),var(--c-rojo),var(--c-dorado),var(--c-verde))}
+.sello{display:inline-block;background:color-mix(in srgb,var(--c-dorado) 22%,var(--papel));color:var(--cacao);font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.portada-arte{position:relative;z-index:1;border:6px solid var(--papel);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.dulce{position:absolute;width:86px;height:86px;opacity:.9;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15));animation:girar 26s linear infinite}
+.dulce-1{top:-18px;right:34%;width:70px;height:70px}
+.dulce-2{bottom:-22px;left:42%;width:64px;height:64px;animation-direction:reverse}
+.dulce-3{top:18px;right:-20px;width:96px;height:96px}
+@keyframes girar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.dulce{animation:none}}
+
+.fechas,.diseño > section,.carrito{position:relative}
+.fechas h2,.diseño h2{display:flex;align-items:center;font-size:1.55rem}
+.paso-num-t{width:40px;height:40px;font-size:1.1rem;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.paso-1{background:var(--c-rojo)} .paso-2{background:var(--c-verde)} .paso-3{background:var(--c-dorado);color:#3D2A22}
+.chip{border-width:3px;border-radius:18px;box-shadow:0 4px 10px rgba(0,0,0,.05);transition:transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--rosa),var(--c-rojo));border-color:transparent;box-shadow:0 8px 18px rgba(226,61,75,.3)}
+.aviso{border-radius:14px}
+
+.catalogo{gap:20px}
+.pan{border-radius:26px;padding:12px 12px 16px;border-top:7px solid var(--acento);transition:transform .2s, box-shadow .2s}
+.pan:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.12)}
+.pan.en-carrito{outline:3px solid color-mix(in srgb,var(--acento) 55%,transparent);outline-offset:2px}
+.pan-arte{border-radius:20px;background:color-mix(in srgb,var(--acento) 14%,var(--papel))}
+.pan-arte.con-foto{height:190px}
+.pan h3{font-size:1.25rem;margin-top:12px}
+.precio{background:color-mix(in srgb,var(--acento) 16%,var(--papel));color:var(--cacao);padding:3px 12px;border-radius:999px}
+.contador{justify-content:center;background:var(--fondo);border-radius:999px;padding:6px;margin-top:12px}
+.contador button{width:40px;height:40px;border-color:var(--acento);color:var(--cacao);background:var(--papel)}
+.contador button:not(:disabled):hover{background:var(--acento);color:#fff}
+.contador span{font-size:1.15rem;min-width:36px}
+.pan video{pointer-events:none}
+
+.carrito{border-radius:26px;padding:0 18px 18px;overflow:hidden}
+.carrito::before{content:"";display:block;height:10px;margin:0 -18px 14px;background:repeating-linear-gradient(-45deg,var(--rosa) 0 12px,#fff 12px 24px,var(--c-dorado) 24px 36px,#fff 36px 48px)}
+.carrito .total{font-family:"Fraunces",Georgia,serif;font-size:1.5rem}
+#btnPedir{padding:14px 18px;font-size:1.1rem;background:linear-gradient(135deg,var(--rosa),var(--c-rojo));box-shadow:0 10px 22px rgba(226,61,75,.3)}
+.btn{transition:transform .12s, box-shadow .12s}
+.btn:not(:disabled):active{transform:scale(.97)}
+.opcion{border-radius:16px}
+.caja{border-radius:26px;border-top:8px solid var(--rosa)}
+.pedido-grande{font-size:2.6rem}
+.cartel{background:linear-gradient(135deg,var(--rosa),var(--c-rojo));box-shadow:0 18px 40px rgba(226,61,75,.3)}
+@media (max-width:840px){.portada{padding:22px 18px 26px}.dulce-1{display:none}.pan-arte.con-foto{height:170px}}
+@media (max-width:840px){.portada-arte{max-width:230px}}
+@media (max-width:560px){
+  .catalogo{grid-template-columns:1fr 1fr;gap:12px}
+  .pan{padding:8px 8px 12px;border-radius:20px}
+  .pan-arte{height:96px}.pan-arte svg{height:72px}.pan-arte.con-foto{height:130px}
+  .pan h3{font-size:1.05rem;margin-top:8px}.pan p{font-size:.82rem}
+  .pan-pie{flex-direction:column;align-items:flex-start;gap:4px}
+  .contador button{width:34px;height:34px}.contador span{min-width:26px}
+  .portada h1{font-size:1.9rem}
+}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:40;padding:16px}
 .modal-caja{background:var(--papel);border-radius:20px;padding:22px;max-width:460px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .modal-caja .acciones{flex-direction:column;align-items:stretch;margin-top:14px}
@@ -219,7 +305,23 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="remolino" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#fff"/>
+      <g fill="#E23D4B"><path d="M50 50 L50 2 A48 48 0 0 1 84 16 Z"/><path d="M50 50 L98 50 A48 48 0 0 1 84 84 Z"/><path d="M50 50 L50 98 A48 48 0 0 1 16 84 Z"/><path d="M50 50 L2 50 A48 48 0 0 1 16 16 Z"/></g>
+      <g fill="#2FA36B"><path d="M50 50 L84 16 A48 48 0 0 1 98 50 Z" opacity=".9"/><path d="M50 50 L16 84 A48 48 0 0 1 2 50 Z" opacity=".9"/></g>
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="38" cy="32" r="10" fill="#fff" opacity=".35"/>
+    </symbol>
+    <symbol id="remolino-verde" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#2FA36B"/>
+      <path d="M50 50m0-6a6 6 0 1 1-6 6 12 12 0 0 1 12-12 18 18 0 0 1 18 18 24 24 0 0 1-24 24 30 30 0 0 1-30-30 36 36 0 0 1 36-36 42 42 0 0 1 42 42" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="36" cy="30" r="9" fill="#fff" opacity=".3"/>
+    </symbol>
+  </defs>
+</svg>
 <svg class="papel-picado" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><g id="banderas"></g></svg>
+<div class="franja-dulce" aria-hidden="true"></div>
 
 <div class="envoltura">
   <header class="cabeza">
@@ -241,7 +343,11 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
   <!-- TIENDA -->
   <main id="v-tienda">
     <section class="portada">
-      <div>
+      <svg class="dulce dulce-1" viewBox="0 0 100 100" aria-hidden="true"><use href="#remolino"/></svg>
+      <svg class="dulce dulce-2" viewBox="0 0 100 100" aria-hidden="true"><use href="#remolino-verde"/></svg>
+      <svg class="dulce dulce-3" viewBox="0 0 100 100" aria-hidden="true"><use href="#remolino"/></svg>
+      <div class="portada-texto">
+        <span class="sello">✨ Hecho con cariño</span>
         <h1 id="tEslogan">Pan dulce recién horneado, apártalo desde tu celular</h1>
         <p id="tSubtitulo">Elige el día, escoge tus productos y decide cómo pagar.</p>
       </div>
@@ -253,18 +359,18 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
 
     <div id="tiendaContenido" class="oculto">
       <section class="fechas">
-        <h2><span class="paso-num-t">1</span>¿Para cuándo lo quieres?</h2>
+        <h2><span class="paso-num-t paso-1">1</span>¿Para cuándo lo quieres?</h2>
         <div class="chips" id="chips" role="group" aria-label="Días disponibles"></div>
         <p class="aviso" id="horario"></p>
       </section>
 
       <div class="diseño">
         <section>
-          <h2><span class="paso-num-t">2</span><span id="tTituloProductos">Nuestra promoción</span></h2>
+          <h2><span class="paso-num-t paso-2">2</span><span id="tTituloProductos">Nuestra promoción</span></h2>
           <div class="catalogo" id="catalogo"></div>
         </section>
         <aside class="carrito" aria-label="Tu pedido">
-          <h2><span class="paso-num-t">3</span>Tu pedido</h2>
+          <h2><span class="paso-num-t paso-3">3</span>Tu pedido</h2>
           <div id="resumenFecha" class="resumen-fecha vacia"></div>
           <ul id="lista"></ul>
           <div class="total"><span>Total</span><span id="total">$0</span></div>
@@ -326,21 +432,32 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
         <button class="btn btn-sec btn-chico" data-salir>Cerrar sesión</button>
       </div>
     </div>
-    <div class="pestañas" role="tablist" id="pest">
-      <button class="pestaña" role="tab" data-p="resumen" aria-selected="true">Resumen</button>
-      <button class="pestaña" role="tab" data-p="verificar" aria-selected="false">Verificar pagos</button>
-      <button class="pestaña" role="tab" data-p="pedidos" aria-selected="false">Todos los pedidos</button>
-      <button class="pestaña" role="tab" data-p="producir" aria-selected="false">Qué producir</button>
-      <button class="pestaña" role="tab" data-p="existencias" aria-selected="false">Producción y existencias</button>
-      <button class="pestaña" role="tab" data-p="productos" aria-selected="false">Productos</button>
-      <button class="pestaña" role="tab" data-p="calendario" aria-selected="false">Días que abro</button>
-      <button class="pestaña" role="tab" data-p="cierre" aria-selected="false">Cierre de emergencia<span id="insCierre" class="insignia insignia-roja oculto">0</span></button>
-      <button class="pestaña" role="tab" data-p="pagos" aria-selected="false">Pagos y avisos</button>
-      <button class="pestaña" role="tab" data-p="textos" aria-selected="false">Textos de la página</button>
-      <button class="pestaña" role="tab" data-p="reportes" aria-selected="false">Reportes PDF</button>
-      <button class="pestaña" role="tab" data-p="cartel" aria-selected="false">Cartel QR</button>
-      <button class="pestaña" role="tab" data-p="soporte" aria-selected="false">Soporte<span id="insSoporte" class="insignia insignia-roja oculto">0</span></button>
-    </div>
+    <nav class="menu-panel" role="tablist" id="pest" aria-label="Menú del panel">
+      <div class="grupo"><span class="grupo-t">Operación diaria</span>
+        <button class="pestaña" role="tab" data-p="resumen" aria-selected="true">Resumen del día</button>
+        <button class="pestaña" role="tab" data-p="pedidos" aria-selected="false">Pedidos</button>
+        <button class="pestaña" role="tab" data-p="verificar" aria-selected="false">Cobranza</button>
+        <button class="pestaña" role="tab" data-p="producir" aria-selected="false">Plan de producción</button>
+        <button class="pestaña" role="tab" data-p="existencias" aria-selected="false">Inventario</button>
+      </div>
+      <div class="grupo"><span class="grupo-t">Catálogo y ventas</span>
+        <button class="pestaña" role="tab" data-p="productos" aria-selected="false">Catálogo de productos</button>
+        <button class="pestaña" role="tab" data-p="calendario" aria-selected="false">Calendario y horarios</button>
+        <button class="pestaña" role="tab" data-p="pagos" aria-selected="false">Reglas de venta</button>
+      </div>
+      <div class="grupo"><span class="grupo-t">Administración</span>
+        <button class="pestaña" role="tab" data-p="reportes" aria-selected="false">Reportes</button>
+        <button class="pestaña" role="tab" data-p="cierre" aria-selected="false">Cierres y devoluciones<span id="insCierre" class="insignia insignia-roja oculto">0</span></button>
+        <button class="pestaña" role="tab" data-p="mantenimiento" aria-selected="false">Mantenimiento</button>
+      </div>
+      <div class="grupo"><span class="grupo-t">Tienda en línea</span>
+        <button class="pestaña" role="tab" data-p="textos" aria-selected="false">Configuración de la página</button>
+        <button class="pestaña" role="tab" data-p="cartel" aria-selected="false">Cartel QR</button>
+      </div>
+      <div class="grupo"><span class="grupo-t">Ayuda</span>
+        <button class="pestaña" role="tab" data-p="soporte" aria-selected="false">Soporte técnico<span id="insSoporte" class="insignia insignia-roja oculto">0</span></button>
+      </div>
+    </nav>
     <div id="panel"><div class="cargando">Cargando…</div></div>
   </main>
 
@@ -353,10 +470,12 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
     <div class="tarjeta" id="chatSoporte"></div>
   </main>
 
+  <div class="franja-dulce" aria-hidden="true"></div>
   <footer><span class="t-titulo">Panadería Dulce Pan</span> · Pedidos en línea</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="musica-btn oculto" id="btnMusica" aria-label="Música de fondo">🎵 Música</button>
 <div class="modal oculto" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
   <div class="modal-caja"><h3 id="modalTitulo"></h3><p id="modalTexto"></p><div class="acciones" id="modalBotones"></div></div>
 </div>
@@ -427,10 +546,16 @@ function etiqueta(f, hoy){
   return `${pre}${nomDia(f)} ${corta(f)}`;
 }
 function artePan(p){
-  if(p.video) return `<div class="pan-arte con-foto"><video muted playsinline loop preload="none" data-video="${p.id}" data-ver="${esc(p.video)}" ${p.foto?`poster="${esc(p.foto)}"`:""} aria-label="Video de ${esc(p.nombre)}"></video></div>`;
-  if(p.foto) return `<div class="pan-arte con-foto"><img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" data-pid="${p.id}" onerror="fotoFallo(this)"></div>`;
+  if(p.video) return `<div class="pan-arte con-foto"><video muted playsinline loop autoplay preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noplaybackrate" data-video="${p.id}" data-ver="${esc(p.video)}" ${p.foto?`poster="${esc(p.foto)}"`:""} aria-label="Video de ${esc(p.nombre)}"></video>${p.videoAudio===true?`<button class="sonido" data-sonido aria-label="Activar sonido del video">🔇</button>`:""}</div>`;
+  if(p.foto) return `<div class="pan-arte con-foto"><img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" data-pid="${p.id}" ${/png|gif/.test(p.fotoTipo||"")?`data-completa="${esc(p.foto)}"`:""} onerror="fotoFallo(this)"></div>`;
   return `<div class="pan-arte" aria-hidden="true">${dibujo(p.id)}</div>`;
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-sonido]"); if(!b) return;
+  const v = b.parentNode.querySelector("video"); if(!v) return;
+  v.muted = !v.muted; b.textContent = v.muted ? "🔇" : "🔊"; b.setAttribute("aria-label", v.muted ? "Activar sonido del video" : "Silenciar video");
+  if(!v.muted){ v.play().catch(()=>{}); bajarMusica(true); } else bajarMusica(false);
+});
 /* Videos: se cargan y reproducen solos cuando el producto aparece en pantalla */
 const VIDEOS = {};
 let OBS = null;
@@ -443,9 +568,11 @@ function activarVideos(){
 }
 function enPantalla(el){ const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && el.offsetParent !== null; }
 function reproducir(v){
-  if(sinMovimiento){ v.controls = true; return; }
-  const pr = v.play(); if(pr) pr.catch(() => { v.controls = true; });
+  v.controls = false;
+  const pr = v.play(); if(pr) pr.catch(() => {});   // si el celular lo bloquea, arranca al primer toque
 }
+// Si el cliente toca la pantalla, se reanudan los videos visibles (nunca se quedan en pausa)
+document.addEventListener("pointerdown", () => document.querySelectorAll("video[data-video]").forEach(v => { if(v.src && v.paused && enPantalla(v)) reproducir(v); }));
 async function cargarVideo(v){
   const clave = v.dataset.video + "|" + v.dataset.ver;
   if(VIDEOS[clave]){ if(v.src !== VIDEOS[clave]) v.src = VIDEOS[clave]; return reproducir(v); }
@@ -462,20 +589,31 @@ function reducirVideo(archivo){
   return new Promise((ok, falla) => {
     const v = document.createElement("video"), url = URL.createObjectURL(archivo);
     v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = url;
-    const leerArchivo = (b, mime) => { const fr = new FileReader(); fr.onload = () => ok({datos:String(fr.result).split(",")[1], mime}); fr.readAsDataURL(b); };
+    const leerArchivo = (b, mime, conAudio) => { const fr = new FileReader(); fr.onload = () => ok({datos:String(fr.result).split(",")[1], mime, conAudio:!!conAudio}); fr.readAsDataURL(b); };
     v.onerror = () => { URL.revokeObjectURL(url); falla(new Error("No se pudo leer ese video. Prueba con otro.")); };
     v.onloadedmetadata = async () => {
       if(v.duration > 8.6){ URL.revokeObjectURL(url); return falla(new Error(`Tu video dura ${Math.round(v.duration)} segundos. El máximo es 8 segundos; recórtalo en tu celular y vuelve a intentarlo.`)); }
       const k = Math.min(1, 540 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
       c.width = Math.max(2, Math.round(v.videoWidth*k/2)*2); c.height = Math.max(2, Math.round(v.videoHeight*k/2)*2);
+      // Intentamos conservar el sonido del video (sin que suene mientras se procesa)
+      let pistasAudio = [], ctxA = null;
+      try{
+        ctxA = new (window.AudioContext || window.webkitAudioContext)();
+        const fuente = ctxA.createMediaElementSource(v), destino = ctxA.createMediaStreamDestination();
+        fuente.connect(destino); pistasAudio = destino.stream.getAudioTracks(); v.muted = false; await ctxA.resume();
+      }catch(e){ pistasAudio = []; v.muted = true; }
+      const tiposAudio = ["video/mp4;codecs=avc1,mp4a.40.2","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus"];
       const tipos = ["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
-      const mime = window.MediaRecorder && MediaRecorder.isTypeSupported && tipos.find(t => MediaRecorder.isTypeSupported(t));
+      const soporta = t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t);
+      let mime = pistasAudio.length ? tiposAudio.find(soporta) : null;
+      if(!mime){ pistasAudio = []; mime = tipos.find(soporta); }
       if(!mime || !c.captureStream){
         URL.revokeObjectURL(url);
         if(archivo.size > 3*1024*1024) return falla(new Error("Este navegador no puede achicar el video y pesa más de 3 MB. Grábalo en menor calidad o súbelo desde Chrome."));
-        return leerArchivo(archivo, archivo.type || "video/mp4");
+        return leerArchivo(archivo, archivo.type || "video/mp4", true);
       }
-      const ctx = c.getContext("2d"), rec = new MediaRecorder(c.captureStream(24), {mimeType:mime, videoBitsPerSecond:900000}), partes = [];
+      const flujo = new MediaStream([...c.captureStream(24).getVideoTracks(), ...pistasAudio]);
+      const ctx = c.getContext("2d"), rec = new MediaRecorder(flujo, {mimeType:mime, videoBitsPerSecond:900000}), partes = [];
       let cuadro, listo = false;
       const parar = () => { if(listo) return; listo = true; cancelAnimationFrame(cuadro); v.pause(); if(rec.state !== "inactive") rec.stop(); };
       rec.ondataavailable = e => { if(e.data && e.data.size) partes.push(e.data); };
@@ -483,15 +621,60 @@ function reducirVideo(archivo){
         URL.revokeObjectURL(url);
         const b = new Blob(partes, {type:mime.split(";")[0]});
         if(b.size > 3.3*1024*1024) return falla(new Error("El video quedó muy pesado. Prueba con uno más corto."));
-        leerArchivo(b, b.type);
+        const huboSonido = pistasAudio.length > 0 && (v.webkitAudioDecodedByteCount === undefined || v.webkitAudioDecodedByteCount > 0);
+        if(ctxA) ctxA.close().catch(()=>{});
+        leerArchivo(b, b.type, huboSonido);
       };
       const dibujar = () => { ctx.drawImage(v, 0, 0, c.width, c.height); if(!v.ended && !listo) cuadro = requestAnimationFrame(dibujar); };
       v.onended = parar;
       rec.start();
-      try{ await v.play(); }catch(e){ parar(); return falla(new Error("No se pudo procesar el video. Prueba con otro.")); }
+      try{ await v.play(); }
+      catch(e){
+        try{ v.muted = true; pistasAudio.forEach(t => t.enabled = false); pistasAudio = []; await v.play(); }
+        catch(e2){ parar(); return falla(new Error("No se pudo procesar el video. Prueba con otro.")); }
+      }
       dibujar(); setTimeout(parar, 8600);
     };
   });
+}
+/* PNG (con transparencia) y GIF (animado) se descargan completos; primero se ve la miniatura */
+const IMAGENES = {};
+async function cargarImagenesCompletas(){
+  for(const img of document.querySelectorAll("img[data-completa]")){
+    const clave = img.dataset.pid + "|" + img.dataset.completa;
+    if(IMAGENES[clave]){ img.src = IMAGENES[clave]; img.removeAttribute("data-completa"); continue; }
+    if(IMAGENES[clave] === null) continue;
+    IMAGENES[clave] = null;
+    const r = await api({accion:"imagen", pid:img.dataset.pid});
+    if(!r.ok){ delete IMAGENES[clave]; continue; }
+    const bytes = Uint8Array.from(atob(r.datos), c => c.charCodeAt(0));
+    IMAGENES[clave] = URL.createObjectURL(new Blob([bytes], {type:r.mime}));
+    document.querySelectorAll(`img[data-pid="${img.dataset.pid}"][data-completa]`).forEach(x => { x.src = IMAGENES[clave]; x.removeAttribute("data-completa"); });
+  }
+}
+/* Prepara la imagen antes de subirla: JPG se achica, PNG conserva transparencia, GIF conserva animación */
+function prepararImagen(archivo){
+  const tipo = (archivo.type || "").toLowerCase();
+  const leer = (b, mime) => new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok({datos:String(fr.result).split(",")[1], mime}); fr.readAsDataURL(b); });
+  if(tipo === "image/gif"){
+    if(archivo.size > 3*1024*1024) return Promise.reject(new Error("El GIF pesa más de 3 MB. Usa uno más corto o más pequeño."));
+    return leer(archivo, "image/gif");
+  }
+  if(tipo === "image/png"){
+    return new Promise((ok, falla) => {
+      const img = new Image(), url = URL.createObjectURL(archivo);
+      img.onload = () => {
+        const k = Math.min(1, 1000 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        const datos = c.toDataURL("image/png").split(",")[1];
+        if(datos.length < 4200000) ok({datos, mime:"image/png"}); else ok({datos:c.toDataURL("image/jpeg", 0.85).split(",")[1], mime:"image/jpeg"});
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); falla(new Error("No se pudo leer esa imagen.")); };
+      img.src = url;
+    });
+  }
+  return reducirFoto(archivo).then(datos => ({datos, mime:"image/jpeg"}));
 }
 function fotoFallo(img){ const caja = img.parentNode; caja.classList.remove("con-foto"); caja.innerHTML = dibujo(img.dataset.pid); }
 
@@ -504,7 +687,7 @@ async function api(datos){
   catch(e){ return {ok:false, error:"El servidor no respondió bien. Inténtalo de nuevo en un momento."}; }
 }
 
-/* ================= Textos de la página ================= */
+/* ================= Configuración de la página ================= */
 let TEXTOS = {titulo:"Panadería Dulce Pan", eslogan:"", subtitulo:"", tituloProductos:"Nuestra promoción", direccion:"", mapa:""};
 function aplicarTextos(t){
   if(!t) return; TEXTOS = t;
@@ -512,16 +695,110 @@ function aplicarTextos(t){
   document.querySelectorAll(".t-titulo").forEach(e => e.textContent = t.titulo);
   $("tEslogan").textContent = t.eslogan;
   $("tSubtitulo").textContent = t.subtitulo;
+  $("arteGrande").innerHTML = t.portada ? `<img src="${esc(t.portada)}" alt="" id="imgPortada" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" onerror="this.parentNode.innerHTML=SVG.P01">` : SVG.P01;
+  if(t.portada && /png|gif/.test(t.portadaTipo||"")) cargarPortadaCompleta(t.portada);
   $("tTituloProductos").textContent = t.tituloProductos;
   $("ubicacionTienda").innerHTML = bloqueUbicacion();
   const lu = $("lnkUbicacion");
-  const destino = t.mapa || (t.direccion ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(t.direccion) : "");
+  const destino = t.ubicacionActiva === false ? "" : t.mapa || (t.direccion ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(t.direccion) : "");
   lu.classList.toggle("oculto", !destino); if(destino) lu.href = destino;
 }
+async function cargarPortadaCompleta(ver){
+  if(IMAGENES["portada|"+ver]){ const i = $("imgPortada"); if(i) i.src = IMAGENES["portada|"+ver]; return; }
+  if(IMAGENES["portada|"+ver] === null) return; IMAGENES["portada|"+ver] = null;
+  const r = await api({accion:"imagenPortada"}); if(!r.ok){ delete IMAGENES["portada|"+ver]; return; }
+  const bytes = Uint8Array.from(atob(r.datos), c => c.charCodeAt(0));
+  IMAGENES["portada|"+ver] = URL.createObjectURL(new Blob([bytes], {type:r.mime}));
+  const i = $("imgPortada"); if(i) i.src = IMAGENES["portada|"+ver];
+}
 function bloqueUbicacion(){
-  if(!TEXTOS.direccion && !TEXTOS.mapa) return "";
+  if(TEXTOS.ubicacionActiva === false || (!TEXTOS.direccion && !TEXTOS.mapa)) return "";
   return `<div class="ubicacion"><b>📍 Dónde recoger</b><br>${esc(TEXTOS.direccion)}${TEXTOS.mapa?`<br><a class="enlace" href="${esc(TEXTOS.mapa)}" target="_blank" rel="noopener">Ver en el mapa</a>`:""}</div>`;
 }
+
+/* ================= Música de fondo ================= */
+/* La melodía de piano incluida se genera aquí mismo (original, sin derechos de autor).
+   Los navegadores solo dejan sonar música después de que la persona toca la pantalla. */
+const MUS = {cfg:null, sonando:false, ctx:null, master:null, timer:null, audio:null, url:null, bajada:false};
+const prefMusica = () => { try{ return localStorage.getItem("musicaApagada") === "1"; }catch(e){ return false; } };
+const guardarPref = apagada => { try{ localStorage.setItem("musicaApagada", apagada ? "1" : "0"); }catch(e){} };
+function configurarMusica(cfg){
+  const cambio = !MUS.cfg || MUS.cfg.ver !== cfg.ver || MUS.cfg.propia !== cfg.propia;
+  MUS.cfg = cfg;
+  if(cambio && MUS.sonando){ detenerMusica(); }
+  $("btnMusica").classList.toggle("oculto", !cfg.activa);
+  if(!cfg.activa && MUS.sonando) detenerMusica();
+  volumenMusica(cfg.volumen);
+  pintarBotonMusica();
+}
+function pintarBotonMusica(){ const b = $("btnMusica"); b.textContent = MUS.sonando ? "🎵 Pausar música" : "🎵 Música"; b.setAttribute("aria-pressed", MUS.sonando); }
+function volumenMusica(v){
+  const nivel = Math.max(0, Math.min(1, v/100)) * (MUS.bajada ? 0.25 : 1);
+  if(MUS.master) MUS.master.gain.setTargetAtTime(nivel * 0.9, MUS.ctx.currentTime, 0.2);
+  if(MUS.audio) MUS.audio.volume = nivel;
+}
+function bajarMusica(si){ MUS.bajada = si; if(MUS.cfg) volumenMusica(MUS.cfg.volumen); }
+async function iniciarMusica(cfg){
+  cfg = cfg || MUS.cfg; if(!cfg || MUS.sonando) return;
+  MUS.sonando = true; pintarBotonMusica();
+  if(cfg.propia){
+    if(!MUS.url || MUS.urlVer !== cfg.ver){
+      const r = await api({accion:"musica"});
+      if(!r.ok){ MUS.sonando = false; pintarBotonMusica(); return; }
+      const bytes = Uint8Array.from(atob(r.datos), c => c.charCodeAt(0));
+      MUS.url = URL.createObjectURL(new Blob([bytes], {type:r.mime})); MUS.urlVer = cfg.ver;
+    }
+    if(!MUS.sonando) return;
+    MUS.audio = new Audio(MUS.url); MUS.audio.loop = true; volumenMusica(cfg.volumen);
+    MUS.audio.play().catch(() => { MUS.sonando = false; pintarBotonMusica(); });
+    return;
+  }
+  pianoIniciar(cfg.volumen);
+}
+function detenerMusica(){
+  MUS.sonando = false;
+  if(MUS.audio){ MUS.audio.pause(); MUS.audio = null; }
+  if(MUS.timer){ clearInterval(MUS.timer); MUS.timer = null; }
+  if(MUS.ctx){ MUS.ctx.close().catch(()=>{}); MUS.ctx = null; MUS.master = null; }
+  pintarBotonMusica();
+}
+function pianoIniciar(vol){
+  const AC = window.AudioContext || window.webkitAudioContext; if(!AC){ MUS.sonando = false; return; }
+  const ctx = new AC(); MUS.ctx = ctx;
+  const master = ctx.createGain(); master.gain.value = 0; MUS.master = master;
+  const filtro = ctx.createBiquadFilter(); filtro.type = "lowpass"; filtro.frequency.value = 2400;
+  const eco = ctx.createDelay(); eco.delayTime.value = 0.34; const retro = ctx.createGain(); retro.gain.value = 0.3; const mezcla = ctx.createGain(); mezcla.gain.value = 0.22;
+  filtro.connect(master); filtro.connect(eco); eco.connect(retro); retro.connect(eco); eco.connect(mezcla); mezcla.connect(master); master.connect(ctx.destination);
+  volumenMusica(vol);
+  const nota = (midi, t, dur, fuerza) => {
+    const f = 440 * Math.pow(2, (midi - 69) / 12);
+    [[1,"triangle",1],[2,"sine",0.32],[3,"sine",0.1],[4,"sine",0.04]].forEach(([m, tipo, a]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = tipo; o.frequency.value = f * m;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(fuerza * a, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0006, t + dur);
+      o.connect(g); g.connect(filtro); o.start(t); o.stop(t + dur + 0.05);
+    });
+  };
+  // Progresión suave: Do - La menor - Fa - Sol (16 compases con melodía tranquila)
+  const acordes = [[48,55,60,64,67,72],[45,52,57,60,64,69],[41,48,53,57,60,65],[43,50,55,59,62,67]];
+  const melodia = [76,74,72,74, 72,71,69,67, 69,72,74,77, 76,74,71,74, 79,77,76,74, 72,74,76,72, 74,72,69,71, 72,null,67,null];
+  const patron = [0,2,3,4,5,4,3,2], beat = 60 / 70;
+  let paso = 0, sig = ctx.currentTime + 0.15;
+  MUS.timer = setInterval(() => {
+    while(sig < ctx.currentTime + 0.7){
+      const compas = Math.floor(paso / 8) % 8, sub = paso % 8, ac = acordes[compas % 4];
+      if(sub === 0) nota(ac[0] - 12, sig, 3.2, 0.12);
+      nota(ac[patron[sub]], sig, 2.2, 0.075);
+      if(sub % 2 === 0){ const m = melodia[(Math.floor(paso / 2)) % melodia.length]; if(m) nota(m, sig, 2.8, 0.13); }
+      paso++; sig += beat / 2;
+    }
+  }, 120);
+}
+$("btnMusica").onclick = e => { e.stopPropagation(); if(MUS.sonando){ detenerMusica(); guardarPref(true); } else { guardarPref(false); iniciarMusica(); } };
+document.addEventListener("pointerdown", function primerToque(e){
+  if(e.target.closest("#btnMusica")) return;
+  document.removeEventListener("pointerdown", primerToque);
+  if(MUS.cfg && MUS.cfg.activa && !prefMusica() && vista !== "panel" && vista !== "soporte") iniciarMusica();
+});
 
 /* ================= Tienda ================= */
 let CAT = null, fecha = null, carrito = {}, horaSel = "";
@@ -565,7 +842,7 @@ async function cargarTienda(silencioso){
   $("tiendaCargando").classList.add("oculto");
   if(!r.ok){ $("tiendaError").textContent = r.error || "No se pudieron cargar los productos."; $("tiendaError").classList.remove("oculto"); return; }
   $("tiendaError").classList.add("oculto");
-  CAT = r; aplicarTextos(r.textos);
+  CAT = r; aplicarTextos(r.textos); if(r.musica) configurarMusica(r.musica);
   $("tiendaContenido").classList.remove("oculto");
   if(fecha) Object.keys(carrito).forEach(id => { const q = maxPedir(id); if(carrito[id] > q){ if(q>0) carrito[id]=q; else delete carrito[id]; } });
   pintarTienda();
@@ -584,13 +861,14 @@ function pintarTienda(){
   $("horario").textContent = !fecha ? "👆 Toca el día en que quieres recoger tu pedido."
     : `Recoges tu pedido el ${horarioTxt(CAT, fecha)}.` + (fecha===CAT.hoy && dSel.lim && RG().extraActivo ? (permiteExtra(fecha) ? ` Sobrepedidos para hoy hasta las ${hora12(dSel.lim)}.` : ` Ya pasó la hora para sobrepedidos de hoy (${hora12(dSel.lim)}).`) : "");
 
-  $("catalogo").innerHTML = CAT.productos.map(p => {
+  const acentos = ["var(--c-rojo)","var(--c-verde)","var(--c-dorado)","var(--rosa)","var(--c-morado)","var(--c-azul)"];
+  $("catalogo").innerHTML = CAT.productos.map((p, n) => {
     const q = fecha ? quedan(fecha,p.id) : 0, c = carrito[p.id]||0, libres = q - c;
-    return `<article class="pan">
+    return `<article class="pan ${c?"en-carrito":""}" style="--acento:${acentos[n % acentos.length]}">
       ${artePan(p)}
       <h3>${esc(p.nombre)}</h3><p>${esc(p.desc)}</p>
       <div class="pan-pie"><span class="precio">${dinero(p.precio)}</span>
-        <span class="quedan ${libres<=5?"pocas":""}">${!fecha?"Elige un día":libres<=0&&c<maxPedir(p.id)?"Sobre pedido":q===0?"Agotado":"Quedan "+libres}</span></div>
+        ${etiquetaQuedan(p.id, q, c)}</div>
       <div class="contador">
         <button aria-label="Quitar ${esc(p.nombre)}" data-menos="${p.id}" ${c===0?"disabled":""}>−</button>
         <span>${c}</span>
@@ -632,19 +910,15 @@ function pintarTienda(){
   const ef = document.querySelector('input[value="EFECTIVO"]');
   ef.disabled = false; $("opEf").classList.remove("apagada");
   const tope = topeEfectivo();
-  $("efNota").textContent = tope > 0 && fecha ? `Apartas tu pedido y pagas en el local. Desde ${dinero(tope + 1)}${haySobrepedido()?" en sobrepedidos":""}, te lo confirmamos por WhatsApp.` : "Apartas tu pedido y pagas en el local.";
+  $("efNota").textContent = tope > 0 && fecha ? `Apartas tu pedido y pagas en el local. En compras mayores a ${dinero(tope)}, te lo confirmamos por WhatsApp.` : "Apartas tu pedido y pagas en el local.";
   actualizarAvisoPago();
   $("btnPedir").disabled = !it.length;
-  activarVideos();
+  activarVideos(); cargarImagenesCompletas();
 }
 $("hora").onchange = e => { horaSel = e.target.value; };
-/* Monto máximo en efectivo sin confirmar: sobrepedidos usan su propio monto; para hoy normal no hay tope */
+/* Monto a partir del cual el pago en efectivo se confirma por WhatsApp (igual para cualquier día) */
 const haySobrepedido = () => excede();
-function topeEfectivo(){
-  if(!fecha) return 0;
-  if(haySobrepedido()) return CAT.efectivoMaxSobre || 0;
-  return fecha !== CAT.hoy ? (CAT.efectivoMax || 0) : 0;
-}
+const topeEfectivo = () => fecha ? (CAT.efectivoMax || 0) : 0;
 const efectivoPorConfirmar = () => { const tope = topeEfectivo(), m = document.querySelector('input[name="pago"]:checked'); return m && m.value==="EFECTIVO" && tope > 0 && totalC() > tope; };
 function actualizarAvisoPago(){
   const av = $("avisoHoy"), partes = [];
@@ -653,6 +927,16 @@ function actualizarAvisoPago(){
   av.textContent = partes.join(" "); av.classList.toggle("oculto", !partes.length);
 }
 document.querySelectorAll('input[name="pago"]').forEach(r => r.addEventListener("change", () => CAT && actualizarAvisoPago()));
+/* Cuántas quedan, contando las piezas extra (sobre pedido) que el dueño puede fabricar ese día */
+function etiquetaQuedan(id, q, c){
+  if(!fecha) return `<span class="quedan">Elige un día</span>`;
+  const tope = maxPedir(id), restan = Math.max(0, tope - c), conExtra = tope > q;
+  let txt;
+  if(c < q) txt = `Quedan ${q - c}`;                          // todavía hay piezas normales
+  else if(conExtra) txt = `Sobre pedido · quedan ${restan}`;  // ya va sobre las piezas extra
+  else txt = q === 0 && c === 0 ? "Agotado" : `Quedan 0`;
+  return `<span class="quedan ${restan<=5?"pocas":""}">${txt}</span>`;
+}
 function mover(id,n){ if(!fecha) return; const c=(carrito[id]||0)+n; if(c<0) return;
   if(c>maxPedir(id)){ aviso(`Para ese día podemos hacer hasta ${maxPedir(id)} piezas de ${CAT.productos.find(p=>p.id===id).nombre}.`); return; }
   if(n>0 && RG().maxPiezas>0 && piezasCarrito() >= RG().maxPiezas){ aviso(`Puedes pedir hasta ${RG().maxPiezas} piezas por pedido.`); return; } if(c) carrito[id]=c; else delete carrito[id]; pintarTienda(); }
@@ -859,7 +1143,7 @@ function cartelHTML(){
       <h2>¡Haz tu pedido!</h2>
       <p>Escanea con la cámara de tu celular, elige tus productos y paga como prefieras.</p>
       <div class="qr">${QR_SVG}</div>
-      <p><b>${esc(TEXTOS.titulo)}</b>${TEXTOS.direccion?`<br>📍 ${esc(TEXTOS.direccion)}`:""}</p>
+      <p><b>${esc(TEXTOS.titulo)}</b>${TEXTOS.direccion && TEXTOS.ubicacionActiva!==false?`<br>📍 ${esc(TEXTOS.direccion)}`:""}</p>
       <p class="url">${PAGINA}</p>
     </div>`;
 }
@@ -1046,7 +1330,7 @@ async function cargarPanel(){
   if(!PANEL) $("panel").innerHTML = `<div class="cargando">Cargando…</div>`;
   const r = await adminApi({accion:"panel"});
   if(!r.ok){ $("panel").innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return; }
-  PANEL = r; aplicarTextos(r.textos);
+  PANEL = r; aplicarTextos(r.textos); if(r.musica) configurarMusica(r.musica);
   const ins = $("insSoporte"); ins.textContent = r.sinLeer; ins.classList.toggle("oculto", !r.sinLeer);
   const nc = r.pedidos.filter(o => o.cierre==="SI" || o.estado==="REEMBOLSO_PENDIENTE").length, ic = $("insCierre");
   ic.textContent = nc; ic.classList.toggle("oculto", !nc);
@@ -1074,6 +1358,7 @@ const inv = (f,pid) => { const d = diaDe(PANEL,f); return d && d.inv[pid] ? d.in
 const porHora = (a,b) => (a.hora_recoger||"99").localeCompare(b.hora_recoger||"99");
 
 function acciones(o){
+  if(o.archivado) return `<small style="color:var(--tenue)">Archivado</small>`;
   const b = (acc, txt, clase="") => `<button class="btn btn-chico ${clase}" data-accion="${acc}" data-pedido="${o.pedido}">${txt}</button>`;
   const l = (href, txt) => `<a class="btn btn-wa btn-chico" href="${href}" target="_blank" rel="noopener">${txt}</a>`;
   let a = "";
@@ -1103,7 +1388,7 @@ function acciones(o){
 function elegirDia(o){
   return new Promise(resolver => {
     const dias = PANEL.dias.filter(d => d.abre && d.fecha >= PANEL.hoy && d.fecha !== o.fecha);
-    if(!dias.length){ alert("No tienes otro día abierto. Abre uno primero en Días que abro."); return resolver(null); }
+    if(!dias.length){ alert("No tienes otro día abierto. Abre uno primero en Calendario y horarios."); return resolver(null); }
     $("modalTitulo").textContent = `Cambiar de día el pedido ${o.pedido}`;
     $("modalTexto").innerHTML = `Ahora es para el <b>${etq(o.fecha)}</b>. ¿Para qué día lo pasamos?<label class="campo" style="margin-top:10px"><span>Nuevo día</span><select id="nuevoDia">${dias.map(d=>`<option value="${d.fecha}">${etq(d.fecha)}</option>`).join("")}</select></label>`;
     $("modalBotones").innerHTML = `<button class="btn" id="mdOk">Cambiar de día</button><button class="btn btn-gris" id="mdNo">Cancelar</button>`;
@@ -1174,18 +1459,18 @@ function pintarPanel(){
         <div class="cifra">Pedidos para hoy<b>${deHoy.length}</b>${pz(deHoy)} piezas</div>
         <div class="cifra">Pedidos para mañana<b>${deMan.length}</b>${pz(deMan)} piezas</div>
         <div class="cifra verde">Cobrado en línea<b>${dinero(cobrado)}</b>Pagos confirmados y entregas</div>
-        <div class="cifra verde">Mostrador hoy<b>${dinero(ventaMostrador(hoy))}</b>Se captura en Producción</div>
+        <div class="cifra verde">Mostrador hoy<b>${dinero(ventaMostrador(hoy))}</b>Se captura en Inventario</div>
         <div class="cifra">Efectivo por cobrar<b>${dinero(efectivo)}</b>Pagan al recoger</div>
         <div class="cifra alerta">Por verificar<b>${rev}</b>Ya mandaron su folio</div>
         <div class="cifra alerta">Pagos pendientes<b>${sin}</b>Transferencia o Mercado Pago</div>
         <div class="cifra alerta">Efectivo por confirmar<b>${conf}</b>Pedidos arriba de tu monto</div>
-        ${PANEL.pedidos.some(o=>o.estado==="REEMBOLSO_PENDIENTE")?`<div class="cifra alerta">Devoluciones pendientes<b>${dinero(PANEL.pedidos.filter(o=>o.estado==="REEMBOLSO_PENDIENTE").reduce((s,o)=>s+o.total,0))}</b>Ver en Cierre de emergencia</div>`:""}
+        ${PANEL.pedidos.some(o=>o.estado==="REEMBOLSO_PENDIENTE")?`<div class="cifra alerta">Devoluciones pendientes<b>${dinero(PANEL.pedidos.filter(o=>o.estado==="REEMBOLSO_PENDIENTE").reduce((s,o)=>s+o.total,0))}</b>Ver en Cierres y devoluciones</div>`:""}
       </div>
       <div class="tarjeta"><h3>Pedidos de hoy (por hora)</h3>${tablaPedidos(PANEL.pedidos.filter(o=>o.fecha===hoy && o.estado!=="CANCELADO").sort(porHora),"Todavía no hay pedidos para hoy.")}</div>
       <div class="tarjeta"><h3>Al cerrar el día</h3>
         <p>Si alguien de <b>efectivo al recoger</b> no pasó, márcalo con <b>No pasó</b> y esas piezas vuelven a estar disponibles. Si alguien que <b>ya pagó</b> no pasó, usa <b>Cambiar de día</b> y eliges a qué día se lo pasas.</p></div>
       <div class="tarjeta"><h3>Limpiar historial de la pantalla</h3>
-        <p>Quita del panel los pedidos ya entregados, cancelados o de días pasados, para empezar limpio. Los pedidos pendientes de hoy en adelante se quedan. <b>No se borra nada de tu Google Sheets</b> y puedes seguir descargando el PDF de cualquier día en <b>Reportes PDF</b>.</p>
+        <p>Quita del panel los pedidos ya entregados, cancelados o de días pasados, para empezar limpio. Los pedidos pendientes de hoy en adelante se quedan. <b>No se borra nada de tu Google Sheets</b> y puedes seguir descargando el PDF de cualquier día en <b>Reportes</b>.</p>
         <div class="acciones"><button class="btn btn-sec" id="btnLimpiar">Limpiar historial</button>
         ${PANEL.archivados?`<button class="btn btn-gris" id="btnMostrarTodo">Mostrar todo otra vez (${PANEL.archivados} ocultos)</button>`:""}</div></div>`;
     $("btnLimpiar").onclick = () => { if(confirm("¿Limpiar el historial de la pantalla? Los pedidos terminados y de días pasados se ocultan del panel, pero se quedan guardados en tu Google Sheets y en los reportes PDF.")) hacer({accion:"archivar"}, "Historial limpio. Todo sigue guardado en tu Google Sheets."); };
@@ -1226,13 +1511,24 @@ function pintarPanel(){
       });
       return;
     }
+    if(!(DIAS_VENTA && DIAS_VENTA.panel===PANEL)){
+      P.innerHTML = `<div class="tarjeta"><div class="cargando">Cargando días…</div></div>`;
+      adminApi({accion:"diasConVentas"}).then(r => { DIAS_VENTA = {panel:PANEL, dias: r.ok ? r.dias : []}; if(pest==="pedidos") pintarPanel(); });
+      return;
+    }
     const base = filtroFecha ? DIA_CACHE.pedidos : PANEL.pedidos;
+    // Días para elegir: los que abres (próximos) y los que tuvieron ventas
+    const info = {}; DIAS_VENTA.dias.forEach(d => info[d.fecha] = d);
+    const fechasLista = [...new Set([...PANEL.dias.filter(d => d.abre).map(d => d.fecha), ...DIAS_VENTA.dias.map(d => d.fecha)])].sort((a,b) => b.localeCompare(a));
     const lista = [...base].filter(o => filtro==="TODOS" || o.estado===filtro).sort(filtroFecha ? porHora : (a,b) => b.creado - a.creado);
     const validos = lista.filter(o => !["CANCELADO","NO_PASO","REEMBOLSADO"].includes(o.estado));
     const man = (PANEL.dias[1]||{}).fecha;
     P.innerHTML = `<div class="tarjeta"><h3>Todos los pedidos</h3>
       <div class="fila-filtro">
-        <label class="campo"><span>Día</span><input type="date" id="selFecha" value="${filtroFecha}"></label>
+        <label class="campo"><span>Día</span><select id="selFecha">
+          <option value="">Todos los días</option>
+          ${fechasLista.map(f => `<option value="${f}" ${f===filtroFecha?"selected":""}>${etq(f)}${info[f]?` · ${info[f].pedidos} pedido${info[f].pedidos===1?"":"s"}`:" · sin pedidos"}</option>`).join("")}
+        </select></label>
         <div class="acciones">
           <button class="btn btn-chico ${filtroFecha===PANEL.hoy?"":"btn-sec"}" data-fdia="${PANEL.hoy}">Hoy</button>
           ${man?`<button class="btn btn-chico ${filtroFecha===man?"":"btn-sec"}" data-fdia="${man}">Mañana</button>`:""}
@@ -1274,7 +1570,7 @@ function pintarPanel(){
       ${PANEL.productos.map(p=>`<tr><td>${esc(p.nombre)}</td>${semana.map(f=>{ const i = inv(f,p.id); return `<td class="${i.quedan<=0?"lleno":""}">${i.apartadas} / ${i.voy}</td>`; }).join("")}</tr>`).join("")}
       </tbody></table></div></div>
 
-      <div class="tarjeta"><h3>Producción y existencias del día</h3>
+      <div class="tarjeta"><h3>Inventario del día</h3>
       <p><b>Puedo producir</b> es tu tope del día según tu material o ingredientes; la tienda no deja apartar más. Cada día es independiente: lo de mañana no se descuenta de hoy.<br>Puedo producir − pedidos en línea − vendidas en mostrador = quedan.</p>
       ${selectorDia()}
       ${diaSel?`<div class="tabla-scroll"><table class="datos" style="min-width:620px"><thead><tr><th>Producto</th><th>Puedo producir</th><th>Pedidos en línea</th><th>Vendidas en mostrador</th><th>Quedan</th></tr></thead><tbody>
@@ -1287,7 +1583,7 @@ function pintarPanel(){
       <div class="acciones" style="margin-top:12px">
         <button class="btn" id="btnGuardarEx">Guardar este día</button>
         <button class="btn btn-sec" id="btnCopiarDias">Usar estas cantidades en los próximos días que abro</button>
-      </div>`:`<p class="vacio">No hay días abiertos. Márcalos en Días que abro.</p>`}</div>`;
+      </div>`:`<p class="vacio">No hay días abiertos. Márcalos en Calendario y horarios.</p>`}</div>`;
     const leerFilas = () => PANEL.productos.map(p => ({pid:p.id, voy:P.querySelector(`[data-voy="${p.id}"]`).value, mostrador:P.querySelector(`[data-mos="${p.id}"]`).value}));
     P.querySelectorAll("[data-voy],[data-mos]").forEach(el => el.oninput = () => PANEL.productos.forEach(p => {
       const v = +P.querySelector(`[data-voy="${p.id}"]`).value||0, m = +P.querySelector(`[data-mos="${p.id}"]`).value||0;
@@ -1314,7 +1610,7 @@ function pintarPanel(){
           <div class="ancho"><button class="btn" id="btnNuevo">Agregar producto</button></div>
         </div></div>
       <div class="tarjeta"><h3>Mis productos</h3>
-        <p>Cambia nombre, precio o descripción y da clic en <b>Guardar cambios</b>. Para que deje de salir en la tienda por un tiempo, quítale la palomita de <b>Se vende</b>. Si ya no lo vas a hacer nunca, usa <b>Borrar</b>: tus pedidos viejos lo seguirán mostrando con su nombre.<br>🎬 Puedes subir un <b>video corto de máximo 8 segundos</b>: en la tienda se reproduce solo y sin sonido cuando el cliente llega a ese producto. Si también tiene foto, la foto sale como portada.</p>
+        <p>Cambia nombre, precio o descripción y da clic en <b>Guardar cambios</b>. Para que deje de salir en la tienda por un tiempo, quítale la palomita de <b>Se vende</b>. Si ya no lo vas a hacer nunca, usa <b>Borrar</b>: tus pedidos viejos lo seguirán mostrando con su nombre.<br>🎬 Puedes subir un <b>video corto de máximo 8 segundos</b>: en la tienda se reproduce solo y silenciado cuando el cliente llega a ese producto. Si el video trae sonido, puedes activarlo con <b>Activar audio</b> y el cliente lo escucha tocando 🔊. Si también tiene foto, la foto sale como portada.</p>
         <div class="productos-lista">${lista.map(p => `<div class="prod ${p.activo?"":"apagado"}">
           ${artePan(p)}
           <label class="campo"><span>Nombre</span><input id="pn_${p.id}" value="${esc(p.nombre)}"></label>
@@ -1323,10 +1619,11 @@ function pintarPanel(){
           <label style="display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:800"><input type="checkbox" id="pa_${p.id}" ${p.activo?"checked":""}> Se vende</label>
           <div class="acciones">
             <button class="btn btn-chico" data-guardar="${p.id}">Guardar cambios</button>
-            <span class="btn btn-sec btn-chico foto-btn">${p.foto?"Cambiar foto":"Subir foto"}<input type="file" accept="image/*" data-foto="${p.id}" aria-label="Foto de ${esc(p.nombre)}"></span>
+            <span class="btn btn-sec btn-chico foto-btn">${p.foto?"Cambiar imagen":"Subir imagen (JPG, PNG o GIF)"}<input type="file" accept="image/jpeg,image/png,image/gif" data-foto="${p.id}" aria-label="Foto de ${esc(p.nombre)}"></span>
             ${p.foto?`<button class="btn btn-gris btn-chico" data-quitarfoto="${p.id}">Quitar foto</button>`:""}
             <span class="btn btn-sec btn-chico foto-btn">${p.video?"Cambiar video":"Subir video (máx. 8 s)"}<input type="file" accept="video/*" data-videoin="${p.id}" aria-label="Video de ${esc(p.nombre)}"></span>
             ${p.video?`<button class="btn btn-gris btn-chico" data-quitarvideo="${p.id}">Quitar video</button>`:""}
+            ${p.video ? (p.videoAudio ? `<button class="btn btn-chico ${p.videoAudio==="SI"?"btn-gris":"btn-verde"}" data-vaudio="${p.id}" data-on="${p.videoAudio==="SI"?"0":"1"}">${p.videoAudio==="SI"?"🔇 Silenciar audio":"🔊 Activar audio"}</button>` : `<small style="align-self:center;color:var(--tenue)">🔇 Video sin audio</small>`) : ""}
             <button class="btn btn-gris btn-chico" data-borrar="${p.id}">Borrar</button>
           </div></div>`).join("") || `<p class="vacio">No tienes productos. Agrega el primero arriba.</p>`}</div></div>`;
     $("btnNuevo").onclick = () => {
@@ -1345,7 +1642,7 @@ function pintarPanel(){
     P.querySelectorAll("[data-foto]").forEach(inp => inp.onchange = async () => {
       const archivo = inp.files[0]; if(!archivo) return;
       inp.parentNode.firstChild.textContent = "Subiendo…";
-      try{ const datos = await reducirFoto(archivo); await hacer({accion:"foto", pid:inp.dataset.foto, datos}, "Foto guardada. Ya se ve en la tienda."); }
+      try{ const im = await prepararImagen(archivo); await hacer({accion:"foto", pid:inp.dataset.foto, datos:im.datos, mime:im.mime}, "Imagen guardada. Ya se ve en la tienda."); }
       catch(e){ alert(e.message || "No se pudo leer esa foto. Prueba con otra."); pintarPanel(); }
     });
     P.querySelectorAll("[data-videoin]").forEach(inp => inp.onchange = async () => {
@@ -1354,9 +1651,10 @@ function pintarPanel(){
       try{
         const v = await reducirVideo(archivo);
         inp.parentNode.firstChild.textContent = "Subiendo…";
-        await hacer({accion:"subirVideo", pid:inp.dataset.videoin, datos:v.datos, mime:v.mime}, "Video guardado. Ya se ve en la tienda.");
+        await hacer({accion:"subirVideo", pid:inp.dataset.videoin, datos:v.datos, mime:v.mime, conAudio:v.conAudio}, v.conAudio ? "Video guardado (silenciado). Si quieres que se escuche, usa Activar audio." : "Video guardado. Ya se ve en la tienda.");
       }catch(e){ alert(e.message || "No se pudo subir el video."); pintarPanel(); }
     });
+    P.querySelectorAll("[data-vaudio]").forEach(b => b.onclick = () => hacer({accion:"videoAudio", pid:b.dataset.vaudio, activo:b.dataset.on==="1"}, b.dataset.on==="1" ? "Audio activado: tus clientes lo escuchan tocando 🔊." : "Video silenciado."));
     P.querySelectorAll("[data-quitarvideo]").forEach(b => b.onclick = () => {
       if(confirm("¿Quitar el video de este producto?")) hacer({accion:"quitarVideo", pid:b.dataset.quitarvideo}, "Video quitado.");
     });
@@ -1367,7 +1665,7 @@ function pintarPanel(){
   }
 
   if(pest==="calendario"){
-    P.innerHTML = `<div class="tarjeta"><h3>Días que abro</h3>
+    P.innerHTML = `<div class="tarjeta"><h3>Calendario y horarios</h3>
       <p>Los días cerrados no aparecen en la tienda. Los clientes solo pueden elegir una hora para recoger dentro de este horario. <b>Sobrepedidos hasta</b>: para ese mismo día, las piezas extra solo se pueden pedir antes de esa hora.</p>
       <div class="tabla-scroll"><table class="datos" style="min-width:640px"><thead><tr><th>Día</th><th>¿Abro?</th><th>Abre</th><th>Cierra</th><th>Sobrepedidos hasta</th></tr></thead><tbody>
       ${PANEL.dias.map(d => `<tr><td>${etq(d.fecha)}</td>
@@ -1405,7 +1703,7 @@ function pintarPanel(){
     const bc = $("btnCerrarDia"); if(bc) bc.onclick = () => {
       const f = $("diaCierre").value, n = PANEL.pedidos.filter(o => o.fecha===f && ["ESPERA","REVISAR","ESPERA_MP","LOCAL","PAGADO","RECHAZADO"].includes(o.estado)).length;
       const otros = PANEL.dias.filter(d => d.abre && d.fecha > f).length;
-      if(confirm(`¿Cerrar el ${etq(f)}? Se quita de la tienda${n?` y ${n} pedido(s) quedarán marcados para avisarles`:""}.${otros?"":"\n\nOjo: no tienes otro día abierto después. Para pasar pedidos a otro día, primero abre uno en Días que abro."}`)) hacer({accion:"cerrarDia", fecha:f}, "Día cerrado. Avisa a tus clientes desde esta pantalla.");
+      if(confirm(`¿Cerrar el ${etq(f)}? Se quita de la tienda${n?` y ${n} pedido(s) quedarán marcados para avisarles`:""}.${otros?"":"\n\nOjo: no tienes otro día abierto después. Para pasar pedidos a otro día, primero abre uno en Calendario y horarios."}`)) hacer({accion:"cerrarDia", fecha:f}, "Día cerrado. Avisa a tus clientes desde esta pantalla.");
     };
     P.querySelectorAll("[data-reabrir]").forEach(b => b.onclick = () => { if(confirm(`¿Reabrir el ${etq(b.dataset.reabrir)}? Los pedidos que sigan pendientes vuelven a la normalidad.`)) hacer({accion:"cerrarDia", fecha:b.dataset.reabrir, reabrir:true}, "Día reabierto."); });
   }
@@ -1428,9 +1726,8 @@ function pintarPanel(){
       <p class="ayuda">${a.mpActivo?"✅ Activo (por ahora en modo prueba: la pantalla de pago es simulada y no cobra).":"Apagado: tus clientes ven “Próximamente”."}</p>
       <label class="campo"><span>Mercado Pago disponible en compras desde ($)</span><input id="mpMin" type="number" min="0" inputmode="numeric" value="${a.mpMinimo}"></label>
       <p class="ayuda">En compras menores aparece apagado. La comisión la absorbes tú: el cliente siempre paga el precio normal.</p>
-      <label class="campo"><span>Pedidos para otro día: efectivo sin confirmar hasta ($)</span><input id="efMax" type="number" min="0" inputmode="numeric" value="${a.efectivoMax}"></label>
-      <label class="campo"><span>Sobrepedidos: efectivo sin confirmar hasta ($)</span><input id="efMaxSobre" type="number" min="0" inputmode="numeric" value="${a.efectivoMaxSobre}"></label>
-      <p class="ayuda">Si el pedido pasa de esa cantidad y el cliente elige efectivo, le aparece tu mensaje: puede seguir con efectivo y su pedido queda en espera hasta que tú le confirmes por WhatsApp, o elegir transferencia, DiMo o Mercado Pago para que quede confirmado de una vez. Pon 0 para no pedir confirmación. Para pedidos normales de hoy, el efectivo nunca pide confirmación.</p>
+      <label class="campo"><span>Pago en efectivo: compras mayores a ($) se confirman por WhatsApp</span><input id="efMax" type="number" min="0" inputmode="numeric" value="${a.efectivoMax}"></label>
+      <p class="ayuda">Aplica para cualquier día. Si la compra pasa de esta cantidad y el cliente elige efectivo, le aparece tu mensaje con tres opciones: seguir con efectivo (su pedido queda en espera hasta que tú le confirmes por WhatsApp), pagar por transferencia o DiMo, o con Mercado Pago. Pon 0 para no pedir confirmación nunca.</p>
       <label class="campo"><span>Mensaje cuando eligen efectivo arriba de la cantidad</span><textarea id="avTexto" rows="3">${esc(a.textoAviso)}</textarea></label>
       <button class="btn" id="btnReglasPago">Guardar reglas de pago</button></div>
 
@@ -1448,14 +1745,14 @@ function pintarPanel(){
       <div class="acciones" style="margin-top:8px">
         <button class="btn" id="btnExDia">Guardar este día</button>
         <button class="btn btn-sec" id="btnExCopiar">Usar en los próximos días que abro</button>
-      </div>` : `<p class="vacio">No tienes días abiertos. Ábrelos en Días que abro.</p>`}
+      </div>` : `<p class="vacio">No tienes días abiertos. Ábrelos en Calendario y horarios.</p>`}
       <button class="btn btn-sec" id="btnExGeneral" style="margin-top:12px">Guardar casilla de sobrepedidos</button></div>`;
     $("btnCobro").onclick = () => {
       const clabe = soloDig($("cCla").value), cel = normalizaTel($("cCel").value);
       if(clabe.length!==18 || !cel){ alert("La CLABE debe tener 18 dígitos y el celular 10."); return; }
       hacer({accion:"cobro", titular:$("cTit").value.trim(), banco:$("cBan").value.trim(), clabe, cel}, "Datos de transferencia guardados.");
     };
-    $("btnReglasPago").onclick = () => hacer({accion:"ajustes", mpActivo:$("mpAct").checked, mpMinimo:$("mpMin").value, efectivoMax:$("efMax").value, efectivoMaxSobre:$("efMaxSobre").value, textoAviso:$("avTexto").value}, "Reglas de pago guardadas.");
+    $("btnReglasPago").onclick = () => hacer({accion:"ajustes", mpActivo:$("mpAct").checked, mpMinimo:$("mpMin").value, efectivoMax:$("efMax").value, textoAviso:$("avTexto").value}, "Reglas de pago guardadas.");
     $("btnExGeneral").onclick = () => hacer({accion:"ajustes", extraActivo:$("exAct").checked}, "Guardado.");
     const fx = $("exFecha"); if(fx) fx.onchange = () => { exDia = fx.value; pintarPanel(); };
     const extrasForm = () => Object.fromEntries([...P.querySelectorAll("[data-exp]")].map(i => [i.dataset.exp, i.value]));
@@ -1469,20 +1766,62 @@ function pintarPanel(){
   }
 
   if(pest==="textos"){
-    const t = PANEL.textos;
-    P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Textos de la página</h3>
-      <p>Cambia los títulos que ven tus clientes. Si vendes más cosas que pan, aquí lo ajustas.</p>
+    const t = PANEL.textos, m = PANEL.musica || {activa:true, volumen:35};
+    P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Configuración de la página</h3>
+      <p>Cambia los títulos y la imagen que ven tus clientes. Si vendes más cosas que pan, aquí lo ajustas.</p>
       <label class="campo"><span>Nombre del negocio</span><input id="xTit" value="${esc(t.titulo)}"></label>
       <label class="campo"><span>Frase principal (eslogan)</span><input id="xEsl" value="${esc(t.eslogan)}"></label>
       <label class="campo"><span>Texto debajo de la frase</span><textarea id="xSub" rows="2">${esc(t.subtitulo)}</textarea></label>
       <label class="campo"><span>Título de la sección de productos</span><input id="xPro" value="${esc(t.tituloProductos)}" placeholder="Ej. Nuestra promoción"></label>
+      <h3 style="margin-top:18px">Imagen principal</h3>
+      <p>Es la imagen grande junto a tu frase principal.</p>
+      <div class="portada-arte" style="max-width:260px">${t.portada?`<img src="${esc(t.portada)}" alt="Imagen principal" style="width:100%;height:100%;object-fit:cover">`:SVG.P01}</div>
+      <div class="acciones" style="margin-top:8px">
+        <span class="btn btn-sec btn-chico foto-btn">${t.portada?"Cambiar imagen":"Subir imagen"}<input type="file" accept="image/jpeg,image/png,image/gif" id="xPortada" aria-label="Imagen principal"></span>
+        ${t.portada?`<button class="btn btn-gris btn-chico" id="xQuitarPortada">Quitar imagen</button>`:""}
+      </div>
       <h3 style="margin-top:18px">Ubicación</h3>
       <p>Te recomiendo ponerla: así tus clientes saben a dónde ir por su pedido, y sale en el comprobante y en el cartel.</p>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:800;margin:8px 0"><input type="checkbox" id="xUbiAct" ${t.ubicacionActiva!==false?"checked":""}> Mostrar mi ubicación en la tienda</label>
+      <p class="ayuda">${t.ubicacionActiva!==false?"✅ Visible: sale el botón 📍 Ubicación, en el comprobante y en el cartel.":"Oculta: tus clientes no ven la ubicación. Tus datos se quedan guardados."}</p>
       <label class="campo"><span>Dirección</span><input id="xDir" value="${esc(t.direccion)}" placeholder="Ej. Calle Hidalgo 12, Centro, Pachuca"></label>
       <label class="campo"><span>Link de Google Maps (opcional)</span><input id="xMap" value="${esc(t.mapa)}" placeholder="https://maps.app.goo.gl/..."></label>
       <p class="ayuda">En Google Maps busca tu local, dale a Compartir y copia el enlace.</p>
-      <button class="btn" id="btnTextos">Guardar textos</button></div>`;
-    $("btnTextos").onclick = () => hacer({accion:"textos", titulo:$("xTit").value, eslogan:$("xEsl").value, subtitulo:$("xSub").value, tituloProductos:$("xPro").value, direccion:$("xDir").value, mapa:$("xMap").value}, "Textos guardados.");
+      <button class="btn" id="btnTextos">Guardar configuración</button></div>
+
+      <div class="tarjeta" style="max-width:620px"><h3>Música de fondo</h3>
+      <p>Una música suave para tus clientes mientras ven la tienda. Empieza cuando tocan la pantalla por primera vez, y la pueden pausar con el botón 🎵.</p>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:800;margin:8px 0"><input type="checkbox" id="mAct" ${m.activa?"checked":""}> Activar música de fondo</label>
+      <label class="campo"><span>Volumen: <b id="mVolTxt">${m.volumen}%</b></span><input type="range" min="0" max="100" step="5" id="mVol" value="${m.volumen}"></label>
+      <p class="aviso">${m.propia?`🎶 Sonando: <b>${esc(m.nombre||"Tu canción")}</b>`:"🎹 Sonando: <b>melodía de piano incluida</b> (original, sin derechos de autor)."}</p>
+      <div class="acciones">
+        <button class="btn btn-sec btn-chico" id="mProbar">${MUS.sonando?"⏸ Pausar":"▶ Escuchar"}</button>
+        <span class="btn btn-sec btn-chico foto-btn">Subir mi canción (MP3)<input type="file" accept="audio/*" id="mArchivo" aria-label="Subir canción"></span>
+        ${m.propia?`<button class="btn btn-gris btn-chico" id="mQuitar">Usar la melodía de piano incluida</button>`:""}
+      </div>
+      <p class="ayuda">Usa música libre de derechos o que tengas permiso de usar. Máximo 8 MB; mientras más corta, más rápido carga.</p>
+      <button class="btn" id="mGuardar" style="margin-top:8px">Guardar música</button></div>`;
+    $("btnTextos").onclick = () => hacer({accion:"textos", titulo:$("xTit").value, eslogan:$("xEsl").value, subtitulo:$("xSub").value, tituloProductos:$("xPro").value, direccion:$("xDir").value, mapa:$("xMap").value, ubicacionActiva:$("xUbiAct").checked}, "Configuración guardada.");
+    $("xPortada").onchange = async e => {
+      const f = e.target.files[0]; if(!f) return; e.target.parentNode.firstChild.textContent = "Subiendo…";
+      try{ const im = await prepararImagen(f); hacer({accion:"subirPortada", datos:im.datos, mime:im.mime}, "Imagen principal guardada."); }catch(err){ alert(err.message); pintarPanel(); }
+    };
+    const qp = $("xQuitarPortada"); if(qp) qp.onclick = () => { if(confirm("¿Quitar la imagen principal? Vuelve a salir el dibujo.")) hacer({accion:"quitarPortada"}, "Imagen quitada."); };
+    $("mVol").oninput = e => { $("mVolTxt").textContent = e.target.value + "%"; if(MUS.cfg) volumenMusica(+e.target.value); };
+    $("mProbar").onclick = () => {
+      if(MUS.sonando){ detenerMusica(); } else { iniciarMusica(Object.assign({}, m, {volumen:+$("mVol").value})); }
+      setTimeout(() => { const b = $("mProbar"); if(b) b.textContent = MUS.sonando ? "⏸ Pausar" : "▶ Escuchar"; }, 300);
+    };
+    $("mGuardar").onclick = () => hacer({accion:"musicaConfig", activa:$("mAct").checked, volumen:$("mVol").value}, "Música guardada.");
+    $("mArchivo").onchange = e => {
+      const f = e.target.files[0]; if(!f) return;
+      if(f.size > 8*1024*1024){ alert("La canción pesa más de 8 MB. Usa una más corta o en menor calidad."); return; }
+      e.target.parentNode.firstChild.textContent = "Subiendo…";
+      const fr = new FileReader();
+      fr.onload = () => { detenerMusica(); hacer({accion:"subirMusica", datos:String(fr.result).split(",")[1], mime:f.type || "audio/mpeg", nombre:f.name}, "Canción guardada. Así la escucharán tus clientes."); };
+      fr.readAsDataURL(f);
+    };
+    const mq = $("mQuitar"); if(mq) mq.onclick = () => { if(confirm("¿Quitar tu canción y volver a la melodía de piano incluida?")){ detenerMusica(); hacer({accion:"quitarMusica"}, "Ahora suena la melodía de piano incluida."); } };
   }
 
   if(pest==="reportes"){
@@ -1502,6 +1841,36 @@ function pintarPanel(){
         <button class="btn btn-sec" data-pdf="todo">Hoy y próximos días</button>
       </div></div>`;
     P.querySelectorAll("[data-pdf]").forEach(b => b.onclick = () => descargarPDF(b.dataset.pdf, b));
+  }
+
+  if(pest==="mantenimiento"){
+    const tiene = PANEL.ajustes && PANEL.ajustes.tieneClaveReset;
+    P.innerHTML = `<div class="tarjeta" style="max-width:620px"><h3>Contraseña de reinicio</h3>
+      <p>Por seguridad, para reiniciar la tienda se pide una contraseña aparte. Debe ser distinta a la del panel y tener al menos 6 caracteres.</p>
+      ${tiene?`<label class="campo"><span>Contraseña de reinicio actual</span><input type="password" id="rkActual" autocomplete="off"></label>`:`<p class="aviso">Todavía no tienes contraseña de reinicio. Establécela para poder reiniciar la tienda.</p>`}
+      <label class="campo"><span>Nueva contraseña de reinicio</span><input type="password" id="rkNueva" autocomplete="new-password"></label>
+      <label class="campo"><span>Repite la nueva contraseña</span><input type="password" id="rkRepite" autocomplete="new-password"></label>
+      <button class="btn" id="rkGuardar">${tiene?"Cambiar contraseña de reinicio":"Establecer contraseña de reinicio"}</button></div>
+
+      <div class="tarjeta peligro" style="max-width:620px"><h3>Reiniciar la tienda (empezar de cero)</h3>
+      <p><b>Se borra de la pantalla:</b> todos los pedidos, apartados, pagos pendientes, devoluciones y las ventas de mostrador.<br>
+      <b>Se conserva:</b> tus <b>reportes</b> (todo se guarda en un archivo dentro de tu Google Sheets), productos, fotos, videos, calendario, lo que puedes producir, reglas de venta, configuración y mensajes de soporte.</p>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:700;margin:8px 0"><input type="checkbox" id="rsNum"> Volver a empezar la numeración en PED-0001</label>
+      <label class="campo"><span>Contraseña de reinicio</span><input type="password" id="rsClave" autocomplete="off" ${tiene?"":"disabled"}></label>
+      <label class="campo"><span>Escribe BORRAR para confirmar</span><input id="rsConfirma" autocomplete="off" ${tiene?"":"disabled"}></label>
+      <button class="btn btn-peligro" id="rsBoton" ${tiene?"":"disabled"}>Reiniciar tienda</button></div>`;
+    $("rkGuardar").onclick = () => {
+      const n = $("rkNueva").value, r2 = $("rkRepite").value;
+      if(n.length < 6){ alert("La contraseña debe tener al menos 6 caracteres."); return; }
+      if(n !== r2){ alert("Las contraseñas no coinciden."); return; }
+      hacer({accion:"claveReset", actual: tiene ? $("rkActual").value : "", nueva:n}, "Contraseña de reinicio guardada. Anótala en un lugar seguro.");
+    };
+    $("rsBoton").onclick = async () => {
+      if($("rsConfirma").value.trim().toUpperCase() !== "BORRAR"){ alert("Escribe BORRAR para confirmar."); return; }
+      if(!confirm("¿Seguro que quieres reiniciar la tienda? Los pedidos y ventas se quitan de la pantalla (tus reportes se conservan).")) return;
+      const r = await hacer({accion:"resetear", claveReset:$("rsClave").value, reiniciarNumeracion:$("rsNum").checked});
+      if(r && r.ok){ DIAS_VENTA = null; DIA_CACHE = null; filtroFecha = ""; aviso(`Tienda reiniciada. Se archivaron ${r.pedidos} pedido(s); tus reportes se conservan.`); }
+    };
   }
 
   if(pest==="cartel"){
@@ -1536,7 +1905,7 @@ function reducirFoto(archivo){
   });
 }
 
-/* ================= Reportes PDF ================= */
+/* ================= Reportes ================= */
 function cargarScript(src){ return new Promise((ok, mal) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); }); }
 async function descargarPDF(rango, boton){
   const txt = boton.textContent; boton.disabled = true; boton.textContent = "Preparando PDF…";
