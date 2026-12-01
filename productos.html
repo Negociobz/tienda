@@ -205,6 +205,13 @@ textarea{width:100%;padding:9px 12px;border-radius:12px;border:2px solid var(--b
 .burbuja audio{display:block;width:230px;max-width:100%;margin-top:6px}
 .grabando{color:var(--alerta);font-weight:800}
 .chat-botones{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.emojis{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;background:var(--papel);border:2px solid var(--borde);border-radius:14px;padding:8px;margin-top:8px;max-height:190px;overflow-y:auto}
+.emojis button{border:0;background:none;font-size:1.45rem;line-height:1;padding:6px;border-radius:10px;cursor:pointer}
+.emojis button:hover,.emojis button:focus-visible{background:var(--rosa-suave)}
+.adjunto{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.adjunto .icono{font-size:1.6rem}
+.burbuja img.vista{display:block;max-width:240px;max-height:240px;border-radius:10px;margin-top:6px}
+.burbuja video.vista{display:block;max-width:260px;border-radius:10px;margin-top:6px}
 .compartir-botones{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .ubicacion{background:var(--papel);border-radius:14px;padding:12px 14px;box-shadow:var(--sombra);margin:10px 0}
 .insignia-roja{background:var(--rosa)}
@@ -285,6 +292,68 @@ header.cabeza{padding:14px 0 18px}
 .cartel{background:linear-gradient(135deg,var(--rosa),var(--c-rojo));box-shadow:0 18px 40px rgba(226,61,75,.3)}
 @media (max-width:840px){.portada{padding:22px 18px 26px}.dulce-1{display:none}.pan-arte.con-foto{height:170px}}
 @media (max-width:840px){.portada-arte{max-width:230px}}
+/* =================== CÓMODO EN CELULAR =================== */
+.barra-pedido{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  border:0;border-radius:18px;padding:14px 18px;font-weight:800;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--rosa),var(--c-rojo));box-shadow:0 10px 26px rgba(232,38,63,.45)}
+.barra-pedido b{background:rgba(255,255,255,.22);padding:4px 12px;border-radius:999px}
+@media (min-width:841px){ .barra-pedido{display:none} }
+.modal-caja{max-height:88vh;overflow-y:auto}
+@media (max-width:600px){
+  html, body{overflow-x:hidden}
+  .envoltura{padding:0 12px}
+  .papel-picado{height:30px}
+  header.cabeza{padding:8px 0 10px}
+  .barra{gap:8px}
+  .logo{font-size:1.15rem;gap:8px}
+  .logo svg{width:26px;height:26px}
+  .botones-barra{flex-wrap:nowrap;overflow-x:auto;width:100%;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .botones-barra::-webkit-scrollbar{display:none}
+  .botones-barra .btn{flex:0 0 auto;padding:8px 14px;font-size:.88rem}
+  .portada{padding:18px 16px 18px 22px;border-radius:24px;grid-template-columns:1fr auto;gap:10px;align-items:center}
+  .portada h1{font-size:1.45rem;line-height:1.15}
+  .portada h1::after{width:80px;height:6px;margin-top:8px}
+  .portada p{font-size:.92rem;margin:8px 0 0}
+  .sello{font-size:.75rem;padding:3px 10px;margin-bottom:6px}
+  .portada-escena, .portada-arte{max-width:110px;width:110px}
+  .portada-arte{border-width:4px}
+  .dulce-3{width:56px;height:56px;top:8px;right:-12px} .dulce-2{width:44px;height:44px;bottom:-14px}
+  .portada-escena{padding:0!important;margin:0!important}
+  .fechas{margin-top:18px}
+  .fechas h2, .diseño h2{font-size:1.2rem}
+  .paso-num-t{width:32px;height:32px;font-size:.95rem}
+  .chips{scroll-snap-type:x mandatory;gap:8px;margin:0 -12px;padding:4px 12px 10px}
+  .chip{scroll-snap-align:start;min-width:104px;padding:10px 12px;font-size:1rem}
+  .aviso{font-size:.9rem;padding:9px 12px}
+  .diseño{margin-top:10px;gap:16px}
+  .contador button{width:42px;height:42px;font-size:1.2rem}
+  .contador span{font-size:1.15rem}
+  .carrito{padding:0 14px 16px;border-radius:22px;scroll-margin-top:10px}
+  .carrito .total{font-size:1.3rem}
+  .campo input, .campo select, textarea{font-size:16px;padding:12px}
+  .opcion{padding:12px}
+  #btnPedir{padding:16px;font-size:1.1rem}
+  .caja{margin:14px auto;padding:18px;border-radius:22px}
+  .pago-cabeza{margin:-18px -18px 14px}
+  .pedido-grande{font-size:2.1rem}
+  .datos-banco div{font-size:.9rem}
+  .botones-barra .musica-btn{position:static;flex:0 0 auto;padding:8px 14px;font-size:.88rem;box-shadow:none;border-radius:999px}
+  body.con-barra .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body.con-barra footer{padding-bottom:90px}
+  .toast{left:12px;right:12px;max-width:none}
+  .modal{padding:10px}
+  .modal-caja{padding:18px}
+  .cartel{padding:20px}
+  .cartel .qr svg{width:200px;height:200px}
+  .compartir-botones .btn{flex:1 1 100%}
+}
+@media (max-width:380px){
+  .portada{grid-template-columns:1fr}
+  .portada-escena{display:none}
+  .catalogo{gap:10px}
+  .pan h3{font-size:.98rem}
+}
+@media (prefers-reduced-motion: reduce){ body.neon *, body.neon *::before, body.neon *::after{animation:none!important} }
+
 @media (max-width:560px){
   .catalogo{grid-template-columns:1fr 1fr;gap:12px}
   .pan{padding:8px 8px 12px;border-radius:20px}
@@ -303,7 +372,7 @@ header.cabeza{padding:14px 0 18px}
 .lleno{color:var(--alerta);font-weight:800}
 </style>
 </head>
-<body>
+<body class="neon">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -318,6 +387,10 @@ header.cabeza{padding:14px 0 18px}
       <path d="M50 50m0-6a6 6 0 1 1-6 6 12 12 0 0 1 12-12 18 18 0 0 1 18 18 24 24 0 0 1-24 24 30 30 0 0 1-30-30 36 36 0 0 1 36-36 42 42 0 0 1 42 42" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
       <circle cx="36" cy="30" r="9" fill="#fff" opacity=".3"/>
     </symbol>
+<symbol id="paleta-menta" viewBox="0 0 120 200"><rect x="56.5" y="100" width="7" height="98" rx="3.5" fill="#F4E7D1"/><rect x="58" y="100" width="2" height="98" fill="#fff" opacity=".6"/><g><circle cx="60" cy="60" r="54" fill="#fff"/><g fill="#E8263F"><path d="M60 60 Q86.0 45.0 114.0 60.0 A54 54 0 0 1 108.5 83.7 Q86.0 60.9 60 60Z"/><path d="M60 60 Q89.0 67.8 98.2 98.2 A54 54 0 0 1 77.6 111.1 Q77.7 79.0 60 60Z"/><path d="M60 60 Q75.0 86.0 60.0 114.0 A54 54 0 0 1 36.3 108.5 Q59.1 86.0 60 60Z"/><path d="M60 60 Q52.2 89.0 21.8 98.2 A54 54 0 0 1 8.9 77.6 Q41.0 77.7 60 60Z"/><path d="M60 60 Q34.0 75.0 6.0 60.0 A54 54 0 0 1 11.5 36.3 Q34.0 59.1 60 60Z"/><path d="M60 60 Q31.0 52.2 21.8 21.8 A54 54 0 0 1 42.4 8.9 Q42.3 41.0 60 60Z"/><path d="M60 60 Q45.0 34.0 60.0 6.0 A54 54 0 0 1 83.7 11.5 Q60.9 34.0 60 60Z"/><path d="M60 60 Q67.8 31.0 98.2 21.8 A54 54 0 0 1 111.1 42.4 Q79.0 42.3 60 60Z"/></g><animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="14s" repeatCount="indefinite"/></g><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="42" cy="34" rx="16" ry="9" transform="rotate(-30 42 34)" fill="#fff" opacity=".55"/><g transform="translate(60 112)"><path d="M0 0 C-14 -14 -34 -12 -30 2 C-27 14 -10 8 0 0Z" fill="#D81E3A"/><path d="M0 0 C14 -14 34 -12 30 2 C27 14 10 8 0 0Z" fill="#D81E3A"/><path d="M-2 2 L-16 30 L-8 26 L-4 34 L2 4Z" fill="#B5122C"/><path d="M2 2 L16 30 L8 26 L4 34 L-2 4Z" fill="#B5122C"/><circle r="6" fill="#F23B55"/><path d="M-24 -4 C-18 -8 -10 -6 -6 -2" stroke="#FF8A9A" stroke-width="2" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="paleta-espiral" viewBox="0 0 120 200"><rect x="56.5" y="100" width="7" height="98" rx="3.5" fill="#F4E7D1"/><rect x="58" y="100" width="2" height="98" fill="#fff" opacity=".6"/><g><circle cx="60" cy="60" r="54" fill="#1E9B57"/><path d="M63.0 60.0 L63.2 60.4 L63.3 60.8 L63.4 61.3 L63.4 61.8 L63.4 62.3 L63.2 62.8 L63.0 63.4 L62.7 63.9 L62.3 64.4 L61.9 64.8 L61.3 65.2 L60.7 65.6 L60.1 65.8 L59.3 66.0 L58.6 66.1 L57.8 66.1 L57.0 66.0 L56.2 65.8 L55.4 65.4 L54.6 65.0 L53.8 64.4 L53.2 63.8 L52.6 63.0 L52.0 62.1 L51.6 61.2 L51.3 60.2 L51.2 59.1 L51.1 58.0 L51.2 56.9 L51.4 55.8 L51.8 54.7 L52.3 53.6 L53.0 52.6 L53.8 51.6 L54.8 50.7 L55.8 50.0 L57.0 49.3 L58.3 48.8 L59.6 48.5 L61.0 48.3 L62.4 48.3 L63.9 48.5 L65.3 48.8 L66.8 49.4 L68.1 50.1 L69.4 51.0 L70.6 52.0 L71.7 53.2 L72.6 54.6 L73.3 56.1 L73.9 57.7 L74.3 59.3 L74.5 61.1 L74.5 62.9 L74.3 64.6 L73.8 66.4 L73.1 68.1 L72.2 69.8 L71.1 71.3 L69.8 72.7 L68.3 74.0 L66.7 75.1 L64.9 76.0 L63.0 76.7 L61.0 77.2 L58.9 77.4 L56.8 77.3 L54.7 77.0 L52.6 76.5 L50.6 75.6 L48.6 74.6 L46.8 73.3 L45.1 71.7 L43.7 70.0 L42.4 68.0 L41.3 65.9 L40.6 63.7 L40.0 61.4 L39.8 59.0 L39.8 56.5 L40.2 54.1 L40.9 51.6 L41.8 49.3 L43.0 47.1 L44.5 45.0 L46.3 43.1 L48.3 41.4 L50.5 39.9 L53.0 38.7 L55.5 37.8 L58.2 37.2 L60.9 36.9 L63.7 37.0 L66.5 37.4 L69.2 38.1 L71.9 39.2 L74.4 40.6 L76.8 42.3 L79.0 44.3 L80.9 46.6 L82.5 49.1 L83.9 51.8 L84.9 54.7 L85.6 57.7 L85.9 60.7 L85.8 63.9 L85.4 67.0 L84.6 70.1 L83.4 73.0 L81.8 75.9 L79.9 78.5 L77.7 80.9 L75.2 83.1 L72.4 84.9 L69.4 86.5 L66.3 87.6 L62.9 88.4 L59.5 88.7 L56.0 88.7 L52.6 88.2 L49.2 87.3 L45.9 86.0 L42.7 84.3 L39.8 82.3 L37.1 79.8 L34.7 77.1 L32.7 74.0 L31.0 70.7 L29.7 67.2 L28.8 63.6 L28.4 59.8 L28.5 56.0 L28.9 52.2 L29.9 48.5 L31.3 44.9 L33.1 41.4 L35.4 38.2 L38.0 35.2 L41.0 32.6 L44.3 30.3 L47.9 28.5 L51.7 27.0 L55.7 26.1 L59.8 25.6 L63.9 25.6 L68.1 26.1 L72.2 27.1 L76.1 28.6 L79.9 30.6 L83.4 33.0 L86.6 35.8 L89.5 39.1 L92.0 42.7 L94.0 46.5 L95.6 50.6 L96.7 54.9 L97.2 59.4 L97.3 63.8 L96.8 68.3 L95.7 72.7 L94.1 77.0 L92.0 81.1 L89.4 84.9 L86.4 88.4 L82.9 91.6 L79.1 94.3 L74.9 96.5 L70.5 98.2 L65.9 99.4 L61.1 100.1 L56.3 100.1 L51.5 99.6 L46.7 98.5 L42.1 96.9 L37.7 94.6 L33.6 91.9 L29.8 88.7 L26.4 85.0 L23.5 80.9 L21.1 76.5 L19.2 71.7 L17.8 66.8 L17.1 61.7 L17.0 56.6 L17.5 51.4 L18.6 46.3 L20.4 41.4 L22.7 36.6 L25.6 32.2 L29.0 28.1 L32.9 24.5 L37.3 21.3 L42.0 18.7 L47.0 16.6 L52.2 15.1 L57.6 14.3 L63.1 14.1 L68.7 14.6 L74.1 15.8 L79.4 17.6 L84.4 20.0 L89.2 23.1 L93.5 26.7 L97.5 30.8 L100.9 35.4 L103.7 40.3 L106.0 45.6 L107.6 51.2 L108.5 56.9 L108.7 62.8 L108.3 68.6 L107.1 74.4 L105.2 80.0 L102.7 85.4 L99.5 90.5 L95.7 95.1 L91.4 99.3 L86.6 103.0 L81.4 106.1 L75.8 108.5" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><path d="M57.0 60.0 L56.8 59.6 L56.7 59.2 L56.6 58.7 L56.6 58.2 L56.6 57.7 L56.8 57.2 L57.0 56.6 L57.3 56.1 L57.7 55.6 L58.1 55.2 L58.7 54.8 L59.3 54.4 L59.9 54.2 L60.7 54.0 L61.4 53.9 L62.2 53.9 L63.0 54.0 L63.8 54.2 L64.6 54.6 L65.4 55.0 L66.2 55.6 L66.8 56.2 L67.4 57.0 L68.0 57.9 L68.4 58.8 L68.7 59.8 L68.8 60.9 L68.9 62.0 L68.8 63.1 L68.6 64.2 L68.2 65.3 L67.7 66.4 L67.0 67.4 L66.2 68.4 L65.2 69.3 L64.2 70.0 L63.0 70.7 L61.7 71.2 L60.4 71.5 L59.0 71.7 L57.6 71.7 L56.1 71.5 L54.7 71.2 L53.2 70.6 L51.9 69.9 L50.6 69.0 L49.4 68.0 L48.3 66.8 L47.4 65.4 L46.7 63.9 L46.1 62.3 L45.7 60.7 L45.5 58.9 L45.5 57.1 L45.7 55.4 L46.2 53.6 L46.9 51.9 L47.8 50.2 L48.9 48.7 L50.2 47.3 L51.7 46.0 L53.3 44.9 L55.1 44.0 L57.0 43.3 L59.0 42.8 L61.1 42.6 L63.2 42.7 L65.3 43.0 L67.4 43.5 L69.4 44.4 L71.4 45.4 L73.2 46.7 L74.9 48.3 L76.3 50.0 L77.6 52.0 L78.7 54.1 L79.4 56.3 L80.0 58.6 L80.2 61.0 L80.2 63.5 L79.8 65.9 L79.1 68.4 L78.2 70.7 L77.0 72.9 L75.5 75.0 L73.7 76.9 L71.7 78.6 L69.5 80.1 L67.0 81.3 L64.5 82.2 L61.8 82.8 L59.1 83.1 L56.3 83.0 L53.5 82.6 L50.8 81.9 L48.1 80.8 L45.6 79.4 L43.2 77.7 L41.0 75.7 L39.1 73.4 L37.5 70.9 L36.1 68.2 L35.1 65.3 L34.4 62.3 L34.1 59.3 L34.2 56.1 L34.6 53.0 L35.4 49.9 L36.6 47.0 L38.2 44.1 L40.1 41.5 L42.3 39.1 L44.8 36.9 L47.6 35.1 L50.6 33.5 L53.7 32.4 L57.1 31.6 L60.5 31.3 L64.0 31.3 L67.4 31.8 L70.8 32.7 L74.1 34.0 L77.3 35.7 L80.2 37.7 L82.9 40.2 L85.3 42.9 L87.3 46.0 L89.0 49.3 L90.3 52.8 L91.2 56.4 L91.6 60.2 L91.5 64.0 L91.1 67.8 L90.1 71.5 L88.7 75.1 L86.9 78.6 L84.6 81.8 L82.0 84.8 L79.0 87.4 L75.7 89.7 L72.1 91.5 L68.3 93.0 L64.3 93.9 L60.2 94.4 L56.1 94.4 L51.9 93.9 L47.8 92.9 L43.9 91.4 L40.1 89.4 L36.6 87.0 L33.4 84.2 L30.5 80.9 L28.0 77.3 L26.0 73.5 L24.4 69.4 L23.3 65.1 L22.8 60.6 L22.7 56.2 L23.2 51.7 L24.3 47.3 L25.9 43.0 L28.0 38.9 L30.6 35.1 L33.6 31.6 L37.1 28.4 L40.9 25.7 L45.1 23.5 L49.5 21.8 L54.1 20.6 L58.9 19.9 L63.7 19.9 L68.5 20.4 L73.3 21.5 L77.9 23.1 L82.3 25.4 L86.4 28.1 L90.2 31.3 L93.6 35.0 L96.5 39.1 L98.9 43.5 L100.8 48.3 L102.2 53.2 L102.9 58.3 L103.0 63.4 L102.5 68.6 L101.4 73.7 L99.6 78.6 L97.3 83.4 L94.4 87.8 L91.0 91.9 L87.1 95.5 L82.7 98.7 L78.0 101.3 L73.0 103.4 L67.8 104.9 L62.4 105.7 L56.9 105.9 L51.3 105.4 L45.9 104.2 L40.6 102.4 L35.6 100.0 L30.8 96.9 L26.5 93.3 L22.5 89.2 L19.1 84.6 L16.3 79.7 L14.0 74.4 L12.4 68.8 L11.5 63.1 L11.3 57.2 L11.7 51.4 L12.9 45.6 L14.8 40.0 L17.3 34.6 L20.5 29.5 L24.3 24.9 L28.6 20.7 L33.4 17.0 L38.6 13.9 L44.2 11.5" fill="none" stroke="#E8263F" stroke-width="4.4" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="10s" repeatCount="indefinite"/></g><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="42" cy="34" rx="16" ry="9" transform="rotate(-30 42 34)" fill="#fff" opacity=".55"/><g transform="translate(60 112)"><path d="M0 0 C-14 -14 -34 -12 -30 2 C-27 14 -10 8 0 0Z" fill="#D81E3A"/><path d="M0 0 C14 -14 34 -12 30 2 C27 14 10 8 0 0Z" fill="#D81E3A"/><path d="M-2 2 L-16 30 L-8 26 L-4 34 L2 4Z" fill="#B5122C"/><path d="M2 2 L16 30 L8 26 L4 34 L-2 4Z" fill="#B5122C"/><circle r="6" fill="#F23B55"/><path d="M-24 -4 C-18 -8 -10 -6 -6 -2" stroke="#FF8A9A" stroke-width="2" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="dulce-menta" viewBox="0 0 120 120"><g><circle cx="60" cy="60" r="54" fill="#fff"/><g fill="#E8263F"><path d="M60 60 Q86.0 45.0 114.0 60.0 A54 54 0 0 1 108.5 83.7 Q86.0 60.9 60 60Z"/><path d="M60 60 Q89.0 67.8 98.2 98.2 A54 54 0 0 1 77.6 111.1 Q77.7 79.0 60 60Z"/><path d="M60 60 Q75.0 86.0 60.0 114.0 A54 54 0 0 1 36.3 108.5 Q59.1 86.0 60 60Z"/><path d="M60 60 Q52.2 89.0 21.8 98.2 A54 54 0 0 1 8.9 77.6 Q41.0 77.7 60 60Z"/><path d="M60 60 Q34.0 75.0 6.0 60.0 A54 54 0 0 1 11.5 36.3 Q34.0 59.1 60 60Z"/><path d="M60 60 Q31.0 52.2 21.8 21.8 A54 54 0 0 1 42.4 8.9 Q42.3 41.0 60 60Z"/><path d="M60 60 Q45.0 34.0 60.0 6.0 A54 54 0 0 1 83.7 11.5 Q60.9 34.0 60 60Z"/><path d="M60 60 Q67.8 31.0 98.2 21.8 A54 54 0 0 1 111.1 42.4 Q79.0 42.3 60 60Z"/></g><animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="16s" repeatCount="indefinite"/></g><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="42" cy="34" rx="16" ry="9" transform="rotate(-30 42 34)" fill="#fff" opacity=".55"/></symbol>
+<symbol id="dulce-espiral" viewBox="0 0 120 120"><g><circle cx="60" cy="60" r="54" fill="#1E9B57"/><path d="M63.0 60.0 L63.2 60.4 L63.4 60.8 L63.5 61.2 L63.6 61.7 L63.5 62.3 L63.5 62.8 L63.3 63.3 L63.0 63.9 L62.7 64.4 L62.3 64.9 L61.8 65.3 L61.2 65.7 L60.6 66.1 L59.9 66.4 L59.2 66.5 L58.4 66.6 L57.6 66.6 L56.7 66.5 L55.9 66.3 L55.0 66.0 L54.2 65.6 L53.4 65.0 L52.7 64.4 L52.0 63.6 L51.4 62.8 L50.9 61.8 L50.6 60.8 L50.3 59.8 L50.1 58.6 L50.1 57.5 L50.2 56.3 L50.5 55.1 L50.9 53.9 L51.5 52.8 L52.2 51.7 L53.0 50.7 L54.0 49.7 L55.1 48.9 L56.3 48.2 L57.6 47.6 L59.0 47.2 L60.5 46.9 L62.0 46.8 L63.5 46.9 L65.1 47.2 L66.6 47.6 L68.1 48.2 L69.5 49.0 L70.9 50.0 L72.1 51.2 L73.3 52.5 L74.2 53.9 L75.1 55.5 L75.7 57.2 L76.2 59.0 L76.4 60.8 L76.5 62.7 L76.3 64.6 L75.9 66.5 L75.2 68.4 L74.4 70.2 L73.3 71.9 L72.1 73.5 L70.6 75.0 L69.0 76.3 L67.2 77.4 L65.2 78.4 L63.1 79.1 L61.0 79.5 L58.8 79.8 L56.5 79.7 L54.2 79.4 L52.0 78.9 L49.8 78.1 L47.7 77.0 L45.7 75.7 L43.8 74.1 L42.1 72.3 L40.6 70.3 L39.4 68.2 L38.3 65.9 L37.6 63.4 L37.1 60.9 L36.9 58.3 L37.0 55.6 L37.4 53.0 L38.1 50.4 L39.2 47.9 L40.5 45.4 L42.1 43.2 L43.9 41.1 L46.0 39.2 L48.4 37.5 L50.9 36.1 L53.6 35.0 L56.4 34.2 L59.3 33.7 L62.3 33.6 L65.3 33.8 L68.3 34.3 L71.3 35.2 L74.1 36.4 L76.9 38.0 L79.4 39.9 L81.7 42.0 L83.8 44.5 L85.6 47.1 L87.1 50.0 L88.3 53.1 L89.2 56.3 L89.6 59.6 L89.7 63.0 L89.4 66.4 L88.8 69.7 L87.7 73.0 L86.2 76.2 L84.4 79.2 L82.3 82.0 L79.8 84.6 L77.0 86.8 L74.0 88.8 L70.7 90.4 L67.3 91.7 L63.7 92.6 L60.0 93.0 L56.2 93.0 L52.5 92.6 L48.8 91.8 L45.2 90.5 L41.7 88.9 L38.4 86.8 L35.3 84.4 L32.5 81.6 L30.1 78.5 L28.0 75.1 L26.2 71.4 L24.9 67.6 L24.1 63.6 L23.6 59.5 L23.7 55.4 L24.2 51.3 L25.2 47.2 L26.6 43.3 L28.5 39.5 L30.9 35.9 L33.6 32.6 L36.7 29.6 L40.2 27.0 L43.9 24.7 L47.9 22.9 L52.2 21.6 L56.5 20.7 L61.0 20.3 L65.5 20.4 L70.0 21.1 L74.4 22.2 L78.7 23.9 L82.8 26.0 L86.6 28.6 L90.2 31.7 L93.4 35.1 L96.2 38.9 L98.5 43.0 L100.4 47.4 L101.8 52.0 L102.7 56.8 L103.0 61.6 L102.8 66.5 L102.1 71.4 L100.7 76.1 L98.9 80.7 L96.5 85.1 L93.6 89.2 L90.2 93.0 L86.5 96.4 L82.3 99.4 L77.8 101.9 L73.0 103.8 L68.0 105.3 L62.9 106.1 L57.7 106.4 L52.4 106.1 L47.2 105.1 L42.1 103.6 L37.2 101.5 L32.5 98.9 L28.1 95.7 L24.1 92.0 L20.5 87.9 L17.4 83.4 L14.8 78.5 L12.8 73.4 L11.3 68.0 L10.5 62.5 L10.3 56.9 L10.7 51.2 L11.8 45.7 L13.5 40.2 L15.8 35.0 L18.7 30.0" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><path d="M57.0 60.0 L56.8 59.6 L56.6 59.2 L56.5 58.8 L56.4 58.3 L56.5 57.7 L56.5 57.2 L56.7 56.7 L57.0 56.1 L57.3 55.6 L57.7 55.1 L58.2 54.7 L58.8 54.3 L59.4 53.9 L60.1 53.6 L60.8 53.5 L61.6 53.4 L62.4 53.4 L63.3 53.5 L64.1 53.7 L65.0 54.0 L65.8 54.4 L66.6 55.0 L67.3 55.6 L68.0 56.4 L68.6 57.2 L69.1 58.2 L69.4 59.2 L69.7 60.2 L69.9 61.4 L69.9 62.5 L69.8 63.7 L69.5 64.9 L69.1 66.1 L68.5 67.2 L67.8 68.3 L67.0 69.3 L66.0 70.3 L64.9 71.1 L63.7 71.8 L62.4 72.4 L61.0 72.8 L59.5 73.1 L58.0 73.2 L56.5 73.1 L54.9 72.8 L53.4 72.4 L51.9 71.8 L50.5 71.0 L49.1 70.0 L47.9 68.8 L46.7 67.5 L45.8 66.1 L44.9 64.5 L44.3 62.8 L43.8 61.0 L43.6 59.2 L43.5 57.3 L43.7 55.4 L44.1 53.5 L44.8 51.6 L45.6 49.8 L46.7 48.1 L47.9 46.5 L49.4 45.0 L51.0 43.7 L52.8 42.6 L54.8 41.6 L56.9 40.9 L59.0 40.5 L61.2 40.2 L63.5 40.3 L65.8 40.6 L68.0 41.1 L70.2 41.9 L72.3 43.0 L74.3 44.3 L76.2 45.9 L77.9 47.7 L79.4 49.7 L80.6 51.8 L81.7 54.1 L82.4 56.6 L82.9 59.1 L83.1 61.7 L83.0 64.4 L82.6 67.0 L81.9 69.6 L80.8 72.1 L79.5 74.6 L77.9 76.8 L76.1 78.9 L74.0 80.8 L71.6 82.5 L69.1 83.9 L66.4 85.0 L63.6 85.8 L60.7 86.3 L57.7 86.4 L54.7 86.2 L51.7 85.7 L48.7 84.8 L45.9 83.6 L43.1 82.0 L40.6 80.1 L38.3 78.0 L36.2 75.5 L34.4 72.9 L32.9 70.0 L31.7 66.9 L30.8 63.7 L30.4 60.4 L30.3 57.0 L30.6 53.6 L31.2 50.3 L32.3 47.0 L33.8 43.8 L35.6 40.8 L37.7 38.0 L40.2 35.4 L43.0 33.2 L46.0 31.2 L49.3 29.6 L52.7 28.3 L56.3 27.4 L60.0 27.0 L63.8 27.0 L67.5 27.4 L71.2 28.2 L74.8 29.5 L78.3 31.1 L81.6 33.2 L84.7 35.6 L87.5 38.4 L89.9 41.5 L92.0 44.9 L93.8 48.6 L95.1 52.4 L95.9 56.4 L96.4 60.5 L96.3 64.6 L95.8 68.7 L94.8 72.8 L93.4 76.7 L91.5 80.5 L89.1 84.1 L86.4 87.4 L83.3 90.4 L79.8 93.0 L76.1 95.3 L72.1 97.1 L67.8 98.4 L63.5 99.3 L59.0 99.7 L54.5 99.6 L50.0 98.9 L45.6 97.8 L41.3 96.1 L37.2 94.0 L33.4 91.4 L29.8 88.3 L26.6 84.9 L23.8 81.1 L21.5 77.0 L19.6 72.6 L18.2 68.0 L17.3 63.2 L17.0 58.4 L17.2 53.5 L17.9 48.6 L19.3 43.9 L21.1 39.3 L23.5 34.9 L26.4 30.8 L29.8 27.0 L33.5 23.6 L37.7 20.6 L42.2 18.1 L47.0 16.2 L52.0 14.7 L57.1 13.9 L62.3 13.6 L67.6 13.9 L72.8 14.9 L77.9 16.4 L82.8 18.5 L87.5 21.1 L91.9 24.3 L95.9 28.0 L99.5 32.1 L102.6 36.6 L105.2 41.5 L107.2 46.6 L108.7 52.0 L109.5 57.5 L109.7 63.1 L109.3 68.8 L108.2 74.3 L106.5 79.8 L104.2 85.0 L101.3 90.0" fill="none" stroke="#E8263F" stroke-width="4.4" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="12s" repeatCount="indefinite"/></g><circle cx="60" cy="60" r="54" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="42" cy="34" rx="16" ry="9" transform="rotate(-30 42 34)" fill="#fff" opacity=".55"/></symbol>
   </defs>
 </svg>
 <svg class="papel-picado" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><g id="banderas"></g></svg>
@@ -351,7 +424,9 @@ header.cabeza{padding:14px 0 18px}
         <h1 id="tEslogan">Pan dulce recién horneado, apártalo desde tu celular</h1>
         <p id="tSubtitulo">Elige el día, escoge tus productos y decide cómo pagar.</p>
       </div>
-      <div class="portada-arte" id="arteGrande" aria-hidden="true"></div>
+      <div class="portada-escena">
+        <div class="portada-arte" id="arteGrande" aria-hidden="true"></div>
+      </div>
     </section>
 
     <div id="tiendaCargando" class="cargando">Cargando productos…</div>
@@ -444,6 +519,7 @@ header.cabeza{padding:14px 0 18px}
         <button class="pestaña" role="tab" data-p="productos" aria-selected="false">Catálogo de productos</button>
         <button class="pestaña" role="tab" data-p="calendario" aria-selected="false">Calendario y horarios</button>
         <button class="pestaña" role="tab" data-p="pagos" aria-selected="false">Reglas de venta</button>
+        <button class="pestaña" role="tab" data-p="recetas" aria-selected="false">Recetas e ingredientes</button>
       </div>
       <div class="grupo"><span class="grupo-t">Administración</span>
         <button class="pestaña" role="tab" data-p="clientes" aria-selected="false">Clientes</button>
@@ -472,11 +548,12 @@ header.cabeza{padding:14px 0 18px}
   </main>
 
   <div class="franja-dulce" aria-hidden="true"></div>
-  <footer><span class="t-titulo">Panadería Dulce Pan</span> · Pedidos en línea</footer>
+    <footer><span class="t-titulo">Panadería Dulce Pan</span> · Pedidos en línea</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="musica-btn oculto" id="btnMusica" aria-label="Música de fondo">🎵 Música</button>
+<button class="barra-pedido oculto" id="barraPedido" aria-label="Ir a mi pedido"><span id="barraTxt">🛒 Ver mi pedido</span><b id="barraTotal">$0</b></button>
 <div class="modal oculto" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
   <div class="modal-caja"><h3 id="modalTitulo"></h3><p id="modalTexto"></p><div class="acciones" id="modalBotones"></div></div>
 </div>
@@ -540,6 +617,11 @@ function normalizaTel(txt){
   else if(d.length===12 && d.startsWith("52")) d = d.slice(2);
   else if(d.length===11 && (d.startsWith("1") || d.startsWith("0"))) d = d.slice(1);
   return d.length===10 ? d : null;
+}
+function diaTxt(f, hoy){
+  const d = deIso(hoy); d.setDate(d.getDate()+1);
+  const dia = `${nomDia(f)} ${corta(f)}`;
+  return f === hoy ? `hoy, ${dia}` : f === isoDe(d) ? `mañana, ${dia}` : `el ${dia}`;
 }
 function etiqueta(f, hoy){
   const d = deIso(hoy); d.setDate(d.getDate()+1);
@@ -742,18 +824,30 @@ function volumenMusica(v){
   if(MUS.audio) MUS.audio.volume = nivel;
 }
 function bajarMusica(si){ MUS.bajada = si; if(MUS.cfg) volumenMusica(MUS.cfg.volumen); }
+/* La canción propia se guarda en el celular del cliente: la primera vez se descarga; las siguientes suena al instante */
+function bdMusica(){ return new Promise((ok, mal) => { const r = indexedDB.open("tiendaMusica", 1); r.onupgradeneeded = () => r.result.createObjectStore("archivos"); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); }); }
+async function musicaGuardada(ver){ try{ const db = await bdMusica(); return await new Promise(ok => { const q = db.transaction("archivos").objectStore("archivos").get(ver); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); }); }catch(e){ return null; } }
+async function guardarMusica(ver, blob){ try{ const db = await bdMusica(); const tx = db.transaction("archivos", "readwrite"); const st = tx.objectStore("archivos"); st.clear(); st.put(blob, ver); }catch(e){} }
 async function iniciarMusica(cfg){
   cfg = cfg || MUS.cfg; if(!cfg || MUS.sonando) return;
   MUS.sonando = true; pintarBotonMusica();
   if(cfg.propia){
     if(!MUS.url || MUS.urlVer !== cfg.ver){
-      const r = await api({accion:"musica"});
-      if(!r.ok){ MUS.sonando = false; pintarBotonMusica(); return; }
-      const bytes = Uint8Array.from(atob(r.datos), c => c.charCodeAt(0));
-      MUS.url = URL.createObjectURL(new Blob([bytes], {type:r.mime})); MUS.urlVer = cfg.ver;
+      let blob = await musicaGuardada(cfg.ver);
+      if(!blob){
+        pianoIniciar(cfg.volumen, cfg.estilo || "vals");          // mientras se descarga, suena el piano
+        const r = await api({accion:"musica"});
+        if(!r.ok){ return; }
+        blob = new Blob([Uint8Array.from(atob(r.datos), c => c.charCodeAt(0))], {type:r.mime});
+        guardarMusica(cfg.ver, blob);
+      }
+      MUS.url = URL.createObjectURL(blob); MUS.urlVer = cfg.ver;
     }
     if(!MUS.sonando) return;
-    MUS.audio = new Audio(MUS.url); MUS.audio.loop = true; volumenMusica(cfg.volumen);
+    // termina el piano (si sonaba) y entra la canción
+    if(MUS.timer){ clearInterval(MUS.timer); MUS.timer = null; }
+    if(MUS.ctx){ const c = MUS.ctx; MUS.master && MUS.master.gain.setTargetAtTime(0, c.currentTime, 0.4); setTimeout(() => c.close().catch(()=>{}), 1500); MUS.ctx = null; MUS.master = null; }
+    MUS.audio = new Audio(MUS.url); MUS.audio.loop = true; MUS.audio.preload = "auto"; volumenMusica(cfg.volumen);
     MUS.audio.play().catch(() => {});   // si está bloqueada, la reanuda el primer toque
     return;
   }
@@ -782,6 +876,8 @@ function pianoIniciar(vol, estilo){
       o.connect(g); g.connect(filtro); o.start(t); o.stop(t + dur + 0.05);
     });
   };
+  if(estilo === "balada"){ baladaIniciar(ctx, nota); return; }
+  if(PIEZAS[estilo]){ piezaIniciar(ctx, nota, PIEZAS[estilo]); return; }
   if(estilo !== "tranquila"){ valsIniciar(ctx, nota); return; }
   // Progresión suave: Do - La menor - Fa - Sol (16 compases con melodía tranquila)
   const acordes = [[48,55,60,64,67,72],[45,52,57,60,64,69],[41,48,53,57,60,65],[43,50,55,59,62,67]];
@@ -797,6 +893,67 @@ function pianoIniciar(vol, estilo){
       paso++; sig += beat / 2;
     }
   }, 120);
+}
+/* Motor para las demás piezas de piano (todas originales, compuestas para esta tienda) */
+function piezaIniciar(ctx, nota, def){
+  const u = def.u, cuando = t => def.swing ? Math.floor(t/2)*2*u + (t % 2 ? 1.34*u : 0) + (t % 1)*u : t*u;
+  let compas = 0, sig = ctx.currentTime + 0.15;
+  MUS.timer = setInterval(() => {
+    while(sig < ctx.currentTime + 1.4){
+      const c = def.compases[compas % def.compases.length];
+      def.acomp(sig, c[0], u, nota, cuando);
+      let t = 0; c[1].forEach(([m, d]) => { if(m) nota(m + (def.oct||0), sig + cuando(t), u * d * (def.lig||1.3), def.vol||0.14); t += d; });
+      compas++; sig += u * def.unidades;
+    }
+  }, 150);
+}
+const AC = {C:[48,60,64,67,72], F:[41,57,60,65,69], G:[43,59,62,67,71], Am:[45,57,60,64,69], Em:[40,55,59,64,67], D:[50,54,57,62,66],
+  Dm7:[38,53,57,60,64], G7:[43,53,59,62,65], Cmaj7:[36,52,55,59,64], Em7:[40,55,59,62,67], A7:[45,55,61,64,67]};
+const PIEZAS = {
+  // Cajita de música: tierna, aguda, en 3/4
+  cajita: { u:0.36, unidades:3, oct:12, vol:0.11, lig:1.6,
+    acomp:(s,a,u,nota)=>{ nota(a[0], s, u*2.6, 0.08); nota(a[1]+12, s+u, u, 0.035); nota(a[2]+12, s+u, u, 0.035); nota(a[3]+12, s+2*u, u, 0.035); },
+    compases:[[AC.C,[[72,1],[76,1],[79,1]]],[AC.F,[[77,2],[76,1]]],[AC.G,[[74,1],[71,1],[74,1]]],[AC.C,[[72,3]]],
+              [AC.Am,[[76,1],[72,1],[69,1]]],[AC.F,[[72,2],[77,1]]],[AC.G,[[76,1],[74,1],[71,1]]],[AC.C,[[72,3]]]] },
+  // Café jazz: relajado, con ritmo "swing"
+  jazz: { u:0.3, unidades:8, swing:true, vol:0.13, lig:1.2,
+    acomp:(s,a,u,nota,cuando)=>{ [0,2,4,6].forEach((t,i)=>nota(a[0] + [0,7,12,7][i], s+cuando(t), u*1.8, 0.1)); [3,7].forEach(t=>a.slice(1).forEach(m=>nota(m, s+cuando(t), u*0.8, 0.04))); },
+    compases:[[AC.Dm7,[[69,1],[72,1],[74,2],[72,1],[69,1],[67,2]]],[AC.G7,[[71,2],[74,1],[77,1],[76,2],[74,2]]],[AC.Cmaj7,[[76,3],[72,1],[71,2],[67,2]]],[AC.Cmaj7,[[69,6],[null,2]]],
+              [AC.Em7,[[71,1],[74,1],[79,2],[77,1],[76,1],[74,2]]],[AC.A7,[[73,2],[76,1],[79,1],[77,2],[76,2]]],[AC.Dm7,[[74,2],[72,1],[69,1],[72,2],[74,2]]],[AC.G7,[[71,4],[null,4]]]] },
+  // Alegre mañana: brillante y animada
+  alegre: { u:0.25, unidades:8, vol:0.13, lig:1.2,
+    acomp:(s,a,u,nota)=>{ nota(a[0]-12, s, u*3, 0.11); nota(a[0]-5, s+4*u, u*3, 0.09); [2,6].forEach(t=>a.slice(1,4).forEach(m=>nota(m, s+t*u, u*1.2, 0.045))); },
+    compases:[[AC.C,[[76,2],[79,2],[81,2],[79,2]]],[AC.G,[[79,2],[74,2],[71,4]]],[AC.Am,[[72,2],[76,2],[81,3],[79,1]]],[AC.F,[[77,4],[76,2],[74,2]]],
+              [AC.C,[[76,2],[79,2],[84,2],[83,2]]],[AC.G,[[81,2],[79,2],[74,4]]],[AC.Am,[[76,2],[77,2],[79,2],[81,2]]],[AC.F,[[79,8]]],
+              [AC.F,[[77,2],[81,2],[84,4]]],[AC.G,[[83,2],[81,2],[79,4]]],[AC.Em,[[79,2],[76,2],[71,4]]],[AC.Am,[[72,2],[76,2],[81,4]]],
+              [AC.F,[[81,2],[79,2],[77,2],[76,2]]],[AC.G,[[74,2],[76,2],[77,2],[79,2]]],[AC.C,[[76,8]]],[AC.C,[[null,8]]]] },
+  // Noche de fiesta: festiva y suave, con campanitas
+  fiesta: { u:0.27, unidades:6, vol:0.14, lig:1.4,
+    acomp:(s,a,u,nota)=>{ nota(a[0]-12, s, u*5, 0.11); [1,2,3,4,5].forEach((t,i)=>nota(a[1 + (i % 4)]+12, s+t*u, u*1.6, 0.03)); },
+    compases:[[AC.G,[[74,3],[71,2],[74,1]]],[AC.C,[[76,3],[72,3]]],[AC.G,[[71,2],[74,2],[79,2]]],[AC.D,[[78,6]]],
+              [AC.Em,[[79,3],[76,2],[74,1]]],[AC.C,[[72,2],[76,2],[79,2]]],[AC.D,[[78,3],[74,3]]],[AC.G,[[79,6]]]] }
+};
+/* Balada romántica: piano lento en 6/8, original (compuesta para esta tienda) */
+function baladaIniciar(ctx, nota){
+  // Acordes (bajo + notas del arpegio) y melodía original en octavos
+  const C = [36,43,52,55,60,64], G = [35,43,50,55,59,62], Am = [33,40,48,52,57,60], F = [29,41,48,53,57,60], Em = [28,40,47,52,55,59], Dm = [26,38,50,53,57,62];
+  const compases = [
+    [C,  [[76,3],[74,3]]], [G,  [[71,4],[74,2]]], [Am, [[72,3],[71,2],[69,1]]], [F,  [[69,6]]],
+    [C,  [[67,2],[72,1],[76,3]]], [Em, [[79,3],[76,3]]], [F,  [[77,2],[76,2],[74,2]]], [G,  [[74,6]]],
+    [Am, [[72,3],[76,3]]], [Em, [[74,4],[71,2]]], [F,  [[72,2],[74,2],[76,2]]], [C,  [[79,6]]],
+    [Dm, [[77,3],[76,2],[74,1]]], [G,  [[74,3],[71,3]]], [C,  [[72,6]]], [G,  [[null,6]]]
+  ];
+  const patron = [0,2,3,4,5,4], octavo = 0.29;
+  let compas = 0, sig = ctx.currentTime + 0.15;
+  MUS.timer = setInterval(() => {
+    while(sig < ctx.currentTime + 1.4){
+      const [ac, mel] = compases[compas % compases.length];
+      nota(ac[0], sig, octavo * 7, 0.12);
+      patron.forEach((ix, k) => nota(ac[ix], sig + k*octavo, octavo * 3.2, 0.055));
+      let t = 0; mel.forEach(([m, d]) => { if(m) nota(m, sig + t*octavo, octavo * d * 1.4, 0.14); t += d; });
+      compas++; sig += octavo * 6;
+    }
+  }, 150);
 }
 /* Vals de XV años: vals de piano en 3/4, original (compuesto para esta tienda) */
 function valsIniciar(ctx, nota){
@@ -894,7 +1051,7 @@ function pintarTienda(){
   document.querySelectorAll("[data-fecha]").forEach(b => b.onclick = () => { fecha = b.dataset.fecha; carrito = {}; horaSel = ""; pintarTienda(); });
   const dSel = fecha ? diaDe(CAT, fecha) : null;
   $("horario").textContent = !fecha ? "👆 Toca el día en que quieres recoger tu pedido."
-    : `Recoges tu pedido el ${horarioTxt(CAT, fecha)}.` + (fecha===CAT.hoy && dSel.lim && RG().extraActivo ? (permiteExtra(fecha) ? ` Sobrepedidos para hoy hasta las ${hora12(dSel.lim)}.` : ` Ya pasó la hora para sobrepedidos de hoy (${hora12(dSel.lim)}).`) : "");
+    : `Recoges tu pedido ${diaTxt(fecha, CAT.hoy)} de ${hora12(dSel.ap)} a ${hora12(dSel.ci)}.` + (fecha===CAT.hoy && dSel.lim && RG().extraActivo ? (permiteExtra(fecha) ? ` Sobrepedidos para hoy hasta las ${hora12(dSel.lim)}.` : ` Ya pasó la hora para sobrepedidos de hoy (${hora12(dSel.lim)}).`) : "");
 
   const acentos = ["var(--c-rojo)","var(--c-verde)","var(--c-dorado)","var(--rosa)","var(--c-morado)","var(--c-azul)"];
   $("catalogo").innerHTML = CAT.productos.map((p, n) => {
@@ -948,7 +1105,7 @@ function pintarTienda(){
   $("efNota").textContent = tope > 0 && fecha ? `Apartas tu pedido y pagas en el local. En compras mayores a ${dinero(tope)}, te lo confirmamos por WhatsApp.` : "Apartas tu pedido y pagas en el local.";
   actualizarAvisoPago();
   $("btnPedir").disabled = !it.length;
-  activarVideos(); cargarImagenesCompletas();
+  activarVideos(); cargarImagenesCompletas(); actualizarBarraPedido();
 }
 $("hora").onchange = e => { horaSel = e.target.value; };
 /* Monto a partir del cual el pago en efectivo se confirma por WhatsApp (igual para cualquier día) */
@@ -971,6 +1128,20 @@ function etiquetaQuedan(id, q, c){
   else if(conExtra) txt = `Sobre pedido · quedan ${restan}`;  // ya va sobre las piezas extra
   else txt = q === 0 && c === 0 ? "Agotado" : `Quedan 0`;
   return `<span class="quedan ${restan<=5?"pocas":""}">${txt}</span>`;
+}
+/* Barra fija para celular: muestra cuántas piezas lleva y lo lleva directo a terminar su pedido */
+let carritoVisible = false;
+function actualizarBarraPedido(){
+  const b = $("barraPedido"), n = piezasCarrito();
+  const ver = vista === "tienda" && n > 0 && !carritoVisible;
+  b.classList.toggle("oculto", !ver); document.body.classList.toggle("con-barra", ver);
+  if(n){ $("barraTxt").textContent = `🛒 Ver mi pedido · ${n} pieza${n===1?"":"s"}`; $("barraTotal").textContent = dinero(totalC()); }
+}
+// En celular, el botón de música va en el menú de arriba para no tapar los productos
+if(window.matchMedia && matchMedia("(max-width:600px)").matches) document.querySelector(".botones-barra").appendChild($("btnMusica"));
+$("barraPedido").onclick = () => document.querySelector(".carrito").scrollIntoView({behavior:"smooth", block:"start"});
+if("IntersectionObserver" in window){
+  new IntersectionObserver(es => { carritoVisible = es[0].isIntersecting; if(CAT) actualizarBarraPedido(); }, {threshold:0.15}).observe(document.querySelector(".carrito"));
 }
 function mover(id,n){ if(!fecha) return; const c=(carrito[id]||0)+n; if(c<0) return;
   if(c>maxPedir(id)){ aviso(`Para ese día podemos hacer hasta ${maxPedir(id)} piezas de ${CAT.productos.find(p=>p.id===id).nombre}.`); return; }
@@ -1015,7 +1186,7 @@ $("btnPedir").onclick = async () => {
   const metodo = document.querySelector('input[name="pago"]:checked').value;
   const pzs = Object.entries(carrito).map(([id,c]) => `${c} ${CAT.productos.find(p=>p.id===id).nombre}`).join(", ");
   const extra = confirmarWA ? `\n\n⏳ Revisaremos tu pedido y te confirmaremos por WhatsApp en un momento. Por ahora no tienes que pagar nada.` : "";
-  if(!confirm(`Revisa tu pedido:\n\n📅 Para: ${etiqueta(fecha, CAT.hoy)}\n🕔 Pasas a las ${hora12(horaSel)}\n🛍️ ${pzs}\n💰 Total: ${dinero(totalC())}\n💳 Pago: ${METODOS[metodo]}${extra}\n\n¿Es correcto?`)) return;
+  if(!confirm(`Revisa tu pedido:\n\n📅 Para: ${etiqueta(fecha, CAT.hoy)}\n🕔 Pasas ${diaTxt(fecha, CAT.hoy)} a las ${hora12(horaSel)}\n🛍️ ${pzs}\n💰 Total: ${dinero(totalC())}\n💳 Pago: ${METODOS[metodo]}${extra}\n\n¿Es correcto?`)) return;
   const b = $("btnPedir"); b.disabled = true; b.textContent = "Enviando tu pedido…";
   const r = await api({accion:"pedir", fecha, hora:horaSel, cliente:n, telefono:t, metodo, pagina:PAGINA, confirmarWA,
     piezas: Object.entries(carrito).map(([pid,cant]) => ({pid, cant}))});
@@ -1080,7 +1251,7 @@ function pintarTicket(o, mpEstado){
   $("ticket").innerHTML = `${cabeza}${avisoWA}
     <p style="text-align:center;color:var(--tenue);margin:14px 0 0">Tu número de pedido</p>
     <div class="pedido-grande">${o.pedido}</div>
-    <p style="text-align:center">Pasa por él el <b>${cuando}</b>.</p>
+    <p style="text-align:center">Pasa por él <b>${diaTxt(o.fecha, CAT.hoy)} a las ${hora12(o.hora_recoger)}</b>.</p>
     ${bloqueUbicacion()}
     ${cuerpo}
     <table class="ticket">${o.piezas.map(i => `<tr><td>${i.cant} × ${esc(nombreEnPedido(i))}</td><td>${dinero(i.cant*i.precio)}</td></tr>`).join("")}
@@ -1189,17 +1360,19 @@ function pintarCompartir(){
       ${cartelHTML()}
       <div class="compartir-botones no-imprimir">
         <button class="btn" id="btnCompartir">Compartir enlace</button>
-        <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(textoCompartir)}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+        <a class="btn btn-wa" id="btnCompartirWA" href="https://wa.me/?text=${encodeURIComponent(textoCompartir)}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
         <button class="btn btn-sec" id="btnCopiarLink">Copiar enlace</button>
         <button class="btn btn-sec" id="btnImprimirCartel">Imprimir cartel</button>
       </div>
       ${bloqueUbicacion()}
     </div>`;
+  const contar = canal => api({accion:"compartir", canal});
   $("btnCompartir").onclick = async () => {
-    if(navigator.share){ try{ await navigator.share({title:TEXTOS.titulo, text:textoCompartir, url:PAGINA}); }catch(e){} }
+    if(navigator.share){ try{ await navigator.share({title:TEXTOS.titulo, text:textoCompartir, url:PAGINA}); contar("enlace"); }catch(e){} }
     else $("btnCopiarLink").click();
   };
-  $("btnCopiarLink").onclick = () => { try{ navigator.clipboard.writeText(PAGINA).then(() => aviso("Enlace copiado.")); }catch(e){ prompt("Copia este enlace:", PAGINA); } };
+  $("btnCompartirWA").addEventListener("click", () => contar("whatsapp"));
+  $("btnCopiarLink").onclick = () => { contar("copiar"); try{ navigator.clipboard.writeText(PAGINA).then(() => aviso("Enlace copiado.")); }catch(e){ prompt("Copia este enlace:", PAGINA); } };
   $("btnImprimirCartel").onclick = () => window.print();
 }
 
@@ -1208,6 +1381,8 @@ let SESION = null, vista = "tienda", tToast;
 function aviso(t){ const e=$("toast"); e.textContent=t; e.classList.add("ver"); clearTimeout(tToast); tToast=setTimeout(()=>e.classList.remove("ver"),5000); }
 function ir(v){
   vista = v;
+  document.body.classList.toggle("neon", !["panel","login","soporte"].includes(v));
+  if(v !== "tienda"){ $("barraPedido").classList.add("oculto"); document.body.classList.remove("con-barra"); }
   ["tienda","ok","registrar","compartir","login","panel","soporte"].forEach(x => $("v-"+x).classList.toggle("oculto", x!==v));
   if(v==="tienda") cargarTienda(!!CAT);
   if(v==="registrar") $("rRes").innerHTML = "";
@@ -1226,6 +1401,7 @@ async function entrar(){
   $("btnEntrar").disabled = false; $("btnEntrar").textContent = "Entrar";
   if(!r.ok){ e.textContent = r.error || "Usuario o contraseña incorrectos."; e.classList.remove("oculto"); return; }
   e.classList.add("oculto"); SESION = {usuario, clave, rol:r.rol, nombre:r.nombre}; $("pwd").value = "";
+  api({accion:"latido", sid:VISITA.sid, rol:miRol()});
   ir(r.rol==="soporte" ? "soporte" : "panel");
 }
 $("btnEntrar").onclick = entrar;
@@ -1258,32 +1434,80 @@ async function cargarChat(caja, extra){
   if(!caja.querySelector(".chat")) caja.innerHTML = `<div class="cargando">Cargando mensajes…</div>`;
   const r = await chatApi(Object.assign({accion:"mensajes"}, extra||{}));
   if(!r.ok && r.pideClave){ SESION.claveSoporte = ""; pedirClaveSoporte(caja, r.error); return; }
-  if(!r.ok){ alert(r.error); if(!caja.querySelector(".chat")) caja.innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; return; }
+  if(!r.ok){ alert(r.error); if(!caja.querySelector(".chat")) caja.innerHTML = `<p class="aviso error">${esc(r.error)}</p>`; else if(extra) setTimeout(() => cargarChat(caja), 0); return; }
   caja.innerHTML = `${yo==="DUENO"?`<div style="display:flex;justify-content:flex-end;margin-bottom:-8px"><button class="btn btn-sec btn-chico" id="salirSoporte">🔒 Cerrar sesión de soporte</button></div>`:""}<h3>${yo==="SOPORTE"?`Conversación con el dueño <small style="font-weight:600;color:var(--tenue)">(entraste como ${esc(SESION.nombre||"Soporte")})</small>`:"Escríbele a soporte"}</h3>
-    <p style="color:var(--tenue);margin-top:0">${yo==="SOPORTE"?"Aquí ves y contestas los mensajes del dueño de la tienda.":"¿Algo no funciona o tienes una duda? Escribe o manda un mensaje de voz."} Lo que borres solo se borra de tu lado.</p>
+    <p style="color:var(--tenue);margin-top:0">${yo==="SOPORTE"?"Aquí ves y contestas los mensajes del dueño de la tienda.":"¿Algo no funciona o tienes una duda? Escribe, manda emojis, archivos o un mensaje de voz."} Lo que borres solo se borra de tu lado.</p>
     <div class="chat" id="chatLista">${r.mensajes.length ? r.mensajes.map(m => `<div class="burbuja ${m.de===yo?"mia":""}">
-        ${m.tipo==="audio" ? `<button class="play" data-audio="${m.id}">▶ Mensaje de voz${m.duracion?` (${durTxt(m.duracion)})`:""}</button><div id="aud_${m.id}"></div>` : `<div class="txt">${esc(m.texto)}</div>`}
+        ${m.tipo==="audio" ? `<button class="play" data-audio="${m.id}">▶ Mensaje de voz${m.duracion?` (${durTxt(m.duracion)})`:""}</button><div id="aud_${m.id}"></div>`
+          : m.tipo==="archivo" ? burbujaArchivo(m)
+          : `<div class="txt">${esc(m.texto)}</div>`}
         <small><span>${m.de===yo?"Tú":esc(m.autor)} · ${new Date(m.creado).toLocaleString("es-MX",{day:"2-digit",month:"2-digit",hour:"numeric",minute:"2-digit"})}</span><button class="borrar" data-borrar="${m.id}" title="Borrar para mí" aria-label="Borrar este mensaje para mí">🗑</button></small>
       </div>`).join("") : `<p class="vacio">Todavía no hay mensajes.</p>`}</div>
-    <label class="campo" style="margin-top:10px"><span>Tu mensaje</span><textarea id="chatTexto" rows="3" placeholder="Escribe aquí…"></textarea></label>
+    <label class="campo" style="margin-top:10px"><span>Tu mensaje</span><textarea id="chatTexto" rows="3" placeholder="Escribe aquí… 😊"></textarea></label>
+    <div id="panelEmojis" class="emojis oculto" role="group" aria-label="Emojis">${EMOJIS.map(e => `<button type="button" data-emoji="${e}" aria-label="${e}">${e}</button>`).join("")}</div>
     <div class="chat-botones">
       <button class="btn" id="chatEnviar">Enviar</button>
+      <button class="btn btn-sec" id="chatEmoji" aria-expanded="false" aria-controls="panelEmojis">😊 Emojis</button>
+      <span class="btn btn-sec foto-btn">📎 Archivo<input type="file" id="chatArchivo" aria-label="Enviar archivo"></span>
       <button class="btn btn-sec" id="chatGrabar">🎤 Mensaje de voz</button>
       <span id="chatEstado"></span>
       ${r.mensajes.length?`<button class="enlace" id="chatVaciar" style="margin-left:auto">Vaciar conversación (solo para mí)</button>`:""}
     </div>`;
-  $("chatTexto").value = extra && extra.accion==="enviarMensaje" && !extra.audio ? "" : borrador;
+  $("chatTexto").value = extra && extra.accion==="enviarMensaje" && !extra.audio && r.ok ? "" : borrador;
   const lista = $("chatLista"); lista.scrollTop = lista.scrollHeight;
   const recargar = x => cargarChat(caja, x);
   $("chatEnviar").onclick = () => { const t = $("chatTexto").value.trim(); if(!t) return; $("chatEnviar").disabled = true; recargar({accion:"enviarMensaje", texto:t}); };
   lista.querySelectorAll("[data-borrar]").forEach(b => b.onclick = () => { if(confirm("¿Borrar este mensaje? Solo se borra de tu lado; la otra persona lo sigue viendo.")) recargar({accion:"borrarMensaje", id:b.dataset.borrar}); });
   const vac = $("chatVaciar"); if(vac) vac.onclick = () => { if(confirm("¿Vaciar toda la conversación de tu lado? La otra persona la sigue viendo.")) recargar({accion:"vaciarMensajes"}); };
   lista.querySelectorAll("[data-audio]").forEach(b => b.onclick = () => reproducirAudio(b.dataset.audio, b));
+  lista.querySelectorAll("[data-adjunto]").forEach(b => b.onclick = () => abrirAdjunto(b));
+  // Emojis: se agregan donde está el cursor
+  $("chatEmoji").onclick = () => { const pe = $("panelEmojis"), abierto = pe.classList.toggle("oculto") === false; $("chatEmoji").setAttribute("aria-expanded", abierto); };
+  $("panelEmojis").querySelectorAll("[data-emoji]").forEach(b => b.onclick = () => {
+    const t = $("chatTexto"), ini = t.selectionStart ?? t.value.length, fin = t.selectionEnd ?? t.value.length;
+    t.value = t.value.slice(0, ini) + b.dataset.emoji + t.value.slice(fin);
+    const pos = ini + b.dataset.emoji.length; t.focus(); t.setSelectionRange(pos, pos);
+  });
+  // Archivos: canciones, fotos, PDF, documentos…
+  $("chatArchivo").onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    if(f.size > 8*1024*1024){ alert("El archivo pesa más de 8 MB. Manda uno más pequeño."); e.target.value = ""; return; }
+    const etiqueta = e.target.parentNode; etiqueta.firstChild.textContent = "Enviando…";
+    const fr = new FileReader();
+    fr.onload = () => recargar({accion:"enviarMensaje", texto:$("chatTexto").value.trim(), adjunto:{datos:String(fr.result).split(",")[1], mime:f.type || "application/octet-stream", nombre:f.name}});
+    fr.readAsDataURL(f);
+  };
   $("chatGrabar").onclick = () => GRAB ? detenerGrabacion(true, caja) : empezarGrabacion(caja);
   if(yo==="DUENO"){
     $("insSoporte").classList.add("oculto"); if(PANEL) PANEL.sinLeer = 0;
     $("salirSoporte").onclick = () => { if(GRAB) detenerGrabacion(false); SESION.claveSoporte = ""; pedirClaveSoporte(caja); aviso("Saliste de soporte. Sigues en tu panel."); };
   }
+}
+const EMOJIS = ["😀","😃","😄","😁","😆","😅","😂","🤣","😊","😇","🙂","😉","😍","🥰","😘","😋","😎","🤩","🥳","🤗","🤔","😮","😢","😭","😡","🙄","😴","🙏","👍","👎","👌","👏","🙌","💪","🤝","👋","❤️","🧡","💛","💚","💙","💜","💕","🔥","⭐","✨","🎉","🎂","🎁","🍞","🥐","🥖","🍩","🧁","🍰","🍪","☕","🥛","🎵","🎹","📸","📦","🛒","💰","💳","📞","📍","🕐","✅","❌","⚠️","❓","👀","🎄","🌸","🌈"];
+const tamTxt = b => b >= 1048576 ? (b/1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b/1024)) + " KB";
+function burbujaArchivo(m){
+  const tipo = m.mime || "", icono = tipo.startsWith("image/") ? "🖼️" : tipo.startsWith("audio/") ? "🎵" : tipo.startsWith("video/") ? "🎬" : tipo.includes("pdf") ? "📄" : "📎";
+  const accion = tipo.startsWith("image/") ? "Ver imagen" : tipo.startsWith("audio/") ? "Escuchar" : tipo.startsWith("video/") ? "Ver video" : "Descargar";
+  return `<div class="adjunto"><span class="icono" aria-hidden="true">${icono}</span><span><b>${esc(m.nombre||"Archivo")}</b><br><small style="display:inline;opacity:.8">${tamTxt(m.tamano||0)}</small></span>
+    ${m.disponible ? `<button class="play" data-adjunto="${m.id}" data-mime="${esc(tipo)}" data-nombre="${esc(m.nombre||"archivo")}">${accion}</button>` : `<small style="display:inline">Ya no disponible</small>`}</div>
+    <div id="adj_${m.id}"></div>${m.texto?`<div class="txt" style="margin-top:6px">${esc(m.texto)}</div>`:""}`;
+}
+async function abrirAdjunto(boton){
+  const id = boton.dataset.adjunto, tipo = boton.dataset.mime, lugar = $("adj_"+id);
+  if(!AUDIOS[id]){
+    const txt = boton.textContent; boton.disabled = true; boton.textContent = "Cargando…";
+    const r = await chatApi({accion:"archivoMensaje", id});
+    boton.disabled = false; boton.textContent = txt;
+    if(!r.ok){ alert(r.error); return; }
+    const bytes = Uint8Array.from(atob(r.datos), c => c.charCodeAt(0));
+    AUDIOS[id] = URL.createObjectURL(new Blob([bytes], {type:r.mime || tipo}));
+  }
+  const url = AUDIOS[id], nombre = boton.dataset.nombre;
+  if(tipo.startsWith("image/")) lugar.innerHTML = `<img class="vista" src="${url}" alt="${esc(nombre)}"><a class="enlace" href="${url}" download="${esc(nombre)}">Descargar</a>`;
+  else if(tipo.startsWith("audio/")) lugar.innerHTML = `<audio controls autoplay src="${url}" style="width:230px;max-width:100%;margin-top:6px"></audio><br><a class="enlace" href="${url}" download="${esc(nombre)}">Descargar</a>`;
+  else if(tipo.startsWith("video/")) lugar.innerHTML = `<video class="vista" controls playsinline src="${url}"></video><a class="enlace" href="${url}" download="${esc(nombre)}">Descargar</a>`;
+  else { const a = document.createElement("a"); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); return; }
+  boton.remove();
 }
 async function reproducirAudio(id, boton){
   const lugar = $("aud_"+id);
@@ -1338,15 +1562,15 @@ async function terminarGrabacion(){
 
 /* ================= WhatsApp ================= */
 const wa = (o, t) => `https://wa.me/52${o.telefono}?text=${encodeURIComponent(t)}`;
-const cuandoDe = o => `${nomDia(o.fecha)} ${corta(o.fecha)} a las ${hora12(o.hora_recoger)}`;
+const cuandoDe = o => `${diaTxt(o.fecha, PANEL ? PANEL.hoy : CAT.hoy)} a las ${hora12(o.hora_recoger)}`;
 const metodoTxt = o => o.metodo==="EFECTIVO" ? `Pagas ${dinero(o.total)} en efectivo al recogerlo.`
   : o.metodo==="MERCADOPAGO" ? (["PAGADO","ENTREGADO"].includes(o.estado) ? `Tu pago con Mercado Pago por ${dinero(o.total)} quedó registrado.` : `En cuanto se acredite tu pago con Mercado Pago (${dinero(o.total)}), queda confirmado.`)
   : (["PAGADO","ENTREGADO"].includes(o.estado) ? `Tu transferencia por ${dinero(o.total)} ya quedó confirmada.` : o.estado==="REVISAR" ? `Recibimos tu folio de operación y estamos verificando tu transferencia por ${dinero(o.total)}.` : `Para confirmarlo, transfiere ${dinero(o.total)} con el concepto ${o.pedido} y registra tu folio aquí: ${PAGINA}#pagar`);
-const msgRecibido = o => `¡Hola ${o.cliente}! 😊 Te escribimos de ${TEXTOS.titulo}. Recibimos tu pedido ${o.pedido} (${o.piezas.map(i=>i.cant+" "+nombreItem(i)).join(", ")}) para el ${cuandoDe(o)}.\n\n${metodoTxt(o)}\n\nTe avisamos por aquí cuando esté listo. ¡Gracias por tu compra!`;
+const msgRecibido = o => `¡Hola ${o.cliente}! 😊 Te escribimos de ${TEXTOS.titulo}. Recibimos tu pedido ${o.pedido} (${o.piezas.map(i=>i.cant+" "+nombreItem(i)).join(", ")}) para ${cuandoDe(o)}.\n\n${metodoTxt(o)}\n\nTe avisamos por aquí cuando esté listo. ¡Gracias por tu compra!`;
 const msgNoHaPasado = o => `¡Hola ${o.cliente}! Te escribimos de ${TEXTOS.titulo}. Tu pedido ${o.pedido} ya está listo desde las ${hora12(o.hora_recoger)}${o.fecha!==PANEL.hoy?` del ${nomDia(o.fecha)} ${corta(o.fecha)}`:""}. ¿Podrás pasar por él? Por favor confírmanos respondiendo este mensaje.\n\n` +
   (pagado(o) ? `Como ya está pagado, si hoy no puedes venir, con gusto te lo guardamos para otro día; solo dinos cuándo.` : `Si no tenemos respuesta en 1 hora, tendremos que liberar tu pedido. ¡Gracias por tu comprensión!`);
-const msgListo = o => `¡Hola ${o.cliente}! Te escribimos de ${TEXTOS.titulo}. ${o.estado==="PAGADO"?"Tu pago quedó confirmado y tu":"Tu"} pedido ${o.pedido} ya está listo 🎉. Te esperamos el ${cuandoDe(o)}.${o.estado==="LOCAL"?` Recuerda que pagas ${dinero(o.total)} en efectivo.`:""} ¡Gracias por tu compra!`;
-const msgConfirmar = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Recibimos tu pedido ${o.pedido} para el ${cuandoDe(o)}. Te confirmamos que sí lo tendremos listo. ¡Gracias!`;
+const msgListo = o => `¡Hola ${o.cliente}! Te escribimos de ${TEXTOS.titulo}. ${o.estado==="PAGADO"?"Tu pago quedó confirmado y tu":"Tu"} pedido ${o.pedido} ya está listo 🎉. Te esperamos ${cuandoDe(o)}.${o.estado==="LOCAL"?` Recuerda que pagas ${dinero(o.total)} en efectivo.`:""} ¡Gracias por tu compra!`;
+const msgConfirmar = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Recibimos tu pedido ${o.pedido} para ${cuandoDe(o)}. Te confirmamos que sí lo tendremos listo. ¡Gracias!`;
 const msgFaltaFolio = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Tu pedido ${o.pedido} por ${dinero(o.total)} todavía no está confirmado porque no hemos recibido el folio de operación de tu transferencia.\n\nPor favor regístralo aquí: ${PAGINA}#pagar\n\nTambién puedes responder a este mensaje con el folio o con una foto de tu comprobante. ¡Gracias!`;
 const msgNoEncontrado = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. No encontramos el pago de tu pedido ${o.pedido} por ${dinero(o.total)}.\n\nPor favor revisa tu comprobante y registra el folio de operación correcto aquí: ${PAGINA}#pagar\n\nO respóndenos con una foto de tu comprobante. ¡Gracias!`;
 const sigAbiertoPanel = f => (PANEL.dias.find(d => d.abre && d.fecha > f) || {}).fecha;
@@ -1355,16 +1579,16 @@ const msgCierreSinPago = o => { const s = sigAbiertoPanel(o.fecha); return `Hola
 const msgReembolso = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Ya te devolvimos ${dinero(o.total)} de tu pedido ${o.pedido}. Gracias por tu comprensión y esperamos verte pronto.`;
 const pagado = o => ["PAGADO","ENTREGADO"].includes(o.estado);
 const msgConfirmado = o => { const c = PANEL.cobro;
-  if(o.metodo==="EFECTIVO") return `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. ¡Listo! Sí aceptamos tu pago en efectivo para tu pedido ${o.pedido} (${o.piezas.map(i=>i.cant+" "+nombreItem(i)).join(", ")}). Pagas ${dinero(o.total)} cuando pases por él el ${cuandoDe(o)}.\n\n¡Gracias por tu compra!`;
+  if(o.metodo==="EFECTIVO") return `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. ¡Listo! Sí aceptamos tu pago en efectivo para tu pedido ${o.pedido} (${o.piezas.map(i=>i.cant+" "+nombreItem(i)).join(", ")}). Pagas ${dinero(o.total)} cuando pases por él ${cuandoDe(o)}.\n\n¡Gracias por tu compra!`;
   const pago = o.metodo==="EFECTIVO"
     ? `Puedes pagar ${dinero(o.total)} en efectivo cuando pases por él, o si prefieres pagarlo ahora por transferencia, DiMo o Mercado Pago, entra aquí con tu teléfono: ${PAGINA}#pagar`
     : `Para confirmarlo, paga ${dinero(o.total)} aquí con tu teléfono, por transferencia, DiMo o Mercado Pago: ${PAGINA}#pagar\n\nSi prefieres transferir directo: CLABE ${c.clabe} (${c.banco}, a nombre de ${c.titular}) o DiMo al ${c.cel}, con el concepto ${o.pedido}, y luego registra tu folio de operación en ese mismo link.`;
-  return `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. ¡Buenas noticias! Sí podemos tener listo tu pedido ${o.pedido} (${o.piezas.map(i=>i.cant+" "+nombreItem(i)).join(", ")}) para el ${cuandoDe(o)}.\n\n${pago}\n\n¡Gracias por tu compra!`; };
+  return `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. ¡Buenas noticias! Sí podemos tener listo tu pedido ${o.pedido} (${o.piezas.map(i=>i.cant+" "+nombreItem(i)).join(", ")}) para ${cuandoDe(o)}.\n\n${pago}\n\n¡Gracias por tu compra!`; };
 const msgNoSePuede = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Por el monto de tu pedido ${o.pedido} (${dinero(o.total)}) no podemos aceptar el pago en efectivo. Para confirmarlo, págalo aquí con tu teléfono por transferencia, DiMo o Mercado Pago: ${PAGINA}#pagar\n\n¡Gracias por tu comprensión!`;
 const msgPagoMP = o => `Hola ${o.cliente}, te escribimos de ${TEXTOS.titulo}. Vimos que tu pago con Mercado Pago del pedido ${o.pedido} por ${dinero(o.total)} no se completó. Puedes intentarlo aquí: ${o.mp_link}\n\nO si prefieres, pagas en efectivo al recoger. ¡Gracias!`;
 
 /* ================= Panel ================= */
-let PANEL = null, pest = "resumen", diaSel = null, filtro = "TODOS", filtroFecha = "", DIA_CACHE = null, DIAS_VENTA = null, CLIENTES = null, buscaCliente = "", cliAbierto = "", exDia = null, ocupado = false;
+let PANEL = null, pest = "resumen", diaSel = null, filtro = "TODOS", filtroFecha = "", DIA_CACHE = null, RECETA_EDIT = null, diaMat = null, MOSTR_DIA = {}, DIAS_VENTA = null, CLIENTES = null, buscaCliente = "", cliAbierto = "", exDia = null, ocupado = false;
 const adminApi = datos => api(Object.assign({usuario:SESION.usuario, clave:SESION.clave}, datos));
 async function cargarPanel(){
   if(!SESION) return ir("login");
@@ -1479,6 +1703,43 @@ function accion(num, acc){
   const hechos = {PAGADO:"Pago confirmado.", RECHAZADO:"Marcado como pago no encontrado.", EFECTIVO:"Marcado como pagado en efectivo.", ENTREGADO:"Pedido entregado.", CANCELADO:"Pedido cancelado.", NO_PASO:"Marcado como no pasó.", REACTIVAR:"Pedido reactivado.", MOVER:"Pedido pasado al siguiente día.", CONFIRMADO_WA:"Marcado como confirmado.", REEMBOLSO_PENDIENTE:"Anotado: devolver dinero.", REEMBOLSADO:"Devolución registrada."};
   hacer({accion:"estado", pedido:num, nuevo:acc}, hechos[acc]);
 }
+function tarjetaVisitas(){
+  const v = PANEL.visitas; if(!v) return "";
+  const ultimos = v.dias.slice(-7), max = Math.max(1, ...ultimos.map(d => d.visitas));
+  const semana = ultimos.reduce((s,d) => s + d.visitas, 0), compSemana = ultimos.reduce((s,d) => s + (d.compartidas||0), 0);
+  return `<div class="tarjeta"><h3>Visitantes</h3>
+    <div class="resumen" style="margin-bottom:10px">
+      <div class="cifra verde">🟢 En línea ahora<b>${v.enLinea.cliente}</b>cliente${v.enLinea.cliente===1?"":"s"} viendo la tienda</div>
+      <div class="cifra verde">🛒 Armando su pedido<b>${v.enLinea.armando||0}</b>ya agregaron productos</div>
+      <div class="cifra">En el panel<b>${v.enLinea.dueno + v.enLinea.soporte}</b>${v.enLinea.dueno} dueño${v.enLinea.soporte?` · ${v.enLinea.soporte} soporte`:""}</div>
+      <div class="cifra">Visitas hoy<b>${v.hoy}</b>últimos 7 días: ${semana} · total: ${v.total}</div>
+      <div class="cifra">Compartida hoy<b>${v.compartidasHoy||0}</b>últimos 7 días: ${compSemana} · total: ${v.totalCompartidas||0}</div>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:6px;height:110px;padding:6px 2px;border-bottom:2px solid var(--borde)" role="img" aria-label="Visitas de los últimos 7 días">
+      ${ultimos.map(d => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end">
+        <small style="font-weight:800;color:var(--cacao)">${d.visitas}</small>
+        <div style="width:100%;max-width:46px;height:${Math.max(4, d.visitas / max * 70)}px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--rosa),var(--c-morado))"></div></div>`).join("")}
+    </div>
+    <div style="display:flex;gap:6px;margin-top:4px">${ultimos.map(d => `<small style="flex:1;text-align:center;color:var(--tenue)">${nomDia(d.fecha).slice(0,3)} ${corta(d.fecha).slice(0,5)}</small>`).join("")}</div>
+    <p class="ayuda" style="margin-top:8px">“En línea ahora” se actualiza cada minuto. El historial de 30 días está en <b>Reportes</b>.</p></div>`;
+}
+/* ===== Recetas: cálculo de ingredientes ===== */
+const UNIDADES = [["g","gramos"],["kg","kilos"],["ml","mililitros"],["l","litros"],["pza","piezas"],["cda","cucharadas"],["cdita","cucharaditas"],["taza","tazas"],["sobre","sobres"]];
+function sumarIngredientes(filas){   // filas: [{receta, piezas}]
+  const tot = {};
+  filas.forEach(f => (f.receta||[]).forEach(r => {
+    let cant = r.cant * f.piezas, u = r.unidad;
+    if(u === "kg"){ cant *= 1000; u = "g"; } if(u === "l"){ cant *= 1000; u = "ml"; }
+    const k = r.ing.trim().toLowerCase() + "|" + u;
+    tot[k] = tot[k] || {ing: r.ing.trim(), unidad: u, cant: 0}; tot[k].cant += cant;
+  }));
+  return Object.values(tot).sort((a,b) => a.ing.localeCompare(b.ing)).map(t => {
+    let c = t.cant, u = t.unidad;
+    if(u === "g" && c >= 1000){ c /= 1000; u = "kg"; } if(u === "ml" && c >= 1000){ c /= 1000; u = "l"; }
+    const nombreU = (UNIDADES.find(x => x[0] === u) || [u, u])[1];
+    return {ing: t.ing, cant: Math.round(c * 100) / 100, unidad: u, texto: `${(Math.round(c * 100) / 100).toLocaleString("es-MX")} ${nombreU}`};
+  });
+}
 function alertaCliente(tel){
   const s = PANEL && PANEL.statsClientes && PANEL.statsClientes[tel];
   if(!s) return "";
@@ -1535,6 +1796,7 @@ function pintarPanel(){
         <div class="cifra alerta">No han pasado<b>${PANEL.pedidos.filter(yaPasoSuHora).length}</b>Ya pasó su hora de recoger</div>
         ${PANEL.pedidos.some(o=>o.estado==="REEMBOLSO_PENDIENTE")?`<div class="cifra alerta">Devoluciones pendientes<b>${dinero(PANEL.pedidos.filter(o=>o.estado==="REEMBOLSO_PENDIENTE").reduce((s,o)=>s+o.total,0))}</b>Ver en Cierres y devoluciones</div>`:""}
       </div>
+      ${tarjetaVisitas()}
       <div class="tarjeta"><h3>Pedidos de hoy (por hora)</h3>${tablaPedidos(PANEL.pedidos.filter(o=>o.fecha===hoy && o.estado!=="CANCELADO").sort(porHora),"Todavía no hay pedidos para hoy.")}</div>
       <div class="tarjeta"><h3>Al cerrar el día</h3>
         <p>Cuando a un cliente ya se le pasó su hora, aparece <b>⏰ Recordar que no ha pasado</b>: le escribe por WhatsApp para preguntarle si podrá venir. Si no ha pagado y no contesta en 1 hora, se marca solo como <b>No pasó</b> y sus piezas vuelven a estar disponibles. Si te responde, da clic en <b>Sí va a pasar</b>. Si ya pagó, nunca se cancela solo: cámbialo de día o devuélvele su dinero.</p></div>
@@ -1749,6 +2011,60 @@ function pintarPanel(){
     P.querySelectorAll("[data-hlim]").forEach(i => i.onchange = () => hacer({accion:"dia", fecha:i.dataset.hlim, lim:i.value}, "Hora límite guardada."));
   }
 
+  if(pest==="recetas"){
+    const prods = (PANEL.todosProductos||[]).filter(p => p.activo);
+    if(!RECETA_EDIT) RECETA_EDIT = Object.fromEntries(prods.map(p => [p.id, {mostrador: p.mostradorDiario||0, receta: (p.receta||[]).map(r => ({...r}))}]));
+    prods.forEach(p => { if(!RECETA_EDIT[p.id]) RECETA_EDIT[p.id] = {mostrador: p.mostradorDiario||0, receta: (p.receta||[]).map(r => ({...r}))}; });
+    const dias = PANEL.dias.filter(d => d.abre).map(d => d.fecha);
+    if(!diaMat || !dias.includes(diaMat)) diaMat = dias[0];
+    const piezasDia = p => { const k = diaMat + "|" + p.id; return {linea: inv(diaMat, p.id).apartadas, mostr: MOSTR_DIA[k] !== undefined ? MOSTR_DIA[k] : (p.mostradorDiario||0)}; };
+    const filasMat = prods.map(p => { const x = piezasDia(p); return {p, ...x, total: x.linea + x.mostr}; });
+    const ingredientes = sumarIngredientes(filasMat.map(f => ({receta: (PANEL.todosProductos.find(q => q.id===f.p.id)||{}).receta || [], piezas: f.total})));
+    const sinReceta = filasMat.filter(f => f.total > 0 && !((f.p.receta||[]).length));
+    P.innerHTML = `<div class="tarjeta"><h3>Lista de materiales del día</h3>
+      <p>Suma lo que te pidieron en línea más lo que haces para vender en mostrador, y te dice cuántos ingredientes necesitas en total.</p>
+      ${dias.length ? `<label class="campo" style="max-width:320px"><span>Día</span><select id="selMat">${dias.map(f => `<option value="${f}" ${f===diaMat?"selected":""}>${etq(f)}</option>`).join("")}</select></label>
+      <div class="tabla-scroll"><table class="datos" style="min-width:460px"><thead><tr><th>Producto</th><th>Pedidos en línea</th><th>Para mostrador</th><th>Total a producir</th></tr></thead><tbody>
+        ${filasMat.map(f => `<tr><td>${esc(f.p.nombre)}</td><td>${f.linea}</td><td><input type="number" min="0" inputmode="numeric" data-mostrdia="${f.p.id}" value="${f.mostr}"></td><td><b>${f.total}</b></td></tr>`).join("")}
+      </tbody></table></div>
+      <h3 style="margin-top:16px">Ingredientes que necesitas</h3>
+      ${ingredientes.length ? `<div class="tabla-scroll"><table class="datos" style="min-width:320px"><thead><tr><th>Ingrediente</th><th>Total</th></tr></thead><tbody>
+        ${ingredientes.map(i => `<tr><td>${esc(i.ing)}</td><td><b>${i.texto}</b></td></tr>`).join("")}</tbody></table></div>`
+        : `<p class="vacio">Todavía no hay ingredientes que calcular. Captura tus recetas abajo.</p>`}
+      ${sinReceta.length ? `<p class="aviso">Sin receta todavía: ${sinReceta.map(f => esc(f.p.nombre)).join(", ")}.</p>` : ""}
+      <div class="acciones" style="margin-top:10px"><button class="btn" id="btnPdfMat">Descargar PDF de materiales</button></div>` : `<p class="vacio">No tienes días abiertos.</p>`}</div>
+
+      <div class="tarjeta"><h3>Recetas por producto</h3>
+      <p>Para cada producto, escribe los ingredientes que lleva <b>una sola pieza</b> y cuántas piezas haces normalmente para vender en mostrador cada día. Ejemplo: una concha lleva 60 gramos de harina, 15 gramos de azúcar y un cuarto de huevo (0.25 piezas). Si tu receta rinde 20 piezas, divide cada cantidad entre 20.</p>
+      ${prods.map(p => { const e = RECETA_EDIT[p.id]; return `<div class="prod" style="margin-bottom:12px">
+        <h3 style="margin:0 0 6px">${esc(p.nombre)}</h3>
+        <label class="campo" style="max-width:280px"><span>Piezas para mostrador cada día</span><input type="number" min="0" inputmode="numeric" data-mostr="${p.id}" value="${e.mostrador}"></label>
+        <div class="tabla-scroll"><table class="datos" style="min-width:420px"><thead><tr><th>Ingrediente</th><th>Cantidad por pieza</th><th>Unidad</th><th></th></tr></thead><tbody>
+          ${e.receta.map((r, i) => `<tr>
+            <td><input data-ring="${p.id}|${i}" value="${esc(r.ing)}" placeholder="Ej. Harina" style="width:100%;padding:6px 8px;border-radius:10px;border:2px solid var(--borde)"></td>
+            <td><input type="number" min="0" step="any" inputmode="decimal" data-rcant="${p.id}|${i}" value="${r.cant}"></td>
+            <td><select data-runi="${p.id}|${i}" style="padding:6px;border-radius:10px;border:2px solid var(--borde)">${UNIDADES.map(u => `<option value="${u[0]}" ${u[0]===r.unidad?"selected":""}>${u[1]}</option>`).join("")}</select></td>
+            <td><button class="btn btn-gris btn-chico" data-rquitar="${p.id}|${i}" aria-label="Quitar ingrediente">✕</button></td></tr>`).join("") || `<tr><td colspan="4" class="vacio">Sin ingredientes.</td></tr>`}
+        </tbody></table></div>
+        <div class="acciones" style="margin-top:8px"><button class="btn btn-sec btn-chico" data-ragregar="${p.id}">+ Agregar ingrediente</button><button class="btn btn-chico" data-rguardar="${p.id}">Guardar receta</button></div>
+      </div>`; }).join("") || `<p class="vacio">No tienes productos a la venta.</p>`}</div>`;
+    const leerDOM = () => prods.forEach(p => {
+      const e = RECETA_EDIT[p.id], m = P.querySelector(`[data-mostr="${p.id}"]`); if(m) e.mostrador = Math.max(0, parseInt(m.value) || 0);
+      e.receta.forEach((r, i) => { const a = P.querySelector(`[data-ring="${p.id}|${i}"]`), b = P.querySelector(`[data-rcant="${p.id}|${i}"]`), c = P.querySelector(`[data-runi="${p.id}|${i}"]`);
+        if(a){ r.ing = a.value; r.cant = Number(String(b.value).replace(",", ".")) || 0; r.unidad = c.value; } });
+    });
+    const sm = $("selMat"); if(sm) sm.onchange = () => { diaMat = sm.value; pintarPanel(); };
+    P.querySelectorAll("[data-mostrdia]").forEach(i => i.onchange = () => { MOSTR_DIA[diaMat + "|" + i.dataset.mostrdia] = Math.max(0, parseInt(i.value) || 0); leerDOM(); pintarPanel(); });
+    P.querySelectorAll("[data-ragregar]").forEach(b => b.onclick = () => { leerDOM(); RECETA_EDIT[b.dataset.ragregar].receta.push({ing:"", cant:0, unidad:"g"}); pintarPanel(); });
+    P.querySelectorAll("[data-rquitar]").forEach(b => b.onclick = () => { leerDOM(); const [pid, i] = b.dataset.rquitar.split("|"); RECETA_EDIT[pid].receta.splice(+i, 1); pintarPanel(); });
+    P.querySelectorAll("[data-rguardar]").forEach(b => b.onclick = async () => {
+      leerDOM(); const e = RECETA_EDIT[b.dataset.rguardar];
+      const r = await hacer({accion:"receta", pid:b.dataset.rguardar, mostrador:e.mostrador, receta:e.receta.filter(x => x.ing.trim() && x.cant > 0)}, "Receta guardada.");
+      if(r && r.ok) RECETA_EDIT = null;   // vuelve a leer lo guardado
+    });
+    const bp = $("btnPdfMat"); if(bp) bp.onclick = () => pdfMateriales(diaMat, filasMat, ingredientes, bp);
+  }
+
   if(pest==="cierre"){
     const cierre = PANEL.pedidos.filter(o => o.cierre==="SI");
     const pag = cierre.filter(pagado), sinPag = cierre.filter(o => !pagado(o));
@@ -1863,7 +2179,12 @@ function pintarPanel(){
       <label style="display:flex;gap:8px;align-items:center;font-weight:800;margin:8px 0"><input type="checkbox" id="mAct" ${m.activa?"checked":""}> Activar música de fondo</label>
       <label class="campo"><span>Volumen: <b id="mVolTxt">${m.volumen}%</b></span><input type="range" min="0" max="100" step="5" id="mVol" value="${m.volumen}"></label>
       ${m.propia?`<p class="aviso">🎶 Sonando: <b>${esc(m.nombre||"Tu canción")}</b></p>`:`<label class="campo"><span>Melodía incluida (original, sin derechos de autor)</span><select id="mEstilo">
-        <option value="vals" ${m.estilo!=="tranquila"?"selected":""}>🎹 Vals de XV años (elegante)</option>
+        <option value="vals" ${!["tranquila","balada","cajita","jazz","alegre","fiesta"].includes(m.estilo)?"selected":""}>🎹 Vals de XV años (elegante)</option>
+        <option value="balada" ${m.estilo==="balada"?"selected":""}>🎹 Balada romántica</option>
+        <option value="cajita" ${m.estilo==="cajita"?"selected":""}>🎹 Cajita de música (tierna)</option>
+        <option value="jazz" ${m.estilo==="jazz"?"selected":""}>🎹 Café jazz (relajado)</option>
+        <option value="alegre" ${m.estilo==="alegre"?"selected":""}>🎹 Alegre mañana (animada)</option>
+        <option value="fiesta" ${m.estilo==="fiesta"?"selected":""}>🎹 Noche de fiesta (festiva)</option>
         <option value="tranquila" ${m.estilo==="tranquila"?"selected":""}>🎹 Piano tranquilo</option>
       </select></label>`}
       <div class="acciones">
@@ -1914,6 +2235,17 @@ function pintarPanel(){
         <button class="btn btn-sec" data-pdf="todo">Hoy y próximos días</button>
       </div></div>`;
     P.querySelectorAll("[data-pdf]").forEach(b => b.onclick = () => descargarPDF(b.dataset.pdf, b));
+    const v = PANEL.visitas;
+    if(v) P.insertAdjacentHTML("beforeend", `<div class="tarjeta"><h3>Historial de visitas (últimos 30 días)</h3>
+      <p>Cuántas personas abrieron tu tienda, cuántas veces la compartieron y cuántos pedidos se hicieron cada día.</p>
+      <div class="resumen" style="margin-bottom:10px">
+        <div class="cifra">Compartida por WhatsApp<b>${v.canales.whatsapp}</b>en 30 días</div>
+        <div class="cifra">Con el botón Compartir<b>${v.canales.enlace}</b>en 30 días</div>
+        <div class="cifra">Enlace copiado<b>${v.canales.copiar}</b>en 30 días</div>
+      </div>
+      <div class="tabla-scroll"><table class="datos" style="min-width:420px"><thead><tr><th>Día</th><th>Visitas</th><th>Compartida</th><th>Pedidos hechos</th></tr></thead><tbody>
+        ${[...v.dias].reverse().map(d => `<tr><td>${nomDia(d.fecha)} ${corta(d.fecha)}</td><td>${d.visitas}</td><td>${d.compartidas||0}</td><td>${d.pedidos||0}</td></tr>`).join("")}
+      </tbody></table></div></div>`);
   }
 
   if(pest==="clientes"){
@@ -1991,6 +2323,28 @@ function reducirFoto(archivo){
 
 /* ================= Reportes ================= */
 function cargarScript(src){ return new Promise((ok, mal) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = mal; document.head.appendChild(s); }); }
+async function cargarPDF(){
+  if(!window.jspdf){
+    await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js");
+  }
+}
+async function pdfMateriales(fecha, filas, ingredientes, boton){
+  const txt = boton.textContent; boton.disabled = true; boton.textContent = "Preparando PDF…";
+  try{
+    await cargarPDF();
+    const doc = new window.jspdf.jsPDF({unit:"pt", format:"letter"}), rosa = [214,51,108];
+    doc.setFontSize(16); doc.text(`${TEXTOS.titulo} - Lista de materiales`, 40, 46);
+    doc.setFontSize(11); doc.text(`Para producir: ${etiqueta(fecha, PANEL.hoy)}`, 40, 64);
+    doc.autoTable({ startY:80, head:[["Producto","Pedidos en línea","Para mostrador","Total a producir"]], body: filas.map(f => [f.p.nombre, f.linea, f.mostr, f.total]),
+      styles:{fontSize:9, cellPadding:4}, headStyles:{fillColor:rosa}, margin:{left:40,right:40} });
+    doc.autoTable({ startY: doc.lastAutoTable.finalY + 16, head:[["Ingrediente","Total que necesitas"]],
+      body: ingredientes.length ? ingredientes.map(i => [i.ing, i.texto]) : [["Sin recetas capturadas", ""]],
+      styles:{fontSize:10, cellPadding:5}, headStyles:{fillColor:[91,58,41]}, margin:{left:40,right:40} });
+    doc.save(`materiales-${fecha}.pdf`);
+  }catch(e){ alert("No se pudo crear el PDF. Revisa tu internet e inténtalo de nuevo."); }
+  boton.disabled = false; boton.textContent = txt;
+}
 async function descargarPDF(rango, boton){
   const txt = boton.textContent; boton.disabled = true; boton.textContent = "Preparando PDF…";
   try{
@@ -2002,10 +2356,7 @@ async function descargarPDF(rango, boton){
     } else fechas = [PANEL.hoy, ...PANEL.dias.filter(d => d.abre && d.fecha > PANEL.hoy).map(d => d.fecha)];
     const r = await adminApi({accion:"reporte", fechas});
     if(!r.ok){ alert(r.error); throw 0; }
-    if(!window.jspdf){
-      await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
-      await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js");
-    }
+    await cargarPDF();
     const nombreDe = i => i.nombre || ((r.productos.find(p=>p.id===i.pid))||{}).nombre || i.pid;
     const dias = r.dias.filter(d => rango==="dia" || d.fecha===r.hoy || d.pedidos.some(o => ACTIVOS.includes(o.estado)));
     const doc = new window.jspdf.jsPDF({unit:"pt", format:"letter"}), rosa = [214,51,108];
@@ -2031,6 +2382,15 @@ async function descargarPDF(rango, boton){
           styles:{fontSize:8, cellPadding:3}, headStyles:{fillColor:[91,58,41]}, margin:{left:40,right:40} });
         y = doc.lastAutoTable.finalY + 10;
       }
+      // Ingredientes: pedidos en línea + piezas de mostrador de cada producto
+      const filasIng = r.productos.filter(p => (p.receta||[]).length).map(p => ({receta: p.receta, piezas: ((d.inv[p.id]||{}).apartadas||0) + (p.mostradorDiario||0)})).filter(x => x.piezas > 0);
+      const ings = sumarIngredientes(filasIng);
+      if(ings.length){
+        if(y > 620){ doc.addPage(); y = 50; }
+        doc.autoTable({ startY:y, head:[["Ingrediente (pedidos en línea + mostrador)","Total"]], body: ings.map(i => [i.ing, i.texto]),
+          styles:{fontSize:8, cellPadding:3}, headStyles:{fillColor:[47,163,107]}, margin:{left:40,right:40} });
+        y = doc.lastAutoTable.finalY + 10;
+      }
       doc.setFontSize(10);
       doc.text(`Cobrado: ${dinero(cobrado)}   Por cobrar en efectivo: ${dinero(porCobrar)}   Pagos por confirmar: ${dinero(pendientes)}   Mostrador: ${dinero(mostrador)}`, 40, y + 4);
       doc.setFont(undefined, "bold"); doc.text(`Total del día (cobrado + mostrador): ${dinero(cobrado + mostrador)}`, 40, y + 18); doc.setFont(undefined, "normal");
@@ -2052,6 +2412,19 @@ setInterval(() => {
   if(SESION && !escribiendo && !GRAB && ((vista==="panel" && pest==="soporte" && SESION.claveSoporte) || vista==="soporte")) cargarChat(vista==="soporte" ? $("chatSoporte") : $("chatDueno"));
 }, 30000);
 
+/* ================= Visitantes (en línea y visitas) ================= */
+const VISITA = (() => {
+  let sid = null, nueva = false;
+  try{ sid = sessionStorage.getItem("sid"); }catch(e){}
+  if(!sid){ sid = Math.random().toString(36).slice(2) + Date.now().toString(36); nueva = true; try{ sessionStorage.setItem("sid", sid); }catch(e){} }
+  return {sid, nueva};
+})();
+const miRol = () => !SESION ? "cliente" : SESION.rol === "soporte" ? "soporte" : "dueno";
+function avisarVisita(){ api({accion:"visita", sid:VISITA.sid, nueva:VISITA.nueva, rol:miRol()}); VISITA.nueva = false; }
+const latido = () => api({accion:"latido", sid:VISITA.sid, rol:miRol(), armando: typeof carrito === "object" && Object.keys(carrito).length > 0});
+setInterval(() => { if(!document.hidden) latido(); }, 60000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) latido(); });
+
 /* ================= Arranque ================= */
 (function papelPicado(){
   const colores=["#D6336C","#F59F00","#1F8A7A","#7048E8","#F783AC"]; let g="";
@@ -2068,6 +2441,7 @@ window.addEventListener("hashchange", porEnlace);
   if(await revisarRegresoMP()) return;
   await cargarTienda(false);
   porEnlace();
+  avisarVisita();
 })();
 </script>
 </body>
